@@ -1,0 +1,483 @@
+{
+  "metadata": {
+    "name": "EDU_BF_AF Design System - Page Templates",
+    "version": "1.0.0",
+    "description": "Common page layouts and structural patterns for the education platform",
+    "lastUpdated": "2026-01-05"
+  },
+  "layoutPrinciples": {
+    "consistency": "Similar pages should follow the same layout structure",
+    "hierarchy": "Most important content should be prominently placed",
+    "responsiveness": "All layouts must work across mobile, tablet, and desktop",
+    "scanability": "Users should quickly understand page structure"
+  },
+  "globalStructure": {
+    "header": {
+      "height": { "desktop": "64px", "mobile": "56px" },
+      "position": "fixed",
+      "zIndex": 1200,
+      "background": "var(--color-bg-primary)",
+      "borderBottom": "1px solid var(--color-border-light)",
+      "structure": {
+        "left": ["Logo", "Navigation (desktop)"],
+        "center": ["Search (optional)"],
+        "right": ["Notifications", "User menu", "Mobile menu toggle"]
+      },
+      "shadow": "0 1px 3px rgba(0, 0, 0, 0.05)"
+    },
+    "sidebar": {
+      "width": { "expanded": "256px", "collapsed": "72px" },
+      "position": "fixed",
+      "background": "var(--color-bg-primary)",
+      "borderRight": "1px solid var(--color-border-light)",
+      "structure": {
+        "top": ["Logo (if no header)", "User info (compact)"],
+        "main": ["Primary navigation"],
+        "bottom": ["Settings", "Help", "Collapse toggle"]
+      },
+      "mobileDrawer": {
+        "width": "280px",
+        "overlay": "rgba(0, 0, 0, 0.5)"
+      }
+    },
+    "main": {
+      "paddingTop": "header height + 24px",
+      "paddingX": { "desktop": "32px", "tablet": "24px", "mobile": "16px" },
+      "maxWidth": "1440px",
+      "marginLeft": "sidebar width (when present)"
+    },
+    "footer": {
+      "background": "var(--color-bg-secondary)",
+      "paddingY": "48px",
+      "structure": ["Logo", "Links columns", "Social links", "Copyright"]
+    }
+  },
+  "pageTemplates": {
+    "dashboard": {
+      "description": "Main student/instructor dashboard",
+      "layout": "sidebar + content",
+      "sections": [
+        {
+          "name": "welcome-header",
+          "content": ["Greeting with user name", "Current date", "Quick stats"],
+          "span": "full-width"
+        },
+        {
+          "name": "progress-overview",
+          "content": ["Learning streak", "Weekly progress", "Next milestone"],
+          "layout": "3-column grid",
+          "cardStyle": "elevated with gradient accent"
+        },
+        {
+          "name": "continue-learning",
+          "content": ["Last accessed course", "Continue button", "Progress bar"],
+          "cardStyle": "highlighted with thumbnail"
+        },
+        {
+          "name": "my-courses",
+          "content": ["Course cards grid", "View all link"],
+          "layout": "responsive grid (1-4 columns)"
+        },
+        {
+          "name": "upcoming-deadlines",
+          "content": ["List of assignments/quizzes", "Due dates", "Quick actions"],
+          "layout": "list with date grouping"
+        },
+        {
+          "name": "announcements",
+          "content": ["Recent announcements", "From instructors/admin"],
+          "layout": "compact list"
+        }
+      ],
+      "responsiveBehavior": {
+        "mobile": "Single column, stacked sections",
+        "tablet": "2-column grid for cards",
+        "desktop": "Full layout with sidebar"
+      }
+    },
+    "courseCatalog": {
+      "description": "Browse and search courses",
+      "layout": "filters sidebar + content grid",
+      "sections": [
+        {
+          "name": "page-header",
+          "content": ["Title", "Search bar", "View toggle (grid/list)"],
+          "layout": "flex between"
+        },
+        {
+          "name": "filters-sidebar",
+          "width": "280px",
+          "content": ["Category filter", "Level filter", "Duration filter", "Price filter", "Rating filter"],
+          "mobile": "Collapsible drawer"
+        },
+        {
+          "name": "active-filters",
+          "content": ["Filter chips", "Clear all button"],
+          "layout": "horizontal scroll on mobile"
+        },
+        {
+          "name": "results-header",
+          "content": ["Result count", "Sort dropdown"],
+          "layout": "flex between"
+        },
+        {
+          "name": "course-grid",
+          "content": ["Course cards"],
+          "layout": "responsive grid",
+          "columns": { "mobile": 1, "tablet": 2, "desktop": 3 }
+        },
+        {
+          "name": "pagination",
+          "content": ["Page numbers", "Prev/Next buttons"],
+          "position": "bottom center"
+        }
+      ]
+    },
+    "courseDetail": {
+      "description": "Single course overview page",
+      "layout": "content + sticky sidebar",
+      "sections": [
+        {
+          "name": "hero",
+          "content": ["Course thumbnail/video", "Title", "Instructor", "Rating", "Enrollment count"],
+          "background": "gradient or image overlay"
+        },
+        {
+          "name": "navigation-tabs",
+          "content": ["Overview", "Curriculum", "Instructor", "Reviews"],
+          "sticky": true,
+          "offset": "below header"
+        },
+        {
+          "name": "main-content",
+          "width": "calc(100% - sidebar)",
+          "sections": [
+            {
+              "name": "overview",
+              "content": ["Description", "What you'll learn", "Requirements"]
+            },
+            {
+              "name": "curriculum",
+              "content": ["Module accordion", "Lesson list", "Duration", "Preview badges"]
+            },
+            {
+              "name": "instructor",
+              "content": ["Instructor card", "Bio", "Other courses"]
+            },
+            {
+              "name": "reviews",
+              "content": ["Rating breakdown", "Review list", "Write review CTA"]
+            }
+          ]
+        },
+        {
+          "name": "enrollment-sidebar",
+          "width": "380px",
+          "sticky": true,
+          "content": ["Price", "Enroll button", "Course includes", "Guarantee"],
+          "mobile": "Fixed bottom bar"
+        }
+      ]
+    },
+    "lessonView": {
+      "description": "Course content consumption page",
+      "layout": "theater mode (full content focus)",
+      "sections": [
+        {
+          "name": "lesson-header",
+          "content": ["Back to course", "Lesson title", "Progress"],
+          "height": "56px"
+        },
+        {
+          "name": "media-player",
+          "content": ["Video player", "Playback controls"],
+          "aspectRatio": "16:9",
+          "maxHeight": "70vh"
+        },
+        {
+          "name": "lesson-tabs",
+          "content": ["Notes", "Resources", "Transcript", "Q&A"],
+          "below": "media player"
+        },
+        {
+          "name": "lesson-content",
+          "content": ["Selected tab content"],
+          "maxWidth": "800px",
+          "centered": true
+        },
+        {
+          "name": "navigation-footer",
+          "content": ["Previous lesson", "Mark complete", "Next lesson"],
+          "position": "fixed bottom",
+          "height": "64px"
+        },
+        {
+          "name": "curriculum-drawer",
+          "content": ["Course outline", "Progress indicators"],
+          "trigger": "Toggle button in header",
+          "width": "320px",
+          "position": "right drawer"
+        }
+      ]
+    },
+    "profileSettings": {
+      "description": "User profile and settings page",
+      "layout": "tabs/sidebar navigation + content",
+      "sections": [
+        {
+          "name": "page-header",
+          "content": ["Title", "Save button"],
+          "sticky": true
+        },
+        {
+          "name": "settings-nav",
+          "content": ["Profile", "Account", "Notifications", "Privacy", "Billing"],
+          "layout": {
+            "desktop": "Left sidebar (200px)",
+            "mobile": "Horizontal tabs"
+          }
+        },
+        {
+          "name": "settings-content",
+          "maxWidth": "720px",
+          "sections": {
+            "profile": ["Avatar upload", "Name", "Bio", "Social links"],
+            "account": ["Email", "Password change", "Two-factor"],
+            "notifications": ["Email preferences", "Push preferences"],
+            "privacy": ["Profile visibility", "Data export", "Delete account"],
+            "billing": ["Current plan", "Payment methods", "Invoice history"]
+          }
+        }
+      ]
+    },
+    "authPages": {
+      "description": "Login, Register, Password reset",
+      "layout": "centered card or split screen",
+      "variants": {
+        "centered": {
+          "maxWidth": "400px",
+          "background": "subtle pattern or gradient",
+          "content": ["Logo", "Form", "Alternative actions", "Footer links"]
+        },
+        "split": {
+          "left": {
+            "width": "50%",
+            "content": ["Branding", "Illustration", "Testimonial"],
+            "background": "gradient"
+          },
+          "right": {
+            "width": "50%",
+            "content": ["Logo", "Form", "Social login"]
+          }
+        }
+      },
+      "forms": {
+        "login": ["Email", "Password", "Remember me", "Forgot password link", "Submit", "Register link"],
+        "register": ["Name", "Email", "Password", "Terms checkbox", "Submit", "Login link"],
+        "forgotPassword": ["Email", "Submit", "Back to login"],
+        "resetPassword": ["New password", "Confirm password", "Submit"]
+      }
+    },
+    "emptyStates": {
+      "description": "When no content is available",
+      "structure": {
+        "illustration": { "size": "200-300px" },
+        "heading": { "style": "h3 or h4" },
+        "description": { "style": "body-base text-secondary" },
+        "action": { "style": "Primary button" }
+      },
+      "examples": {
+        "noCourses": {
+          "heading": "No courses yet",
+          "description": "Start your learning journey by exploring our course catalog",
+          "action": "Browse Courses"
+        },
+        "noResults": {
+          "heading": "No results found",
+          "description": "Try adjusting your search or filter criteria",
+          "action": "Clear filters"
+        },
+        "noNotifications": {
+          "heading": "You're all caught up",
+          "description": "No new notifications at the moment",
+          "action": null
+        }
+      }
+    },
+    "errorPages": {
+      "description": "Error state pages",
+      "layout": "centered with illustration",
+      "variants": {
+        "404": {
+          "heading": "Page not found",
+          "description": "The page you're looking for doesn't exist or has been moved",
+          "actions": ["Go home", "Go back"]
+        },
+        "500": {
+          "heading": "Something went wrong",
+          "description": "We're working on fixing this. Please try again later.",
+          "actions": ["Try again", "Go home"]
+        },
+        "403": {
+          "heading": "Access denied",
+          "description": "You don't have permission to view this page",
+          "actions": ["Go home", "Contact support"]
+        },
+        "maintenance": {
+          "heading": "We'll be back soon",
+          "description": "We're performing scheduled maintenance",
+          "content": ["Estimated downtime", "Status page link"]
+        }
+      }
+    },
+    "adminDashboard": {
+      "description": "Administrator control panel",
+      "layout": "sidebar + content with stats",
+      "sections": [
+        {
+          "name": "stats-overview",
+          "content": ["Total users", "Active courses", "Revenue", "Enrollments"],
+          "layout": "4-column stat cards"
+        },
+        {
+          "name": "charts-section",
+          "content": ["Enrollment trends", "Revenue chart", "User growth"],
+          "layout": "2-column grid"
+        },
+        {
+          "name": "recent-activity",
+          "content": ["Latest enrollments", "New users", "Course submissions"],
+          "layout": "list with timestamps"
+        },
+        {
+          "name": "quick-actions",
+          "content": ["Add course", "Add user", "Send announcement"],
+          "layout": "button group"
+        }
+      ]
+    },
+    "formPages": {
+      "description": "Multi-step forms and wizards",
+      "layout": "centered or full-width with progress",
+      "structure": {
+        "header": ["Page title", "Progress indicator"],
+        "content": ["Step content", "Form fields"],
+        "footer": ["Back button", "Next/Submit button"]
+      },
+      "progressIndicator": {
+        "types": ["Steps with labels", "Progress bar", "Numbered circles"],
+        "states": ["Completed", "Current", "Upcoming"]
+      },
+      "maxWidth": "640px for narrow forms, full for complex forms"
+    }
+  },
+  "commonPatterns": {
+    "pageHeader": {
+      "structure": {
+        "breadcrumb": { "show": true, "position": "above title" },
+        "title": { "level": "h1", "size": "3xl or 4xl" },
+        "description": { "optional": true, "maxWidth": "600px" },
+        "actions": { "position": "right on desktop, below on mobile" }
+      },
+      "spacing": {
+        "paddingBottom": "24px",
+        "marginBottom": "32px",
+        "borderBottom": "optional 1px border"
+      }
+    },
+    "sectionHeader": {
+      "structure": {
+        "title": { "level": "h2 or h3" },
+        "viewAll": { "optional": true, "style": "link" }
+      },
+      "spacing": {
+        "marginBottom": "16px"
+      }
+    },
+    "listWithFilters": {
+      "structure": {
+        "filterBar": ["Search", "Sort", "Filter toggles"],
+        "activeFilters": ["Filter chips"],
+        "list": ["Items"],
+        "pagination": ["Page controls"]
+      },
+      "filterPosition": {
+        "desktop": "Sidebar or top bar",
+        "mobile": "Collapsible drawer"
+      }
+    },
+    "detailWithSidebar": {
+      "mainContent": { "width": "calc(100% - 380px)", "minWidth": "0" },
+      "sidebar": { "width": "360px", "sticky": true, "top": "88px" },
+      "mobileOrder": ["Main content first", "Sidebar becomes fixed bottom bar"]
+    },
+    "tabsContent": {
+      "tabBar": {
+        "position": "top",
+        "sticky": "optional",
+        "style": "underline or pills"
+      },
+      "tabPanel": {
+        "paddingTop": "24px"
+      }
+    }
+  },
+  "mobileAdaptations": {
+    "navigation": {
+      "header": "Simplified with hamburger menu",
+      "sidebar": "Full-screen drawer overlay",
+      "bottomNav": "Optional for primary actions (max 5 items)"
+    },
+    "grids": {
+      "cards": "Single column or 2 columns max",
+      "stats": "2x2 grid or horizontal scroll"
+    },
+    "modals": {
+      "style": "Full-screen or bottom sheet",
+      "closeButton": "Top-left or swipe down"
+    },
+    "tables": {
+      "approach": "Cards or horizontal scroll",
+      "priority": "Show essential columns only"
+    },
+    "forms": {
+      "layout": "Single column",
+      "labels": "Above inputs",
+      "buttons": "Full width"
+    }
+  },
+  "animations": {
+    "pageTransitions": {
+      "type": "Fade and subtle slide",
+      "duration": "200-300ms",
+      "easing": "ease-out"
+    },
+    "contentLoading": {
+      "skeleton": "Pulse animation while loading",
+      "stagger": "Cards load with slight delay between each"
+    },
+    "microInteractions": {
+      "buttonPress": "Scale down slightly on click",
+      "hoverLift": "Cards lift on hover",
+      "focusRing": "Smooth ring appearance"
+    }
+  },
+  "accessibilityFeatures": {
+    "skipLinks": {
+      "enabled": true,
+      "targets": ["Skip to main content", "Skip to navigation"]
+    },
+    "landmarks": {
+      "header": "role='banner'",
+      "nav": "role='navigation'",
+      "main": "role='main'",
+      "footer": "role='contentinfo'"
+    },
+    "focus": {
+      "visible": true,
+      "order": "Logical tab order",
+      "trap": "In modals and drawers"
+    },
+    "headingHierarchy": "Proper h1-h6 nesting without skipping levels"
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "metadata": {
+    "name": "EDU_BF_AF Design System - Typography",
+    "version": "1.0.0",
+    "description": "Complete typography system for consistent, readable text",
+    "lastUpdated": "2026-01-05"
+  },
+  "typographyPrinciples": {
+    "readability": "Prioritize legibility across all devices and contexts",
+    "hierarchy": "Use size, weight, and color to establish clear information hierarchy",
+    "consistency": "Apply the same typographic rules throughout the application",
+    "accessibility": "Minimum 16px for body text, never below 12px for any text"
+  },
+  "fontFamilies": {
+    "primary": {
+      "name": "Inter",
+      "fallback": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      "usage": "All UI text, body content, navigation",
+      "source": "https://fonts.google.com/specimen/Inter",
+      "weights": [400, 500, 600, 700],
+      "features": "font-feature-settings: 'cv01', 'cv02', 'cv03', 'cv04'",
+      "variableFont": true
+    },
+    "heading": {
+      "name": "Inter",
+      "note": "Same as primary for consistency, use weight for differentiation",
+      "alternativeOption": {
+        "name": "Manrope",
+        "fallback": "sans-serif",
+        "usage": "Alternative for more distinctive headings",
+        "source": "https://fonts.google.com/specimen/Manrope"
+      }
+    },
+    "mono": {
+      "name": "JetBrains Mono",
+      "fallback": "'Fira Code', 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace",
+      "usage": "Code snippets, technical content, data tables with numbers",
+      "source": "https://fonts.google.com/specimen/JetBrains+Mono",
+      "weights": [400, 500, 700]
+    }
+  },
+  "fontWeights": {
+    "regular": {
+      "value": 400,
+      "usage": "Body text, paragraphs, descriptions"
+    },
+    "medium": {
+      "value": 500,
+      "usage": "Subtitles, emphasized text, labels, navigation items"
+    },
+    "semibold": {
+      "value": 600,
+      "usage": "Subheadings, important labels, button text"
+    },
+    "bold": {
+      "value": 700,
+      "usage": "Main headings, hero text, emphasis"
+    }
+  },
+  "typeScale": {
+    "description": "Based on 1.25 ratio (Major Third) with 16px base",
+    "sizes": {
+      "xs": {
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "letterSpacing": "0.02em",
+        "usage": "Captions, helper text, timestamps, badges"
+      },
+      "sm": {
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "letterSpacing": "0.01em",
+        "usage": "Secondary text, labels, meta information"
+      },
+      "base": {
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "letterSpacing": "0",
+        "usage": "Body text, paragraphs, default text"
+      },
+      "lg": {
+        "fontSize": "18px",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.01em",
+        "usage": "Lead paragraphs, important body text"
+      },
+      "xl": {
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.01em",
+        "usage": "Small headings, card titles"
+      },
+      "2xl": {
+        "fontSize": "24px",
+        "lineHeight": "32px",
+        "letterSpacing": "-0.02em",
+        "usage": "Section headings, modal titles"
+      },
+      "3xl": {
+        "fontSize": "30px",
+        "lineHeight": "36px",
+        "letterSpacing": "-0.02em",
+        "usage": "Page titles, major headings"
+      },
+      "4xl": {
+        "fontSize": "36px",
+        "lineHeight": "40px",
+        "letterSpacing": "-0.02em",
+        "usage": "Large headings, hero sections"
+      },
+      "5xl": {
+        "fontSize": "48px",
+        "lineHeight": "48px",
+        "letterSpacing": "-0.03em",
+        "usage": "Display text, marketing pages"
+      },
+      "6xl": {
+        "fontSize": "60px",
+        "lineHeight": "60px",
+        "letterSpacing": "-0.03em",
+        "usage": "Hero headlines, splash screens"
+      },
+      "7xl": {
+        "fontSize": "72px",
+        "lineHeight": "72px",
+        "letterSpacing": "-0.04em",
+        "usage": "Extra large display text"
+      }
+    }
+  },
+  "headingStyles": {
+    "h1": {
+      "desktop": {
+        "fontSize": "48px",
+        "lineHeight": "56px",
+        "fontWeight": 700,
+        "letterSpacing": "-0.03em"
+      },
+      "tablet": {
+        "fontSize": "40px",
+        "lineHeight": "48px"
+      },
+      "mobile": {
+        "fontSize": "32px",
+        "lineHeight": "40px"
+      },
+      "usage": "Main page title, hero headlines"
+    },
+    "h2": {
+      "desktop": {
+        "fontSize": "36px",
+        "lineHeight": "44px",
+        "fontWeight": 700,
+        "letterSpacing": "-0.02em"
+      },
+      "tablet": {
+        "fontSize": "32px",
+        "lineHeight": "40px"
+      },
+      "mobile": {
+        "fontSize": "28px",
+        "lineHeight": "36px"
+      },
+      "usage": "Section headings"
+    },
+    "h3": {
+      "desktop": {
+        "fontSize": "30px",
+        "lineHeight": "36px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.02em"
+      },
+      "tablet": {
+        "fontSize": "26px",
+        "lineHeight": "32px"
+      },
+      "mobile": {
+        "fontSize": "24px",
+        "lineHeight": "30px"
+      },
+      "usage": "Sub-section headings, card group titles"
+    },
+    "h4": {
+      "desktop": {
+        "fontSize": "24px",
+        "lineHeight": "32px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em"
+      },
+      "mobile": {
+        "fontSize": "20px",
+        "lineHeight": "28px"
+      },
+      "usage": "Card titles, sidebar headings"
+    },
+    "h5": {
+      "desktop": {
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em"
+      },
+      "mobile": {
+        "fontSize": "18px",
+        "lineHeight": "26px"
+      },
+      "usage": "Small section titles, list group headers"
+    },
+    "h6": {
+      "desktop": {
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600,
+        "letterSpacing": "0"
+      },
+      "usage": "Smallest heading, label-like headings"
+    }
+  },
+  "bodyStyles": {
+    "body-lg": {
+      "fontSize": "18px",
+      "lineHeight": "28px",
+      "fontWeight": 400,
+      "usage": "Lead paragraphs, important introductions"
+    },
+    "body-base": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": 400,
+      "usage": "Default body text, paragraphs, descriptions"
+    },
+    "body-sm": {
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "usage": "Secondary content, sidebar text, compact layouts"
+    },
+    "body-xs": {
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "usage": "Captions, footnotes, fine print"
+    }
+  },
+  "specialStyles": {
+    "label": {
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 500,
+      "letterSpacing": "0.01em",
+      "usage": "Form labels, input labels"
+    },
+    "labelSmall": {
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 500,
+      "letterSpacing": "0.02em",
+      "usage": "Small labels, compact form labels"
+    },
+    "overline": {
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 600,
+      "letterSpacing": "0.08em",
+      "textTransform": "uppercase",
+      "usage": "Category labels, section overlines, meta labels"
+    },
+    "caption": {
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "usage": "Image captions, helper text, timestamps"
+    },
+    "buttonText": {
+      "sm": {
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 500,
+        "letterSpacing": "0.01em"
+      },
+      "md": {
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 500,
+        "letterSpacing": "0.01em"
+      },
+      "lg": {
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 500,
+        "letterSpacing": "0"
+      }
+    },
+    "link": {
+      "textDecoration": "none",
+      "color": "var(--color-primary)",
+      "hoverTextDecoration": "underline",
+      "hoverColor": "var(--color-primary-hover)",
+      "fontWeight": 500
+    },
+    "blockquote": {
+      "fontSize": "18px",
+      "lineHeight": "28px",
+      "fontWeight": 400,
+      "fontStyle": "italic",
+      "borderLeft": "4px solid var(--color-primary)",
+      "paddingLeft": "16px",
+      "color": "var(--color-text-secondary)"
+    },
+    "code": {
+      "inline": {
+        "fontFamily": "var(--font-mono)",
+        "fontSize": "0.875em",
+        "background": "var(--color-bg-tertiary)",
+        "padding": "2px 6px",
+        "borderRadius": "4px"
+      },
+      "block": {
+        "fontFamily": "var(--font-mono)",
+        "fontSize": "14px",
+        "lineHeight": "24px",
+        "background": "var(--color-neutral-900)",
+        "color": "var(--color-neutral-100)",
+        "padding": "16px",
+        "borderRadius": "8px"
+      }
+    }
+  },
+  "textColors": {
+    "light": {
+      "primary": {
+        "value": "#111827",
+        "usage": "Main headings, primary text",
+        "contrastOnWhite": "16.1:1"
+      },
+      "secondary": {
+        "value": "#4B5563",
+        "usage": "Body text, descriptions",
+        "contrastOnWhite": "7.5:1"
+      },
+      "tertiary": {
+        "value": "#6B7280",
+        "usage": "Helper text, labels",
+        "contrastOnWhite": "5.0:1"
+      },
+      "muted": {
+        "value": "#9CA3AF",
+        "usage": "Placeholder text, disabled",
+        "contrastOnWhite": "2.9:1",
+        "note": "Use only for decorative or non-essential text"
+      },
+      "inverse": {
+        "value": "#FFFFFF",
+        "usage": "Text on dark/colored backgrounds"
+      }
+    },
+    "dark": {
+      "primary": {
+        "value": "#F9FAFB",
+        "usage": "Main headings, primary text"
+      },
+      "secondary": {
+        "value": "#D1D5DB",
+        "usage": "Body text, descriptions"
+      },
+      "tertiary": {
+        "value": "#9CA3AF",
+        "usage": "Helper text, labels"
+      },
+      "muted": {
+        "value": "#6B7280",
+        "usage": "Placeholder text, disabled"
+      },
+      "inverse": {
+        "value": "#111827",
+        "usage": "Text on light backgrounds"
+      }
+    }
+  },
+  "lineLength": {
+    "optimal": {
+      "min": "45ch",
+      "max": "75ch",
+      "ideal": "65ch"
+    },
+    "compact": {
+      "max": "55ch",
+      "usage": "Cards, sidebars, narrow columns"
+    },
+    "wide": {
+      "max": "85ch",
+      "usage": "Documentation, articles with code"
+    },
+    "mobile": {
+      "min": "30ch",
+      "max": "40ch"
+    }
+  },
+  "paragraphSpacing": {
+    "default": "1em",
+    "tight": "0.75em",
+    "loose": "1.5em"
+  },
+  "listStyles": {
+    "unordered": {
+      "bulletStyle": "disc",
+      "nestedBullet": "circle",
+      "indent": "24px",
+      "itemSpacing": "8px"
+    },
+    "ordered": {
+      "numberStyle": "decimal",
+      "indent": "24px",
+      "itemSpacing": "8px"
+    },
+    "description": {
+      "termWeight": 600,
+      "definitionIndent": "0",
+      "spacing": "16px"
+    }
+  },
+  "truncation": {
+    "singleLine": {
+      "css": "white-space: nowrap; overflow: hidden; text-overflow: ellipsis;",
+      "usage": "Navigation items, table cells"
+    },
+    "multiLine": {
+      "css": "display: -webkit-box; -webkit-line-clamp: {lines}; -webkit-box-orient: vertical; overflow: hidden;",
+      "usage": "Card descriptions, preview text"
+    },
+    "recommendedLines": {
+      "cardTitle": 2,
+      "cardDescription": 3,
+      "listItem": 1
+    }
+  },
+  "responsiveRules": {
+    "fluidTypography": {
+      "enabled": true,
+      "minViewport": "375px",
+      "maxViewport": "1440px",
+      "formula": "clamp(minSize, calc(minSize + (maxSize - minSize) * ((100vw - minVw) / (maxVw - minVw))), maxSize)"
+    },
+    "breakpoints": {
+      "mobile": {
+        "maxWidth": "639px",
+        "bodySize": "16px",
+        "h1Size": "32px"
+      },
+      "tablet": {
+        "minWidth": "640px",
+        "maxWidth": "1023px",
+        "bodySize": "16px",
+        "h1Size": "40px"
+      },
+      "desktop": {
+        "minWidth": "1024px",
+        "bodySize": "16px",
+        "h1Size": "48px"
+      }
+    }
+  },
+  "cssVariables": {
+    "--font-sans": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "--font-mono": "'JetBrains Mono', 'Fira Code', 'SF Mono', monospace",
+    "--font-weight-regular": "400",
+    "--font-weight-medium": "500",
+    "--font-weight-semibold": "600",
+    "--font-weight-bold": "700",
+    "--text-xs": "12px",
+    "--text-sm": "14px",
+    "--text-base": "16px",
+    "--text-lg": "18px",
+    "--text-xl": "20px",
+    "--text-2xl": "24px",
+    "--text-3xl": "30px",
+    "--text-4xl": "36px",
+    "--text-5xl": "48px",
+    "--leading-tight": "1.25",
+    "--leading-snug": "1.375",
+    "--leading-normal": "1.5",
+    "--leading-relaxed": "1.625",
+    "--leading-loose": "2"
+  },
+  "tailwindConfig": {
+    "fontFamily": {
+      "sans": ["Inter", "system-ui", "sans-serif"],
+      "mono": ["JetBrains Mono", "monospace"]
+    },
+    "fontSize": {
+      "xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em" }],
+      "sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em" }],
+      "base": ["16px", { "lineHeight": "24px" }],
+      "lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em" }],
+      "xl": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em" }],
+      "2xl": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em" }],
+      "3xl": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em" }],
+      "4xl": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em" }],
+      "5xl": ["48px", { "lineHeight": "48px", "letterSpacing": "-0.03em" }],
+      "6xl": ["60px", { "lineHeight": "60px", "letterSpacing": "-0.03em" }]
+    }
+  }
+}

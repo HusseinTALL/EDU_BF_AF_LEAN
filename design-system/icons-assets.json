@@ -1,0 +1,390 @@
+{
+  "metadata": {
+    "name": "EDU_BF_AF Design System - Icons & Assets",
+    "version": "1.0.0",
+    "description": "Icon library, image guidelines, and asset specifications",
+    "lastUpdated": "2026-01-05"
+  },
+  "iconPrinciples": {
+    "consistency": "Use icons from a single icon set for visual consistency",
+    "clarity": "Icons should be universally recognizable or paired with labels",
+    "accessibility": "Always provide text alternatives for meaningful icons",
+    "sizing": "Use consistent sizes based on context"
+  },
+  "recommendedIconLibrary": {
+    "primary": {
+      "name": "Lucide Icons",
+      "website": "https://lucide.dev",
+      "style": "Outlined, 24x24 base, 2px stroke",
+      "license": "ISC License (free for commercial use)",
+      "format": "SVG, React, Vue components",
+      "installation": {
+        "npm": "npm install lucide-vue-next",
+        "yarn": "yarn add lucide-vue-next"
+      },
+      "whyChosen": [
+        "Clean, modern aesthetic matching education apps",
+        "Comprehensive set covering all needed use cases",
+        "Consistent stroke width across all icons",
+        "Active maintenance and regular updates",
+        "Tree-shakeable for optimal bundle size"
+      ]
+    },
+    "alternatives": [
+      {
+        "name": "Heroicons",
+        "website": "https://heroicons.com",
+        "style": "Outlined and Solid variants",
+        "note": "Great alternative if Lucide doesn't have specific icons"
+      },
+      {
+        "name": "Phosphor Icons",
+        "website": "https://phosphoricons.com",
+        "style": "Multiple weights available",
+        "note": "Good for more playful, friendly feel"
+      }
+    ]
+  },
+  "iconSizes": {
+    "xs": {
+      "size": "12px",
+      "usage": "Inline with small text, badges, compact UI"
+    },
+    "sm": {
+      "size": "16px",
+      "usage": "Inline with body text, small buttons, list markers"
+    },
+    "md": {
+      "size": "20px",
+      "usage": "Standard buttons, navigation items, form icons"
+    },
+    "lg": {
+      "size": "24px",
+      "usage": "Primary actions, headers, standalone icons"
+    },
+    "xl": {
+      "size": "32px",
+      "usage": "Feature highlights, empty states"
+    },
+    "2xl": {
+      "size": "48px",
+      "usage": "Hero sections, large illustrations, onboarding"
+    },
+    "3xl": {
+      "size": "64px",
+      "usage": "Full-page empty states, splash screens"
+    }
+  },
+  "iconColors": {
+    "default": "currentColor (inherits from parent text color)",
+    "primary": "var(--color-primary)",
+    "secondary": "var(--color-text-secondary)",
+    "tertiary": "var(--color-text-tertiary)",
+    "success": "var(--color-success)",
+    "warning": "var(--color-warning)",
+    "error": "var(--color-error)",
+    "info": "var(--color-info)",
+    "inverse": "#FFFFFF",
+    "disabled": "var(--color-text-disabled)"
+  },
+  "iconUsageByContext": {
+    "navigation": {
+      "size": "20px",
+      "style": "outlined",
+      "activeState": "filled or color change",
+      "examples": {
+        "home": "Home",
+        "courses": "BookOpen",
+        "progress": "TrendingUp",
+        "profile": "User",
+        "settings": "Settings",
+        "notifications": "Bell"
+      }
+    },
+    "buttons": {
+      "size": "18px for md buttons, 16px for sm, 20px for lg",
+      "position": "Leading (before text) preferred",
+      "gap": "8px between icon and text"
+    },
+    "forms": {
+      "size": "18px",
+      "position": "Leading for search, trailing for actions",
+      "examples": {
+        "search": "Search",
+        "clear": "X",
+        "calendar": "Calendar",
+        "password-show": "Eye",
+        "password-hide": "EyeOff",
+        "dropdown": "ChevronDown"
+      }
+    },
+    "status": {
+      "size": "16px-20px",
+      "examples": {
+        "success": "CheckCircle",
+        "error": "XCircle",
+        "warning": "AlertTriangle",
+        "info": "Info",
+        "pending": "Clock",
+        "loading": "Loader2 (animated)"
+      }
+    },
+    "actions": {
+      "size": "18px-20px",
+      "examples": {
+        "edit": "Pencil",
+        "delete": "Trash2",
+        "copy": "Copy",
+        "share": "Share2",
+        "download": "Download",
+        "upload": "Upload",
+        "more": "MoreHorizontal",
+        "close": "X",
+        "add": "Plus",
+        "remove": "Minus"
+      }
+    }
+  },
+  "educationSpecificIcons": {
+    "learning": {
+      "course": "BookOpen",
+      "lesson": "FileText",
+      "video": "PlayCircle",
+      "quiz": "HelpCircle",
+      "assignment": "ClipboardList",
+      "certificate": "Award",
+      "graduation": "GraduationCap"
+    },
+    "progress": {
+      "progress": "TrendingUp",
+      "complete": "CheckCircle",
+      "incomplete": "Circle",
+      "streak": "Flame",
+      "badge": "Medal",
+      "level": "Star"
+    },
+    "subjects": {
+      "math": "Calculator",
+      "science": "Atom",
+      "literature": "Book",
+      "history": "Landmark",
+      "language": "Languages",
+      "art": "Palette",
+      "technology": "Code",
+      "music": "Music"
+    },
+    "communication": {
+      "message": "MessageSquare",
+      "discussion": "MessagesSquare",
+      "announcement": "Megaphone",
+      "feedback": "MessageCircle"
+    }
+  },
+  "iconAnimations": {
+    "loading": {
+      "icon": "Loader2",
+      "animation": "spin 1s linear infinite",
+      "css": "animation: spin 1s linear infinite; @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }"
+    },
+    "success": {
+      "icon": "CheckCircle",
+      "animation": "scale-in 0.3s ease-out"
+    },
+    "notification": {
+      "icon": "Bell",
+      "animation": "shake 0.5s ease-in-out",
+      "trigger": "On new notification"
+    },
+    "hover": {
+      "transform": "scale(1.1)",
+      "transition": "transform 0.2s ease"
+    }
+  },
+  "imageGuidelines": {
+    "formats": {
+      "photos": {
+        "format": "WebP with JPEG fallback",
+        "quality": "80-85%",
+        "note": "Use next-gen formats for better compression"
+      },
+      "illustrations": {
+        "format": "SVG preferred, PNG for complex",
+        "note": "SVG for scalability and smaller size"
+      },
+      "icons": {
+        "format": "SVG only",
+        "note": "Vector for crisp rendering at all sizes"
+      },
+      "logos": {
+        "format": "SVG with PNG fallback",
+        "variants": ["Full color", "Monochrome", "Reversed"]
+      }
+    },
+    "aspectRatios": {
+      "courseCard": { "ratio": "16:9", "usage": "Course thumbnails" },
+      "profileAvatar": { "ratio": "1:1", "usage": "User avatars" },
+      "bannerHero": { "ratio": "21:9", "usage": "Hero banners" },
+      "blogThumbnail": { "ratio": "3:2", "usage": "Blog post images" },
+      "productShot": { "ratio": "4:3", "usage": "Feature screenshots" }
+    },
+    "responsiveSizes": {
+      "thumbnail": {
+        "sm": "300px",
+        "md": "600px",
+        "lg": "900px"
+      },
+      "hero": {
+        "sm": "640px",
+        "md": "1024px",
+        "lg": "1920px",
+        "xl": "2560px"
+      },
+      "avatar": {
+        "xs": "48px",
+        "sm": "96px",
+        "md": "192px",
+        "lg": "384px"
+      }
+    },
+    "lazyLoading": {
+      "enabled": true,
+      "threshold": "200px",
+      "placeholder": "Blur-up or solid color placeholder"
+    }
+  },
+  "placeholderImages": {
+    "avatar": {
+      "type": "Initials on gradient background",
+      "fallbackColors": [
+        { "name": "A-E", "gradient": "linear-gradient(135deg, #6366F1, #8B5CF6)" },
+        { "name": "F-J", "gradient": "linear-gradient(135deg, #14B8A6, #06B6D4)" },
+        { "name": "K-O", "gradient": "linear-gradient(135deg, #F97316, #FB923C)" },
+        { "name": "P-T", "gradient": "linear-gradient(135deg, #EC4899, #F472B6)" },
+        { "name": "U-Z", "gradient": "linear-gradient(135deg, #22C55E, #10B981)" }
+      ]
+    },
+    "course": {
+      "type": "Subject-based color with icon",
+      "structure": "Gradient background + centered subject icon"
+    },
+    "image": {
+      "type": "Neutral placeholder",
+      "background": "#E5E7EB",
+      "icon": "Image",
+      "iconColor": "#9CA3AF"
+    }
+  },
+  "illustrations": {
+    "style": {
+      "aesthetic": "Flat design with subtle gradients",
+      "colors": "Use brand colors from palette",
+      "complexity": "Simple, clean lines",
+      "people": "Diverse, inclusive representation"
+    },
+    "useCases": {
+      "emptyStates": {
+        "description": "When no content is available",
+        "size": "200-300px width",
+        "examples": ["No courses found", "No notifications", "Empty inbox"]
+      },
+      "onboarding": {
+        "description": "Guide new users",
+        "size": "300-400px width"
+      },
+      "success": {
+        "description": "Celebrate achievements",
+        "examples": ["Course completed", "Certificate earned", "Streak milestone"]
+      },
+      "error": {
+        "description": "Friendly error states",
+        "examples": ["404 page", "Connection lost", "Something went wrong"]
+      }
+    },
+    "recommendedSources": [
+      {
+        "name": "unDraw",
+        "url": "https://undraw.co",
+        "license": "Free, customizable colors",
+        "style": "Modern, inclusive"
+      },
+      {
+        "name": "Storyset",
+        "url": "https://storyset.com",
+        "license": "Free with attribution",
+        "style": "Animated options available"
+      },
+      {
+        "name": "Blush",
+        "url": "https://blush.design",
+        "license": "Free and paid options",
+        "style": "Various artist collections"
+      }
+    ]
+  },
+  "logos": {
+    "primaryLogo": {
+      "formats": ["SVG", "PNG @1x @2x @3x"],
+      "variants": {
+        "full": "Logo + wordmark",
+        "icon": "Logo mark only",
+        "wordmark": "Text only"
+      },
+      "colorVersions": {
+        "color": "Full color on light backgrounds",
+        "dark": "For dark backgrounds",
+        "monochrome": "Single color for limited palettes"
+      }
+    },
+    "clearSpace": {
+      "minimum": "Equal to logo height / 4 on all sides",
+      "note": "Maintain clear space for visual breathing room"
+    },
+    "minimumSizes": {
+      "digital": {
+        "full": "120px width",
+        "icon": "32px"
+      },
+      "print": {
+        "full": "1 inch width",
+        "icon": "0.25 inch"
+      }
+    },
+    "placement": {
+      "header": "Top left, height 32-40px",
+      "footer": "Centered or left, smaller size",
+      "favicon": "16x16, 32x32, apple-touch-icon 180x180"
+    }
+  },
+  "favicons": {
+    "sizes": [
+      { "size": "16x16", "name": "favicon-16x16.png" },
+      { "size": "32x32", "name": "favicon-32x32.png" },
+      { "size": "48x48", "name": "favicon-48x48.png" },
+      { "size": "180x180", "name": "apple-touch-icon.png" },
+      { "size": "192x192", "name": "android-chrome-192x192.png" },
+      { "size": "512x512", "name": "android-chrome-512x512.png" }
+    ],
+    "additionalFiles": [
+      "favicon.ico (multi-size)",
+      "site.webmanifest",
+      "browserconfig.xml"
+    ]
+  },
+  "exportGuidelines": {
+    "svg": {
+      "optimization": "Use SVGO or similar",
+      "cleanUp": ["Remove unnecessary metadata", "Optimize paths", "Remove hidden elements"],
+      "accessibility": "Include title and desc for meaningful icons"
+    },
+    "png": {
+      "compression": "Optimize with tools like TinyPNG",
+      "retina": "Export @2x for high-DPI displays",
+      "transparency": "Use when needed for overlays"
+    },
+    "webp": {
+      "quality": "80-85% for photos",
+      "usage": "Primary format for photographs",
+      "fallback": "JPEG for older browser support"
+    }
+  }
+}

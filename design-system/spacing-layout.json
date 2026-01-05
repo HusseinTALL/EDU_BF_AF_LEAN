@@ -1,0 +1,387 @@
+{
+  "metadata": {
+    "name": "EDU_BF_AF Design System - Spacing & Layout",
+    "version": "1.0.0",
+    "description": "Spacing scale, grid system, and layout patterns",
+    "lastUpdated": "2026-01-05"
+  },
+  "spacingPrinciples": {
+    "baseUnit": "4px - All spacing values are multiples of 4",
+    "consistency": "Use only values from the defined scale",
+    "proximity": "Related elements should be closer together than unrelated elements",
+    "breathing": "Give important elements room to breathe with generous whitespace"
+  },
+  "spacingScale": {
+    "description": "4px base unit spacing system",
+    "values": {
+      "0": { "px": 0, "rem": "0", "usage": "No spacing" },
+      "0.5": { "px": 2, "rem": "0.125rem", "usage": "Hairline spacing, very tight adjustments" },
+      "1": { "px": 4, "rem": "0.25rem", "usage": "Minimal spacing, icon padding" },
+      "1.5": { "px": 6, "rem": "0.375rem", "usage": "Tight element spacing" },
+      "2": { "px": 8, "rem": "0.5rem", "usage": "Small gaps, compact lists" },
+      "2.5": { "px": 10, "rem": "0.625rem", "usage": "Button padding vertical" },
+      "3": { "px": 12, "rem": "0.75rem", "usage": "Form field padding, small cards" },
+      "3.5": { "px": 14, "rem": "0.875rem", "usage": "Medium element spacing" },
+      "4": { "px": 16, "rem": "1rem", "usage": "Standard spacing, card padding" },
+      "5": { "px": 20, "rem": "1.25rem", "usage": "Medium padding, section gaps" },
+      "6": { "px": 24, "rem": "1.5rem", "usage": "Large padding, card sections" },
+      "7": { "px": 28, "rem": "1.75rem", "usage": "Section padding" },
+      "8": { "px": 32, "rem": "2rem", "usage": "Large gaps, section separators" },
+      "9": { "px": 36, "rem": "2.25rem", "usage": "Extra section spacing" },
+      "10": { "px": 40, "rem": "2.5rem", "usage": "Large section gaps" },
+      "11": { "px": 44, "rem": "2.75rem", "usage": "Touch target minimum" },
+      "12": { "px": 48, "rem": "3rem", "usage": "Major section separators" },
+      "14": { "px": 56, "rem": "3.5rem", "usage": "Component sections" },
+      "16": { "px": 64, "rem": "4rem", "usage": "Page sections" },
+      "20": { "px": 80, "rem": "5rem", "usage": "Large page sections" },
+      "24": { "px": 96, "rem": "6rem", "usage": "Hero sections" },
+      "28": { "px": 112, "rem": "7rem", "usage": "Extra large spacing" },
+      "32": { "px": 128, "rem": "8rem", "usage": "Maximum section spacing" }
+    }
+  },
+  "semanticSpacing": {
+    "inset": {
+      "description": "Padding inside elements",
+      "none": "0",
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "xxl": "48px"
+    },
+    "stack": {
+      "description": "Vertical spacing between stacked elements",
+      "none": "0",
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "xxl": "48px",
+      "xxxl": "64px"
+    },
+    "inline": {
+      "description": "Horizontal spacing between inline elements",
+      "none": "0",
+      "xs": "4px",
+      "sm": "8px",
+      "md": "12px",
+      "lg": "16px",
+      "xl": "24px"
+    }
+  },
+  "componentSpacing": {
+    "button": {
+      "paddingX": { "sm": "12px", "md": "16px", "lg": "24px" },
+      "paddingY": { "sm": "6px", "md": "8px", "lg": "12px" },
+      "gap": "8px",
+      "groupGap": "12px"
+    },
+    "input": {
+      "paddingX": { "sm": "10px", "md": "12px", "lg": "16px" },
+      "paddingY": { "sm": "6px", "md": "8px", "lg": "12px" },
+      "labelGap": "6px",
+      "helperGap": "4px",
+      "fieldGap": "16px"
+    },
+    "card": {
+      "padding": { "sm": "12px", "md": "16px", "lg": "24px", "xl": "32px" },
+      "headerPadding": "16px 20px",
+      "bodyPadding": "20px",
+      "footerPadding": "16px 20px",
+      "sectionGap": "16px",
+      "cardGap": "24px"
+    },
+    "modal": {
+      "padding": "24px",
+      "headerPadding": "20px 24px",
+      "footerPadding": "16px 24px",
+      "sectionGap": "24px"
+    },
+    "list": {
+      "itemPaddingY": "12px",
+      "itemPaddingX": "16px",
+      "itemGap": "0",
+      "nestedIndent": "24px"
+    },
+    "table": {
+      "cellPaddingX": "16px",
+      "cellPaddingY": "12px",
+      "headerPaddingY": "12px",
+      "compact": { "cellPaddingY": "8px" },
+      "relaxed": { "cellPaddingY": "16px" }
+    },
+    "navigation": {
+      "itemPaddingX": "16px",
+      "itemPaddingY": "12px",
+      "itemGap": "4px",
+      "sectionGap": "24px"
+    }
+  },
+  "gridSystem": {
+    "description": "12-column responsive grid system",
+    "columns": 12,
+    "gutter": {
+      "mobile": "16px",
+      "tablet": "24px",
+      "desktop": "32px"
+    },
+    "margin": {
+      "mobile": "16px",
+      "tablet": "32px",
+      "desktop": "48px",
+      "wide": "64px"
+    },
+    "maxWidth": {
+      "sm": "640px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px",
+      "xxl": "1536px",
+      "full": "100%"
+    },
+    "containerPadding": {
+      "mobile": "16px",
+      "tablet": "24px",
+      "desktop": "32px"
+    }
+  },
+  "breakpoints": {
+    "xs": {
+      "min": "0px",
+      "max": "374px",
+      "description": "Extra small phones"
+    },
+    "sm": {
+      "min": "375px",
+      "max": "639px",
+      "description": "Mobile phones"
+    },
+    "md": {
+      "min": "640px",
+      "max": "767px",
+      "description": "Large phones, small tablets"
+    },
+    "lg": {
+      "min": "768px",
+      "max": "1023px",
+      "description": "Tablets"
+    },
+    "xl": {
+      "min": "1024px",
+      "max": "1279px",
+      "description": "Small desktops, laptops"
+    },
+    "2xl": {
+      "min": "1280px",
+      "max": "1535px",
+      "description": "Large desktops"
+    },
+    "3xl": {
+      "min": "1536px",
+      "description": "Extra large screens"
+    }
+  },
+  "layouts": {
+    "singleColumn": {
+      "description": "Full-width single column layout",
+      "maxWidth": "720px",
+      "usage": "Articles, forms, focused content"
+    },
+    "twoColumn": {
+      "description": "Two column layout with sidebar",
+      "variants": {
+        "sidebarLeft": {
+          "sidebar": "280px",
+          "content": "1fr"
+        },
+        "sidebarRight": {
+          "content": "1fr",
+          "sidebar": "320px"
+        },
+        "equal": {
+          "left": "1fr",
+          "right": "1fr"
+        }
+      },
+      "gap": "32px"
+    },
+    "threeColumn": {
+      "description": "Three column layout for dashboards",
+      "variants": {
+        "sidebar-content-aside": {
+          "sidebar": "240px",
+          "content": "1fr",
+          "aside": "300px"
+        },
+        "equal": {
+          "columns": "repeat(3, 1fr)"
+        }
+      },
+      "gap": "24px"
+    },
+    "dashboard": {
+      "description": "Standard dashboard layout",
+      "structure": {
+        "header": { "height": "64px", "position": "fixed" },
+        "sidebar": { "width": "256px", "collapsedWidth": "72px" },
+        "content": { "marginLeft": "sidebar width", "marginTop": "header height" }
+      }
+    }
+  },
+  "cardGrids": {
+    "description": "Responsive card grid layouts",
+    "courses": {
+      "minCardWidth": "280px",
+      "maxCardWidth": "400px",
+      "gap": "24px",
+      "columns": {
+        "mobile": 1,
+        "tablet": 2,
+        "desktop": 3,
+        "wide": 4
+      }
+    },
+    "features": {
+      "minCardWidth": "250px",
+      "gap": "24px",
+      "columns": {
+        "mobile": 1,
+        "tablet": 2,
+        "desktop": 3
+      }
+    },
+    "testimonials": {
+      "columns": {
+        "mobile": 1,
+        "desktop": 3
+      },
+      "gap": "24px"
+    }
+  },
+  "aspectRatios": {
+    "description": "Common aspect ratios for images and media",
+    "square": { "ratio": "1/1", "usage": "Avatars, icons, thumbnails" },
+    "video": { "ratio": "16/9", "usage": "Video players, hero images" },
+    "photo": { "ratio": "4/3", "usage": "Product images, photos" },
+    "portrait": { "ratio": "3/4", "usage": "Book covers, profile photos" },
+    "widescreen": { "ratio": "21/9", "usage": "Banner images, hero sections" },
+    "card": { "ratio": "3/2", "usage": "Course cards, blog thumbnails" }
+  },
+  "zIndex": {
+    "description": "Layering system for stacked elements",
+    "base": 0,
+    "dropdown": 1000,
+    "sticky": 1100,
+    "fixed": 1200,
+    "modalBackdrop": 1300,
+    "modal": 1400,
+    "popover": 1500,
+    "tooltip": 1600,
+    "toast": 1700
+  },
+  "borderRadius": {
+    "description": "Consistent corner radius scale",
+    "none": "0",
+    "sm": "4px",
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px",
+    "2xl": "24px",
+    "full": "9999px",
+    "usage": {
+      "buttons": "md (8px)",
+      "inputs": "md (8px)",
+      "cards": "lg (12px)",
+      "modals": "xl (16px)",
+      "avatars": "full",
+      "badges": "sm (4px) or full",
+      "tooltips": "sm (4px)"
+    }
+  },
+  "touchTargets": {
+    "description": "Minimum touch target sizes for accessibility",
+    "minimum": "44px",
+    "recommended": "48px",
+    "comfortable": "56px",
+    "spacing": "8px minimum between touch targets"
+  },
+  "scrolling": {
+    "scrollPadding": "16px",
+    "scrollMargin": "80px",
+    "smoothScroll": true,
+    "scrollSnapType": "y mandatory",
+    "overscrollBehavior": "contain"
+  },
+  "cssVariables": {
+    "--spacing-0": "0",
+    "--spacing-1": "4px",
+    "--spacing-2": "8px",
+    "--spacing-3": "12px",
+    "--spacing-4": "16px",
+    "--spacing-5": "20px",
+    "--spacing-6": "24px",
+    "--spacing-8": "32px",
+    "--spacing-10": "40px",
+    "--spacing-12": "48px",
+    "--spacing-16": "64px",
+    "--spacing-20": "80px",
+    "--spacing-24": "96px",
+    "--container-sm": "640px",
+    "--container-md": "768px",
+    "--container-lg": "1024px",
+    "--container-xl": "1280px",
+    "--container-2xl": "1536px",
+    "--radius-sm": "4px",
+    "--radius-md": "8px",
+    "--radius-lg": "12px",
+    "--radius-xl": "16px",
+    "--radius-full": "9999px"
+  },
+  "tailwindConfig": {
+    "spacing": {
+      "0": "0px",
+      "0.5": "2px",
+      "1": "4px",
+      "1.5": "6px",
+      "2": "8px",
+      "2.5": "10px",
+      "3": "12px",
+      "3.5": "14px",
+      "4": "16px",
+      "5": "20px",
+      "6": "24px",
+      "7": "28px",
+      "8": "32px",
+      "9": "36px",
+      "10": "40px",
+      "11": "44px",
+      "12": "48px",
+      "14": "56px",
+      "16": "64px",
+      "20": "80px",
+      "24": "96px",
+      "28": "112px",
+      "32": "128px"
+    },
+    "screens": {
+      "sm": "375px",
+      "md": "640px",
+      "lg": "768px",
+      "xl": "1024px",
+      "2xl": "1280px",
+      "3xl": "1536px"
+    },
+    "borderRadius": {
+      "none": "0",
+      "sm": "4px",
+      "DEFAULT": "8px",
+      "md": "8px",
+      "lg": "12px",
+      "xl": "16px",
+      "2xl": "24px",
+      "full": "9999px"
+    }
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "metadata": {
+    "name": "EDU_BF_AF Design System - Theme Tokens",
+    "version": "1.0.0",
+    "description": "Color palette and theme tokens for bright, education-focused UI with dark mode support",
+    "lastUpdated": "2026-01-05"
+  },
+  "colorPrinciples": {
+    "philosophy": "Bright, welcoming colors that inspire learning while maintaining professionalism",
+    "accessibility": "All color combinations must meet WCAG 2.1 AA standards (4.5:1 for text, 3:1 for UI)",
+    "usage": "Use the 60-30-10 rule: 60% neutral/background, 30% secondary, 10% accent/primary"
+  },
+  "lightMode": {
+    "name": "Light Theme (Default)",
+    "colors": {
+      "primary": {
+        "50": "#EEF2FF",
+        "100": "#E0E7FF",
+        "200": "#C7D2FE",
+        "300": "#A5B4FC",
+        "400": "#818CF8",
+        "500": "#6366F1",
+        "600": "#4F46E5",
+        "700": "#4338CA",
+        "800": "#3730A3",
+        "900": "#312E81",
+        "950": "#1E1B4B",
+        "DEFAULT": "#6366F1",
+        "hover": "#4F46E5",
+        "active": "#4338CA",
+        "description": "Indigo - Main brand color for CTAs, links, and primary actions"
+      },
+      "secondary": {
+        "50": "#F0FDFA",
+        "100": "#CCFBF1",
+        "200": "#99F6E4",
+        "300": "#5EEAD4",
+        "400": "#2DD4BF",
+        "500": "#14B8A6",
+        "600": "#0D9488",
+        "700": "#0F766E",
+        "800": "#115E59",
+        "900": "#134E4A",
+        "950": "#042F2E",
+        "DEFAULT": "#14B8A6",
+        "hover": "#0D9488",
+        "active": "#0F766E",
+        "description": "Teal - Secondary actions, highlights, and accents"
+      },
+      "accent": {
+        "50": "#FFF7ED",
+        "100": "#FFEDD5",
+        "200": "#FED7AA",
+        "300": "#FDBA74",
+        "400": "#FB923C",
+        "500": "#F97316",
+        "600": "#EA580C",
+        "700": "#C2410C",
+        "800": "#9A3412",
+        "900": "#7C2D12",
+        "950": "#431407",
+        "DEFAULT": "#F97316",
+        "hover": "#EA580C",
+        "active": "#C2410C",
+        "description": "Orange - Attention-grabbing elements, notifications, highlights"
+      },
+      "success": {
+        "50": "#F0FDF4",
+        "100": "#DCFCE7",
+        "200": "#BBF7D0",
+        "300": "#86EFAC",
+        "400": "#4ADE80",
+        "500": "#22C55E",
+        "600": "#16A34A",
+        "700": "#15803D",
+        "800": "#166534",
+        "900": "#14532D",
+        "DEFAULT": "#22C55E",
+        "light": "#DCFCE7",
+        "dark": "#16A34A",
+        "description": "Green - Success states, completion, positive feedback"
+      },
+      "warning": {
+        "50": "#FFFBEB",
+        "100": "#FEF3C7",
+        "200": "#FDE68A",
+        "300": "#FCD34D",
+        "400": "#FBBF24",
+        "500": "#F59E0B",
+        "600": "#D97706",
+        "700": "#B45309",
+        "800": "#92400E",
+        "900": "#78350F",
+        "DEFAULT": "#F59E0B",
+        "light": "#FEF3C7",
+        "dark": "#D97706",
+        "description": "Amber - Warnings, cautions, attention needed"
+      },
+      "error": {
+        "50": "#FEF2F2",
+        "100": "#FEE2E2",
+        "200": "#FECACA",
+        "300": "#FCA5A5",
+        "400": "#F87171",
+        "500": "#EF4444",
+        "600": "#DC2626",
+        "700": "#B91C1C",
+        "800": "#991B1B",
+        "900": "#7F1D1D",
+        "DEFAULT": "#EF4444",
+        "light": "#FEE2E2",
+        "dark": "#DC2626",
+        "description": "Red - Errors, destructive actions, critical alerts"
+      },
+      "info": {
+        "50": "#EFF6FF",
+        "100": "#DBEAFE",
+        "200": "#BFDBFE",
+        "300": "#93C5FD",
+        "400": "#60A5FA",
+        "500": "#3B82F6",
+        "600": "#2563EB",
+        "700": "#1D4ED8",
+        "800": "#1E40AF",
+        "900": "#1E3A8A",
+        "DEFAULT": "#3B82F6",
+        "light": "#DBEAFE",
+        "dark": "#2563EB",
+        "description": "Blue - Informational messages, tips, neutral alerts"
+      },
+      "neutral": {
+        "0": "#FFFFFF",
+        "50": "#F9FAFB",
+        "100": "#F3F4F6",
+        "200": "#E5E7EB",
+        "300": "#D1D5DB",
+        "400": "#9CA3AF",
+        "500": "#6B7280",
+        "600": "#4B5563",
+        "700": "#374151",
+        "800": "#1F2937",
+        "900": "#111827",
+        "950": "#030712",
+        "description": "Gray scale for text, backgrounds, borders"
+      },
+      "background": {
+        "primary": "#FFFFFF",
+        "secondary": "#F9FAFB",
+        "tertiary": "#F3F4F6",
+        "elevated": "#FFFFFF",
+        "overlay": "rgba(0, 0, 0, 0.5)",
+        "description": "Background colors for different surface levels"
+      },
+      "surface": {
+        "card": "#FFFFFF",
+        "cardHover": "#F9FAFB",
+        "modal": "#FFFFFF",
+        "dropdown": "#FFFFFF",
+        "tooltip": "#1F2937",
+        "description": "Surface colors for elevated components"
+      },
+      "text": {
+        "primary": "#111827",
+        "secondary": "#4B5563",
+        "tertiary": "#6B7280",
+        "disabled": "#9CA3AF",
+        "inverse": "#FFFFFF",
+        "link": "#6366F1",
+        "linkHover": "#4F46E5",
+        "description": "Text colors with proper contrast ratios"
+      },
+      "border": {
+        "default": "#E5E7EB",
+        "light": "#F3F4F6",
+        "medium": "#D1D5DB",
+        "dark": "#9CA3AF",
+        "focus": "#6366F1",
+        "error": "#EF4444",
+        "success": "#22C55E",
+        "description": "Border colors for different states"
+      }
+    },
+    "educationColors": {
+      "description": "Bright, category-specific colors for educational content",
+      "courses": {
+        "mathematics": "#8B5CF6",
+        "science": "#06B6D4",
+        "literature": "#EC4899",
+        "history": "#F59E0B",
+        "languages": "#10B981",
+        "arts": "#F43F5E",
+        "technology": "#3B82F6",
+        "business": "#6366F1"
+      },
+      "progress": {
+        "notStarted": "#E5E7EB",
+        "inProgress": "#3B82F6",
+        "completed": "#22C55E",
+        "overdue": "#EF4444"
+      },
+      "badges": {
+        "bronze": "#CD7F32",
+        "silver": "#C0C0C0",
+        "gold": "#FFD700",
+        "platinum": "#E5E4E2"
+      },
+      "levels": {
+        "beginner": "#22C55E",
+        "intermediate": "#3B82F6",
+        "advanced": "#8B5CF6",
+        "expert": "#F59E0B"
+      }
+    }
+  },
+  "darkMode": {
+    "name": "Dark Theme",
+    "colors": {
+      "primary": {
+        "50": "#1E1B4B",
+        "100": "#312E81",
+        "200": "#3730A3",
+        "300": "#4338CA",
+        "400": "#4F46E5",
+        "500": "#6366F1",
+        "600": "#818CF8",
+        "700": "#A5B4FC",
+        "800": "#C7D2FE",
+        "900": "#E0E7FF",
+        "950": "#EEF2FF",
+        "DEFAULT": "#818CF8",
+        "hover": "#A5B4FC",
+        "active": "#6366F1",
+        "description": "Indigo adjusted for dark backgrounds"
+      },
+      "secondary": {
+        "DEFAULT": "#2DD4BF",
+        "hover": "#5EEAD4",
+        "active": "#14B8A6"
+      },
+      "accent": {
+        "DEFAULT": "#FB923C",
+        "hover": "#FDBA74",
+        "active": "#F97316"
+      },
+      "success": {
+        "DEFAULT": "#4ADE80",
+        "light": "#166534",
+        "dark": "#86EFAC"
+      },
+      "warning": {
+        "DEFAULT": "#FBBF24",
+        "light": "#92400E",
+        "dark": "#FDE68A"
+      },
+      "error": {
+        "DEFAULT": "#F87171",
+        "light": "#991B1B",
+        "dark": "#FCA5A5"
+      },
+      "info": {
+        "DEFAULT": "#60A5FA",
+        "light": "#1E40AF",
+        "dark": "#93C5FD"
+      },
+      "neutral": {
+        "0": "#030712",
+        "50": "#111827",
+        "100": "#1F2937",
+        "200": "#374151",
+        "300": "#4B5563",
+        "400": "#6B7280",
+        "500": "#9CA3AF",
+        "600": "#D1D5DB",
+        "700": "#E5E7EB",
+        "800": "#F3F4F6",
+        "900": "#F9FAFB",
+        "950": "#FFFFFF"
+      },
+      "background": {
+        "primary": "#0F0F0F",
+        "secondary": "#171717",
+        "tertiary": "#1F1F1F",
+        "elevated": "#262626",
+        "overlay": "rgba(0, 0, 0, 0.75)"
+      },
+      "surface": {
+        "card": "#1A1A1A",
+        "cardHover": "#262626",
+        "modal": "#1F1F1F",
+        "dropdown": "#262626",
+        "tooltip": "#F9FAFB"
+      },
+      "text": {
+        "primary": "#F9FAFB",
+        "secondary": "#D1D5DB",
+        "tertiary": "#9CA3AF",
+        "disabled": "#6B7280",
+        "inverse": "#111827",
+        "link": "#818CF8",
+        "linkHover": "#A5B4FC"
+      },
+      "border": {
+        "default": "#374151",
+        "light": "#1F2937",
+        "medium": "#4B5563",
+        "dark": "#6B7280",
+        "focus": "#818CF8",
+        "error": "#F87171",
+        "success": "#4ADE80"
+      }
+    }
+  },
+  "gradients": {
+    "primary": "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
+    "secondary": "linear-gradient(135deg, #14B8A6 0%, #06B6D4 100%)",
+    "accent": "linear-gradient(135deg, #F97316 0%, #FB923C 100%)",
+    "hero": "linear-gradient(135deg, #6366F1 0%, #EC4899 50%, #F97316 100%)",
+    "success": "linear-gradient(135deg, #22C55E 0%, #10B981 100%)",
+    "warm": "linear-gradient(135deg, #F97316 0%, #EC4899 100%)",
+    "cool": "linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%)",
+    "learning": "linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%)",
+    "celebration": "linear-gradient(135deg, #FFD700 0%, #F97316 100%)"
+  },
+  "shadows": {
+    "light": {
+      "xs": "0 1px 2px rgba(0, 0, 0, 0.05)",
+      "sm": "0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06)",
+      "md": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+      "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
+      "xl": "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
+      "xxl": "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+      "inner": "inset 0 2px 4px rgba(0, 0, 0, 0.06)",
+      "primary": "0 4px 14px rgba(99, 102, 241, 0.4)",
+      "success": "0 4px 14px rgba(34, 197, 94, 0.4)",
+      "error": "0 4px 14px rgba(239, 68, 68, 0.4)"
+    },
+    "dark": {
+      "xs": "0 1px 2px rgba(0, 0, 0, 0.3)",
+      "sm": "0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3)",
+      "md": "0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3)",
+      "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3)",
+      "xl": "0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3)",
+      "xxl": "0 25px 50px -12px rgba(0, 0, 0, 0.6)",
+      "inner": "inset 0 2px 4px rgba(0, 0, 0, 0.3)",
+      "primary": "0 4px 14px rgba(129, 140, 248, 0.3)",
+      "success": "0 4px 14px rgba(74, 222, 128, 0.3)",
+      "error": "0 4px 14px rgba(248, 113, 113, 0.3)"
+    }
+  },
+  "cssVariables": {
+    "light": {
+      "--color-primary": "#6366F1",
+      "--color-primary-hover": "#4F46E5",
+      "--color-secondary": "#14B8A6",
+      "--color-accent": "#F97316",
+      "--color-success": "#22C55E",
+      "--color-warning": "#F59E0B",
+      "--color-error": "#EF4444",
+      "--color-info": "#3B82F6",
+      "--color-bg-primary": "#FFFFFF",
+      "--color-bg-secondary": "#F9FAFB",
+      "--color-bg-tertiary": "#F3F4F6",
+      "--color-text-primary": "#111827",
+      "--color-text-secondary": "#4B5563",
+      "--color-text-tertiary": "#6B7280",
+      "--color-border-default": "#E5E7EB",
+      "--color-border-focus": "#6366F1"
+    },
+    "dark": {
+      "--color-primary": "#818CF8",
+      "--color-primary-hover": "#A5B4FC",
+      "--color-secondary": "#2DD4BF",
+      "--color-accent": "#FB923C",
+      "--color-success": "#4ADE80",
+      "--color-warning": "#FBBF24",
+      "--color-error": "#F87171",
+      "--color-info": "#60A5FA",
+      "--color-bg-primary": "#0F0F0F",
+      "--color-bg-secondary": "#171717",
+      "--color-bg-tertiary": "#1F1F1F",
+      "--color-text-primary": "#F9FAFB",
+      "--color-text-secondary": "#D1D5DB",
+      "--color-text-tertiary": "#9CA3AF",
+      "--color-border-default": "#374151",
+      "--color-border-focus": "#818CF8"
+    }
+  }
+}

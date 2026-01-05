@@ -338,7 +338,7 @@
 
 ---
 
-### US-4.2: Browse Chapters
+### US-5.2: Browse Chapters
 **As a** student
 **I want to** see all chapters within a subject
 **So that** I can navigate to specific topics
@@ -355,7 +355,7 @@
 
 ---
 
-### US-4.3: Browse Lessons
+### US-5.3: Browse Lessons
 **As a** student
 **I want to** see all lessons within a chapter
 **So that** I can choose a specific lesson to study
@@ -372,7 +372,7 @@
 
 ---
 
-### US-4.4: Watch Video Lesson
+### US-5.4: Watch Video Lesson
 **As a** student
 **I want to** watch a video lesson
 **So that** I can learn the content
@@ -390,7 +390,7 @@
 
 ---
 
-### US-4.5: Resume Video Playback
+### US-5.5: Resume Video Playback
 **As a** student
 **I want to** resume a video from where I left off
 **So that** I don't have to find my place again
@@ -406,7 +406,7 @@
 
 ---
 
-### US-4.6: Read Lesson Text Content
+### US-5.6: Read Lesson Text Content
 **As a** student
 **I want to** read the text content of a lesson
 **So that** I can review without watching the video
@@ -422,7 +422,7 @@
 
 ---
 
-### US-4.7: Mark Lesson as Complete
+### US-5.7: Mark Lesson as Complete
 **As a** student
 **I want to** mark a lesson as complete
 **So that** I can track what I've studied
@@ -438,9 +438,9 @@
 
 ---
 
-## 5. Quiz Stories
+## 6. Quiz Stories
 
-### US-5.1: View Available Quizzes
+### US-6.1: View Available Quizzes
 **As a** student
 **I want to** see quizzes available for a lesson
 **So that** I can test my knowledge
@@ -456,7 +456,7 @@
 
 ---
 
-### US-5.2: Start Quiz
+### US-6.2: Start Quiz
 **As a** student
 **I want to** start a quiz
 **So that** I can test my understanding
@@ -472,7 +472,7 @@
 
 ---
 
-### US-5.3: Answer Multiple Choice Question
+### US-6.3: Answer Multiple Choice Question
 **As a** student
 **I want to** answer a multiple choice question
 **So that** I can complete the quiz
@@ -489,7 +489,7 @@
 
 ---
 
-### US-5.4: Navigate Quiz Questions
+### US-6.4: Navigate Quiz Questions
 **As a** student
 **I want to** navigate between questions
 **So that** I can review and change my answers
@@ -506,7 +506,7 @@
 
 ---
 
-### US-5.5: Submit Quiz
+### US-6.5: Submit Quiz
 **As a** student
 **I want to** submit my quiz answers
 **So that** I can see my results
@@ -522,7 +522,7 @@
 
 ---
 
-### US-5.6: View Quiz Results with Feedback
+### US-6.6: View Quiz Results with Feedback
 **As a** student
 **I want to** see my quiz results with explanations
 **So that** I can learn from my mistakes
@@ -542,7 +542,7 @@
 
 ---
 
-### US-5.7: Retry Quiz
+### US-6.7: Retry Quiz
 **As a** student
 **I want to** retry a quiz
 **So that** I can improve my score
@@ -558,9 +558,9 @@
 
 ---
 
-## 6. Mock Exam Stories
+## 7. Mock Exam Stories
 
-### US-6.1: View Available Mock Exams
+### US-7.1: View Available Mock Exams
 **As a** student
 **I want to** see available mock exams
 **So that** I can practice for the real exam
@@ -577,7 +577,7 @@
 
 ---
 
-### US-6.2: Start Timed Mock Exam
+### US-7.2: Start Timed Mock Exam
 **As a** student
 **I want to** start a timed mock exam
 **So that** I can simulate real exam conditions
@@ -595,7 +595,7 @@
 
 ---
 
-### US-6.3: Auto-Submit on Timeout
+### US-7.3: Auto-Submit on Timeout
 **As a** student taking a mock exam
 **I want** the exam to auto-submit when time expires
 **So that** the experience matches real exam conditions
@@ -611,7 +611,7 @@
 
 ---
 
-### US-6.4: View Detailed Exam Results
+### US-7.4: View Detailed Exam Results
 **As a** student
 **I want to** see detailed mock exam results
 **So that** I can understand my performance
@@ -629,7 +629,7 @@
 
 ---
 
-### US-6.5: Review Exam Questions
+### US-7.5: Review Exam Questions
 **As a** student
 **I want to** review my exam answers after completion
 **So that** I can learn from mistakes
@@ -645,9 +645,9 @@
 
 ---
 
-## 7. Progress Tracking Stories
+## 8. Progress Tracking Stories
 
-### US-7.1: View Overall Progress
+### US-8.1: View Overall Progress
 **As a** student
 **I want to** see my overall learning progress
 **So that** I know how much I've completed
@@ -663,7 +663,7 @@
 
 ---
 
-### US-7.2: View Subject Progress
+### US-8.2: View Subject Progress
 **As a** student
 **I want to** see my progress per subject
 **So that** I know which subjects need more attention
@@ -679,7 +679,7 @@
 
 ---
 
-### US-7.3: View Chapter Progress
+### US-8.3: View Chapter Progress
 **As a** student
 **I want to** see my progress per chapter
 **So that** I can identify gaps in my learning
@@ -695,7 +695,7 @@
 
 ---
 
-### US-7.4: View Exam Readiness Score
+### US-8.4: View Exam Readiness Score
 **As a** student
 **I want to** see my exam readiness score
 **So that** I know if I'm prepared for the exam
@@ -712,7 +712,7 @@
 
 ---
 
-### US-7.5: Identify Weak Areas
+### US-8.5: Identify Weak Areas
 **As a** student
 **I want to** see my weakest topics
 **So that** I can focus my study time effectively
@@ -728,7 +728,7 @@
 
 ---
 
-### US-7.6: View Learning Streak
+### US-8.6: View Learning Streak
 **As a** student
 **I want to** see my daily learning streak
 **So that** I stay motivated to study every day
@@ -744,9 +744,9 @@
 
 ---
 
-## 8. Offline & Download Stories
+## 9. Offline & Download Stories
 
-### US-8.1: Download Lesson for Offline
+### US-9.1: Download Lesson for Offline
 **As a** student
 **I want to** download a lesson
 **So that** I can study without internet
@@ -763,7 +763,7 @@
 
 ---
 
-### US-8.2: Download Chapter/Subject
+### US-9.2: Download Chapter/Subject
 **As a** student
 **I want to** download an entire chapter or subject
 **So that** I can study offline efficiently
@@ -779,7 +779,7 @@
 
 ---
 
-### US-8.3: View Downloaded Content
+### US-9.3: View Downloaded Content
 **As a** student
 **I want to** see all my downloaded content
 **So that** I can access it when offline
@@ -795,7 +795,7 @@
 
 ---
 
-### US-8.4: Delete Downloaded Content
+### US-9.4: Delete Downloaded Content
 **As a** student
 **I want to** delete downloaded content
 **So that** I can free up storage space
@@ -811,7 +811,7 @@
 
 ---
 
-### US-8.5: Study Offline
+### US-9.5: Study Offline
 **As a** student
 **I want to** study using downloaded content
 **So that** I can learn without internet
@@ -827,7 +827,7 @@
 
 ---
 
-### US-8.6: Sync Progress When Online
+### US-9.6: Sync Progress When Online
 **As a** student
 **I want to** sync my offline progress when I'm online again
 **So that** my progress is saved to the server
@@ -844,7 +844,7 @@
 
 ---
 
-### US-8.7: Submit Quiz Offline
+### US-9.7: Submit Quiz Offline
 **As a** student
 **I want to** submit a quiz while offline
 **So that** I can continue learning without waiting for internet
@@ -860,7 +860,7 @@
 
 ---
 
-### US-8.8: Manage Download Storage
+### US-9.8: Manage Download Storage
 **As a** student
 **I want to** see how much storage I'm using
 **So that** I can manage my device space
@@ -876,7 +876,7 @@
 
 ---
 
-### US-8.9: Auto-Expire Old Downloads
+### US-9.9: Auto-Expire Old Downloads
 **As a** student
 **I want** old downloads to expire automatically
 **So that** my storage doesn't fill up
@@ -892,9 +892,9 @@
 
 ---
 
-## 9. Subscription & Payment Stories
+## 10. Subscription & Payment Stories
 
-### US-9.1: View Subscription Plans
+### US-10.1: View Subscription Plans
 **As a** student
 **I want to** see available subscription plans
 **So that** I can choose one to access premium content
@@ -910,7 +910,7 @@
 
 ---
 
-### US-9.2: Subscribe with Orange Money
+### US-10.2: Subscribe with Orange Money
 **As a** student
 **I want to** pay with Orange Money
 **So that** I can subscribe using my mobile money
@@ -927,7 +927,7 @@
 
 ---
 
-### US-9.3: Subscribe with Moov Money
+### US-10.3: Subscribe with Moov Money
 **As a** student
 **I want to** pay with Moov Money
 **So that** I can use my preferred mobile money provider
@@ -944,7 +944,7 @@
 
 ---
 
-### US-9.4: View Subscription Status
+### US-10.4: View Subscription Status
 **As a** subscribed user
 **I want to** see my subscription status
 **So that** I know when it expires
@@ -960,7 +960,7 @@
 
 ---
 
-### US-9.5: Handle Payment Failure
+### US-10.5: Handle Payment Failure
 **As a** student making a payment
 **I want to** see clear error messages if payment fails
 **So that** I can try again or get help
@@ -977,7 +977,7 @@
 
 ---
 
-### US-9.6: Handle Payment Timeout
+### US-10.6: Handle Payment Timeout
 **As a** student making a payment
 **I want to** know if my payment is pending
 **So that** I don't pay twice
@@ -993,7 +993,7 @@
 
 ---
 
-### US-9.7: Access Premium Content
+### US-10.7: Access Premium Content
 **As a** subscribed user
 **I want to** access all premium content
 **So that** I can study everything
@@ -1009,7 +1009,7 @@
 
 ---
 
-### US-9.8: Prompt Upgrade for Free Users
+### US-10.8: Prompt Upgrade for Free Users
 **As a** free user
 **I want to** be prompted to upgrade when accessing premium content
 **So that** I know I need to subscribe
@@ -1026,9 +1026,9 @@
 
 ---
 
-## 10. Q&A Stories
+## 11. Q&A Stories
 
-### US-10.1: Ask Question on Lesson
+### US-11.1: Ask Question on Lesson
 **As a** student
 **I want to** ask a question about a lesson
 **So that** I can get help understanding the content
@@ -1045,7 +1045,7 @@
 
 ---
 
-### US-10.2: View Questions on Lesson
+### US-11.2: View Questions on Lesson
 **As a** student
 **I want to** see questions from other students
 **So that** I can learn from their questions too
@@ -1062,7 +1062,7 @@
 
 ---
 
-### US-10.3: View Answer to My Question
+### US-11.3: View Answer to My Question
 **As a** student
 **I want to** see when my question is answered
 **So that** I can learn from the teacher's response
@@ -1078,9 +1078,9 @@
 
 ---
 
-## 11. Gamification Stories
+## 12. Gamification Stories
 
-### US-11.1: Earn XP for Completing Lessons
+### US-12.1: Earn XP for Completing Lessons
 **As a** student
 **I want to** earn XP when I complete lessons
 **So that** I feel rewarded for studying
@@ -1095,7 +1095,7 @@
 
 ---
 
-### US-11.2: Earn XP for Passing Quizzes
+### US-12.2: Earn XP for Passing Quizzes
 **As a** student
 **I want to** earn XP when I pass quizzes
 **So that** I'm motivated to do well
@@ -1110,7 +1110,7 @@
 
 ---
 
-### US-11.3: Level Up
+### US-12.3: Level Up
 **As a** student
 **I want to** level up as I earn XP
 **So that** I can see my progress
@@ -1126,7 +1126,7 @@
 
 ---
 
-### US-11.4: View My Level and XP
+### US-12.4: View My Level and XP
 **As a** student
 **I want to** see my current level and XP
 **So that** I know my standing
@@ -1141,7 +1141,7 @@
 
 ---
 
-### US-11.5: Earn Streak Bonus XP
+### US-12.5: Earn Streak Bonus XP
 **As a** student
 **I want to** earn bonus XP for study streaks
 **So that** I'm motivated to study daily
@@ -1157,9 +1157,9 @@
 
 ---
 
-## 12. Notification Stories
+## 13. Notification Stories
 
-### US-12.1: Receive Daily Study Reminder
+### US-13.1: Receive Daily Study Reminder
 **As a** student
 **I want to** receive daily study reminders
 **So that** I don't forget to study
@@ -1175,7 +1175,7 @@
 
 ---
 
-### US-12.2: Receive Streak Warning
+### US-13.2: Receive Streak Warning
 **As a** student
 **I want to** be warned before losing my streak
 **So that** I can maintain my progress
@@ -1190,7 +1190,7 @@
 
 ---
 
-### US-12.3: Receive Exam Countdown Alerts
+### US-13.3: Receive Exam Countdown Alerts
 **As a** student
 **I want to** receive countdown alerts before exams
 **So that** I stay focused on preparation
@@ -1205,7 +1205,7 @@
 
 ---
 
-### US-12.4: Receive Question Answered Notification
+### US-13.4: Receive Question Answered Notification
 **As a** student
 **I want to** be notified when my question is answered
 **So that** I can see the response quickly
@@ -1220,7 +1220,7 @@
 
 ---
 
-### US-12.5: Manage Notification Preferences
+### US-13.5: Manage Notification Preferences
 **As a** student
 **I want to** control which notifications I receive
 **So that** I'm not overwhelmed
@@ -1237,9 +1237,9 @@
 
 ---
 
-## 13. Teacher Stories
+## 14. Teacher Stories
 
-### US-13.1: Access Teacher Dashboard
+### US-14.1: Access Teacher Dashboard
 **As a** teacher
 **I want to** access the teacher dashboard
 **So that** I can manage my content and see student progress
@@ -1256,7 +1256,7 @@
 
 ---
 
-### US-13.2: Create New Lesson
+### US-14.2: Create New Lesson
 **As a** teacher
 **I want to** create a new lesson
 **So that** students have content to learn
@@ -1273,7 +1273,7 @@
 
 ---
 
-### US-13.3: Edit Existing Lesson
+### US-14.3: Edit Existing Lesson
 **As a** teacher
 **I want to** edit an existing lesson
 **So that** I can fix errors or update content
@@ -1289,7 +1289,7 @@
 
 ---
 
-### US-13.4: Create Quiz
+### US-14.4: Create Quiz
 **As a** teacher
 **I want to** create a quiz for a lesson
 **So that** students can test their knowledge
@@ -1307,7 +1307,7 @@
 
 ---
 
-### US-13.5: Create Mock Exam
+### US-14.5: Create Mock Exam
 **As a** teacher
 **I want to** create a mock exam
 **So that** students can practice for real exams
@@ -1324,7 +1324,7 @@
 
 ---
 
-### US-13.6: Answer Student Questions
+### US-14.6: Answer Student Questions
 **As a** teacher
 **I want to** answer student questions
 **So that** I can help them understand
@@ -1341,7 +1341,7 @@
 
 ---
 
-### US-13.7: View Student Progress
+### US-14.7: View Student Progress
 **As a** teacher
 **I want to** see overall student progress
 **So that** I can identify struggling areas
@@ -1357,9 +1357,9 @@
 
 ---
 
-## 14. Admin Stories
+## 15. Admin Stories
 
-### US-14.1: Access Admin Dashboard
+### US-15.1: Access Admin Dashboard
 **As an** admin
 **I want to** access the admin dashboard
 **So that** I can manage teachers, content, and view platform analytics
@@ -1376,7 +1376,7 @@
 
 ---
 
-### US-14.2: Manage Teachers
+### US-15.2: Manage Teachers
 **As an** admin
 **I want to** manage teacher accounts
 **So that** I can control who creates content
@@ -1393,7 +1393,7 @@
 
 ---
 
-### US-14.3: Approve/Reject Content
+### US-15.3: Approve/Reject Content
 **As an** admin
 **I want to** approve or reject teacher-submitted content
 **So that** only quality content is published
@@ -1410,7 +1410,7 @@
 
 ---
 
-### US-14.4: View Platform Analytics
+### US-15.4: View Platform Analytics
 **As an** admin
 **I want to** view platform analytics
 **So that** I can track platform performance
@@ -1427,7 +1427,7 @@
 
 ---
 
-### US-14.5: Manage Subscriptions
+### US-15.5: Manage Subscriptions
 **As an** admin
 **I want to** view and manage student subscriptions
 **So that** I can handle subscription issues
@@ -1444,7 +1444,7 @@
 
 ---
 
-### US-14.6: Handle Support Requests
+### US-15.6: Handle Support Requests
 **As an** admin
 **I want to** view and respond to support requests
 **So that** I can help users with issues
@@ -1461,7 +1461,7 @@
 
 ---
 
-### US-14.7: Manage Subjects and Chapters
+### US-15.7: Manage Subjects and Chapters
 **As an** admin
 **I want to** create and organize subjects and chapters
 **So that** content is properly structured
@@ -1478,9 +1478,9 @@
 
 ---
 
-## 15. Super Admin Stories
+## 16. Super Admin Stories
 
-### US-15.1: Access Super Admin Dashboard
+### US-16.1: Access Super Admin Dashboard
 **As a** super admin
 **I want to** access the super admin dashboard
 **So that** I have full control over the platform
@@ -1497,7 +1497,7 @@
 
 ---
 
-### US-15.2: Manage Admins
+### US-16.2: Manage Admins
 **As a** super admin
 **I want to** manage admin accounts
 **So that** I can control platform administration
@@ -1515,7 +1515,7 @@
 
 ---
 
-### US-15.3: Configure Payment Providers
+### US-16.3: Configure Payment Providers
 **As a** super admin
 **I want to** configure payment provider settings
 **So that** payments work correctly
@@ -1533,7 +1533,7 @@
 
 ---
 
-### US-15.4: Process Refunds
+### US-16.4: Process Refunds
 **As a** super admin
 **I want to** process refunds for subscriptions
 **So that** users can be reimbursed when needed
@@ -1551,7 +1551,7 @@
 
 ---
 
-### US-15.5: Manage System Settings
+### US-16.5: Manage System Settings
 **As a** super admin
 **I want to** configure system-wide settings
 **So that** the platform operates correctly
@@ -1569,7 +1569,7 @@
 
 ---
 
-### US-15.6: View System Logs
+### US-16.6: View System Logs
 **As a** super admin
 **I want to** view system logs and audit trails
 **So that** I can troubleshoot issues and monitor security
@@ -1587,7 +1587,7 @@
 
 ---
 
-### US-15.7: Manage All Users
+### US-16.7: Manage All Users
 **As a** super admin
 **I want to** manage all user accounts
 **So that** I can handle any user issue
@@ -1605,7 +1605,7 @@
 
 ---
 
-### US-15.8: Backup and Restore
+### US-16.8: Backup and Restore
 **As a** super admin
 **I want to** manage system backups
 **So that** data is protected
@@ -1622,7 +1622,7 @@
 
 ---
 
-### US-15.9: Manage API Access
+### US-16.9: Manage API Access
 **As a** super admin
 **I want to** manage API keys and integrations
 **So that** external systems can integrate securely
@@ -1639,9 +1639,9 @@
 
 ---
 
-## 16. Use Case Diagrams
+## 17. Use Case Diagrams
 
-### 16.1 Student Use Cases
+### 17.1 Student Use Cases
 
 ```
                                     ┌─────────────────────────────────────────┐
@@ -1708,7 +1708,7 @@
                                     └─────────────────────────────────────────┘
 ```
 
-### 16.2 Teacher Use Cases
+### 17.2 Teacher Use Cases
 
 ```
                                     ┌─────────────────────────────────────────┐
@@ -1740,7 +1740,7 @@
                                     └─────────────────────────────────────────┘
 ```
 
-### 16.3 Admin Use Cases
+### 17.3 Admin Use Cases
 
 ```
                                     ┌─────────────────────────────────────────┐
@@ -1779,7 +1779,7 @@
                                     └─────────────────────────────────────────┘
 ```
 
-### 16.4 Super Admin Use Cases
+### 17.4 Super Admin Use Cases
 
 ```
                                     ┌─────────────────────────────────────────┐
@@ -1820,7 +1820,7 @@
                                     └─────────────────────────────────────────┘
 ```
 
-### 16.5 Payment Flow Use Case
+### 17.5 Payment Flow Use Case
 
 ```
 ┌──────────┐         ┌──────────┐         ┌──────────┐         ┌──────────┐
