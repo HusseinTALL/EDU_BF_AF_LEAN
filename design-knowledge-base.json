@@ -1,0 +1,2335 @@
+{
+  "metadata": {
+    "source": "UXPeak UI/UX Playbook 2024",
+    "version": "4.0",
+    "extractedFrom": ["1.pdf", "2.pdf", "3.pdf", "4.pdf", "5.pdf", "6.pdf", "7.pdf", "8.pdf", "9.pdf", "10.pdf", "11.pdf", "12.pdf", "13.pdf", "14.pdf", "15.pdf"],
+    "totalPages": 142,
+    "categories": 26,
+    "lastUpdated": "2026-01-04",
+    "totalPrinciples": 77,
+    "newCategoriesV4": ["Cognitive Load", "Form Design", "Dialogs and Modals", "Content Presentation", "Mobile Design", "Empty and Error States", "Navigation", "Visual Techniques"]
+  },
+  "principles": [
+    {
+      "id": "vh-001",
+      "category": "Visual Hierarchy",
+      "principle": "Guide User Attention Through Visual Weight",
+      "description": "Visual hierarchy is about prioritizing the most important information. Users should immediately understand what's most important on a page through visual cues like size, color, weight, and position.",
+      "doRules": [
+        "Make the most important element the largest or most prominent",
+        "Use size to indicate importance - bigger = more important",
+        "Use color intensity to create hierarchy - darker colors for important elements",
+        "Use font weight to emphasize key information",
+        "Position important elements at the top or center of the viewport",
+        "Create clear focal points that draw the user's eye first",
+        "Use visual weight to create a clear reading path"
+      ],
+      "dontRules": [
+        "Don't make everything the same size or visual weight",
+        "Don't emphasize secondary elements over primary ones",
+        "Don't use too many focal points that compete for attention",
+        "Don't bury important information in cluttered layouts",
+        "Don't let decorative elements overshadow functional ones"
+      ],
+      "examples": [
+        "Headlines should be larger and bolder than body text",
+        "Primary CTAs should be more visually prominent than secondary actions",
+        "Price or key metrics should stand out on product cards",
+        "Navigation items should have consistent but lower visual weight than main content"
+      ]
+    },
+    {
+      "id": "vh-002",
+      "category": "Visual Hierarchy",
+      "principle": "Color Creates Hierarchy",
+      "description": "Dark colors naturally appear more important than light colors. Use color value (lightness/darkness) strategically to establish information hierarchy.",
+      "doRules": [
+        "Use darker colors for primary/important text and elements",
+        "Use lighter/muted colors for secondary information",
+        "Use brand colors sparingly for maximum impact on key elements",
+        "Create 3-4 levels of text color hierarchy (primary, secondary, tertiary, disabled)"
+      ],
+      "dontRules": [
+        "Don't use the same color intensity for all text",
+        "Don't make labels darker than values they describe",
+        "Don't use bright/saturated colors for large text blocks"
+      ],
+      "examples": [
+        "Primary text: #1A1A1A or near-black",
+        "Secondary text: #666666 or gray",
+        "Tertiary/helper text: #999999 or light gray",
+        "Disabled text: #CCCCCC"
+      ]
+    },
+    {
+      "id": "prox-001",
+      "category": "Proximity",
+      "principle": "Gestalt Law of Proximity",
+      "description": "Elements that are close together are perceived as related. The space between elements communicates their relationship. This is one of the most fundamental principles for organizing information.",
+      "doRules": [
+        "Group related items close together",
+        "Separate unrelated items with more whitespace",
+        "Use consistent spacing to show groupings",
+        "Make the spacing between groups larger than spacing within groups",
+        "Use proximity before adding borders or backgrounds to group elements"
+      ],
+      "dontRules": [
+        "Don't space all elements equally regardless of relationship",
+        "Don't place unrelated elements close together",
+        "Don't rely solely on borders/boxes to show relationships when spacing can do it"
+      ],
+      "examples": [
+        "Form label should be closer to its input than to other form fields",
+        "Related metrics should be grouped together on dashboards",
+        "Navigation items in the same section should be visually grouped"
+      ],
+      "spacingRules": {
+        "relatedItems": "8-12px",
+        "unrelatedItems": "24-32px",
+        "sectionSeparation": "32-48px"
+      }
+    },
+    {
+      "id": "clar-001",
+      "category": "Clarity",
+      "principle": "Balance Simplicity with Necessary Information",
+      "description": "Clarity means users understand the interface without confusion. It's about finding the balance between oversimplification (hiding needed info) and overwhelming complexity (showing too much).",
+      "doRules": [
+        "Show all information users need to make decisions",
+        "Use clear, descriptive labels",
+        "Provide context where actions might be confusing",
+        "Use progressive disclosure for complex information",
+        "Test with real users to identify confusion points"
+      ],
+      "dontRules": [
+        "Don't hide important information for the sake of minimalism",
+        "Don't assume users will 'figure it out'",
+        "Don't use jargon or technical terms without explanation",
+        "Don't oversimplify to the point of removing necessary context"
+      ],
+      "examples": [
+        "Pricing pages should show all costs, not hide fees",
+        "Form fields should indicate required vs optional",
+        "Error messages should explain what went wrong AND how to fix it"
+      ]
+    },
+    {
+      "id": "align-001",
+      "category": "Alignment",
+      "principle": "Left-Align Text Content",
+      "description": "Left alignment is the default for most content because it creates a consistent starting point for the eye. This is especially important for body text and lists.",
+      "doRules": [
+        "Left-align body text, paragraphs, and descriptions",
+        "Left-align form labels and inputs",
+        "Left-align list items",
+        "Maintain consistent left edge for readability"
+      ],
+      "dontRules": [
+        "Don't center-align long blocks of text",
+        "Don't use justified text (creates uneven spacing)"
+      ],
+      "examples": [
+        "Article content should be left-aligned",
+        "Navigation menus are typically left-aligned",
+        "Form fields work best with left-aligned labels"
+      ]
+    },
+    {
+      "id": "align-002",
+      "category": "Alignment",
+      "principle": "Right-Align Numbers and Prices",
+      "description": "Numbers, especially in tables or lists, should be right-aligned so decimal points and digits line up, making comparison easier.",
+      "doRules": [
+        "Right-align prices and currency values",
+        "Right-align numbers in data tables",
+        "Right-align statistics and metrics when in columns",
+        "Use tabular/monospace figures for better alignment"
+      ],
+      "dontRules": [
+        "Don't left-align columns of numbers",
+        "Don't center numbers in tables"
+      ],
+      "examples": [
+        "Shopping cart totals right-aligned",
+        "Financial data tables with right-aligned figures",
+        "Statistics dashboards with aligned metrics"
+      ]
+    },
+    {
+      "id": "align-003",
+      "category": "Alignment",
+      "principle": "Center-Align for Emphasis and CTAs",
+      "description": "Center alignment works for short, attention-grabbing content like headlines, CTAs, and hero sections. It creates focus but should be used sparingly.",
+      "doRules": [
+        "Center-align hero headlines and taglines",
+        "Center-align CTAs in hero sections",
+        "Center-align card titles when cards are centered",
+        "Use for empty states and confirmation messages"
+      ],
+      "dontRules": [
+        "Don't center-align more than 2-3 lines of text",
+        "Don't center-align body paragraphs",
+        "Don't mix center and left alignment randomly"
+      ],
+      "examples": [
+        "Landing page hero sections",
+        "Modal confirmations and success messages",
+        "Feature highlight sections"
+      ]
+    },
+    {
+      "id": "align-004",
+      "category": "Alignment",
+      "principle": "Use Grids and Auto-Layout",
+      "description": "Grids provide structure and consistency. Auto-layout (in design tools) or flexbox/grid (in code) ensures elements stay aligned as content changes.",
+      "doRules": [
+        "Use a consistent grid system (8px, 12-column, etc.)",
+        "Align elements to grid lines",
+        "Use auto-layout/flexbox for dynamic content",
+        "Keep gutters consistent throughout the design"
+      ],
+      "dontRules": [
+        "Don't place elements randomly without grid consideration",
+        "Don't use inconsistent margins and paddings",
+        "Don't break the grid without intentional reason"
+      ],
+      "examples": [
+        "12-column grid for web layouts",
+        "4-column grid for mobile",
+        "8px base grid for component spacing"
+      ]
+    },
+    {
+      "id": "cont-001",
+      "category": "Contrast",
+      "principle": "Meet WCAG Contrast Requirements",
+      "description": "Sufficient contrast ensures text is readable for all users, including those with visual impairments. WCAG requires minimum 4.5:1 ratio for normal text.",
+      "doRules": [
+        "Maintain minimum 4.5:1 contrast ratio for normal text (under 18px)",
+        "Maintain minimum 3:1 contrast ratio for large text (18px+ bold or 24px+)",
+        "Maintain minimum 3:1 contrast for UI components and graphics",
+        "Test contrast with accessibility tools",
+        "Consider users in bright environments (mobile outdoor use)"
+      ],
+      "dontRules": [
+        "Don't use light gray text on white backgrounds",
+        "Don't rely on color alone to convey information",
+        "Don't use pure black (#000) on pure white - slightly soften for comfortable reading"
+      ],
+      "examples": [
+        "Good contrast: #333333 on #FFFFFF (ratio ~12:1)",
+        "Acceptable: #767676 on #FFFFFF (ratio 4.54:1)",
+        "Bad: #999999 on #FFFFFF (ratio 2.85:1 - fails)"
+      ],
+      "contrastRatios": {
+        "normalTextMinimum": "4.5:1",
+        "largeTextMinimum": "3:1",
+        "uiComponentsMinimum": "3:1",
+        "enhancedLevel": "7:1"
+      }
+    },
+    {
+      "id": "cont-002",
+      "category": "Contrast",
+      "principle": "Use Contrast to Guide Focus",
+      "description": "Beyond accessibility, contrast is a tool for directing attention. High contrast draws the eye; low contrast recedes.",
+      "doRules": [
+        "Use high contrast for primary actions",
+        "Use lower contrast for secondary/tertiary elements",
+        "Create clear visual distinction between interactive and static elements",
+        "Use contrast to separate content sections"
+      ],
+      "dontRules": [
+        "Don't make everything high contrast (nothing stands out)",
+        "Don't make disabled elements look active"
+      ],
+      "examples": [
+        "Primary button: high contrast, filled",
+        "Secondary button: medium contrast, outlined",
+        "Disabled button: low contrast, muted colors"
+      ]
+    },
+    {
+      "id": "simp-001",
+      "category": "Simplicity",
+      "principle": "Remove Unnecessary Elements",
+      "description": "Every element should serve a purpose. If something doesn't help users achieve their goals, it's visual noise that increases cognitive load.",
+      "doRules": [
+        "Question every element: does this help users?",
+        "Remove decorative elements that don't aid comprehension",
+        "Reduce number of choices when possible",
+        "Use progressive disclosure to hide advanced options",
+        "Simplify navigation to essential paths"
+      ],
+      "dontRules": [
+        "Don't add elements just to fill space",
+        "Don't show all options when only some are commonly used",
+        "Don't use decorative borders, shadows, or effects without purpose",
+        "Don't include fields users rarely need"
+      ],
+      "examples": [
+        "Checkout flow: show only fields needed for purchase",
+        "Dashboard: show key metrics, not every possible data point",
+        "Forms: mark optional fields rather than requiring everything"
+      ]
+    },
+    {
+      "id": "simp-002",
+      "category": "Simplicity",
+      "principle": "Reduce Cognitive Load",
+      "description": "Users have limited mental processing capacity. Design should minimize the thinking required to understand and use the interface.",
+      "doRules": [
+        "Use familiar patterns and conventions",
+        "Group related information logically",
+        "Provide clear visual hierarchy",
+        "Use recognition over recall (show options, don't require memorization)",
+        "Break complex tasks into steps"
+      ],
+      "dontRules": [
+        "Don't create novel interaction patterns unnecessarily",
+        "Don't require users to remember information between screens",
+        "Don't present too many choices at once"
+      ],
+      "examples": [
+        "Use standard icons (hamburger menu, search magnifier)",
+        "Show recent items rather than requiring users to remember them",
+        "Wizard-style forms for complex processes"
+      ]
+    },
+    {
+      "id": "ws-001",
+      "category": "Whitespace",
+      "principle": "Start with More Space Than You Think",
+      "description": "Most designers add too little whitespace. Start with generous spacing and reduce only if necessary. Whitespace is not wasted space - it improves readability and focus.",
+      "doRules": [
+        "Begin designs with ample whitespace",
+        "Use whitespace to create visual breathing room",
+        "Let important elements have space around them",
+        "Use whitespace to separate sections instead of lines/borders",
+        "Increase whitespace on larger screens"
+      ],
+      "dontRules": [
+        "Don't fill every pixel with content",
+        "Don't reduce spacing just because there's 'empty' space",
+        "Don't confuse whitespace with emptiness - it's a design element"
+      ],
+      "examples": [
+        "Luxury brands use lots of whitespace to convey quality",
+        "Apple's product pages use generous whitespace",
+        "Reading apps increase margins for comfortable reading"
+      ]
+    },
+    {
+      "id": "ws-002",
+      "category": "Whitespace",
+      "principle": "Use a Consistent Spacing System",
+      "description": "A spacing system (scale) ensures consistency across the entire interface. Use multiples of a base unit (typically 4px or 8px) for all spacing.",
+      "doRules": [
+        "Establish a spacing scale based on 4px or 8px",
+        "Use only values from the scale",
+        "Document the spacing system for team consistency",
+        "Apply spacing consistently for same relationships"
+      ],
+      "dontRules": [
+        "Don't use arbitrary values like 13px, 17px, 21px",
+        "Don't eyeball spacing - use exact values",
+        "Don't mix different spacing systems"
+      ],
+      "examples": [
+        "4px scale: 4, 8, 12, 16, 24, 32, 48, 64, 96",
+        "8px scale: 8, 16, 24, 32, 48, 64, 80, 96, 128"
+      ],
+      "spacingScale": {
+        "base": 4,
+        "xxs": 4,
+        "xs": 8,
+        "sm": 12,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "xxl": 48,
+        "xxxl": 64
+      }
+    },
+    {
+      "id": "lay-001",
+      "category": "Layout",
+      "principle": "Order Matters for User Psychology",
+      "description": "The order in which you present information affects how users perceive it. Users read in F-patterns on web and expect important info first.",
+      "doRules": [
+        "Place most important information at the top/start",
+        "Follow natural reading patterns (F-pattern for web)",
+        "Put primary actions in prominent positions",
+        "Order form fields logically (name before address)",
+        "Consider mobile scrolling behavior"
+      ],
+      "dontRules": [
+        "Don't bury key information at the bottom",
+        "Don't place important actions in unexpected locations",
+        "Don't break conventional ordering without good reason"
+      ],
+      "examples": [
+        "E-commerce: product image and price above the fold",
+        "Forms: personal info, then address, then payment",
+        "Articles: headline, summary, then full content"
+      ]
+    },
+    {
+      "id": "lay-002",
+      "category": "Layout",
+      "principle": "Experiment with Creative Layouts",
+      "description": "While following conventions, explore creative ways to present information. Cards, grids, and creative layouts can make interfaces more engaging.",
+      "doRules": [
+        "Use card-based layouts for scannable content",
+        "Try different grid configurations",
+        "Use creative layouts for marketing/landing pages",
+        "Consider masonry layouts for image-heavy content",
+        "Design forms inspired by their final output"
+      ],
+      "dontRules": [
+        "Don't use creative layouts at expense of usability",
+        "Don't break conventions for core functional interfaces",
+        "Don't prioritize aesthetics over clarity"
+      ],
+      "examples": [
+        "Pinterest-style masonry grid for images",
+        "Bento-box layouts for dashboards",
+        "Card-based selection instead of radio buttons"
+      ]
+    },
+    {
+      "id": "lay-003",
+      "category": "Layout",
+      "principle": "Form Follows Function",
+      "description": "Design form inputs inspired by what the final output looks like. If creating a letter, make the form look like a letter being composed.",
+      "doRules": [
+        "Match form layout to the output format",
+        "Use inline editing where appropriate",
+        "Show live previews of form output",
+        "Make the form feel like the final product"
+      ],
+      "dontRules": [
+        "Don't create abstract forms for concrete outputs",
+        "Don't separate input from preview unnecessarily"
+      ],
+      "examples": [
+        "Email composer looks like an email",
+        "Invoice creator shows invoice preview",
+        "Presentation editor shows slides as you create them"
+      ]
+    },
+    {
+      "id": "bal-001",
+      "category": "Balance and Harmony",
+      "principle": "Create Visual Balance",
+      "description": "Balance is the distribution of visual weight across the design. A balanced design feels stable and comfortable; an unbalanced design feels unsettling.",
+      "doRules": [
+        "Distribute visual weight evenly (symmetrically or asymmetrically)",
+        "Balance heavy elements with whitespace",
+        "Consider both horizontal and vertical balance",
+        "Use grids to maintain structural balance"
+      ],
+      "dontRules": [
+        "Don't cluster all heavy elements on one side",
+        "Don't leave large empty areas unbalanced by content elsewhere",
+        "Don't ignore visual weight distribution"
+      ],
+      "examples": [
+        "Symmetrical layout: centered hero with balanced sidebar content",
+        "Asymmetrical balance: large image balanced by multiple smaller text elements",
+        "Header logo balanced by navigation on opposite side"
+      ]
+    },
+    {
+      "id": "bal-002",
+      "category": "Balance and Harmony",
+      "principle": "Maintain Proportion",
+      "description": "Elements should have proportional relationships that feel natural. Use consistent ratios and scaling throughout the design.",
+      "doRules": [
+        "Use proportional scaling for responsive elements",
+        "Maintain aspect ratios for images",
+        "Use mathematical ratios for pleasing proportions (golden ratio, rule of thirds)",
+        "Scale elements proportionally across breakpoints"
+      ],
+      "dontRules": [
+        "Don't stretch images out of proportion",
+        "Don't use wildly different proportions for similar elements",
+        "Don't ignore aspect ratios when resizing"
+      ],
+      "examples": [
+        "16:9 aspect ratio for video thumbnails",
+        "1:1 square for profile avatars",
+        "4:3 for product images"
+      ]
+    },
+    {
+      "id": "bal-003",
+      "category": "Balance and Harmony",
+      "principle": "Create Color Harmony",
+      "description": "Colors should work together harmoniously. Use color theory to select palettes that are visually pleasing and support the design goals.",
+      "doRules": [
+        "Use established color harmony rules (complementary, analogous, triadic)",
+        "Limit color palette to 3-5 main colors plus neutrals",
+        "Use 60-30-10 rule for color distribution",
+        "Ensure colors work for color-blind users"
+      ],
+      "dontRules": [
+        "Don't use too many colors without system",
+        "Don't combine clashing colors",
+        "Don't rely solely on color to convey meaning"
+      ],
+      "examples": [
+        "60% dominant color (backgrounds), 30% secondary (supporting), 10% accent (CTAs)",
+        "Complementary: blue primary with orange accents",
+        "Analogous: blue, blue-green, green for calm feel"
+      ]
+    },
+    {
+      "id": "cons-001",
+      "category": "Consistency",
+      "principle": "Consistent Shapes and Corner Radii",
+      "description": "Use the same shapes and corner radii throughout the design. Mixing sharp and rounded corners creates visual discord.",
+      "doRules": [
+        "Establish a border-radius scale and stick to it",
+        "Use consistent corner radius for similar elements",
+        "Match corner radius to the design personality (sharp = professional, rounded = friendly)"
+      ],
+      "dontRules": [
+        "Don't mix 4px, 8px, 12px, and 16px radius randomly",
+        "Don't use sharp corners for some buttons and rounded for others",
+        "Don't use different radii for the same component type"
+      ],
+      "examples": [
+        "Border radius scale: 4px (small), 8px (medium), 16px (large)",
+        "All buttons: 8px radius",
+        "All cards: 12px radius",
+        "All avatars: fully rounded (50%)"
+      ],
+      "radiusScale": {
+        "none": 0,
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "full": "9999px"
+      }
+    },
+    {
+      "id": "cons-002",
+      "category": "Consistency",
+      "principle": "Consistent Button Styles",
+      "description": "Buttons are one of the most important interactive elements. They must be consistent in appearance, size, and behavior throughout the application.",
+      "doRules": [
+        "Define button variants (primary, secondary, tertiary, ghost)",
+        "Use consistent sizing (small, medium, large)",
+        "Maintain consistent padding and font sizes",
+        "Apply consistent hover, active, and disabled states"
+      ],
+      "dontRules": [
+        "Don't create one-off button styles",
+        "Don't mix button sizes inconsistently",
+        "Don't use different padding for buttons of same size"
+      ],
+      "examples": [
+        "Primary: filled, brand color, used for main actions",
+        "Secondary: outlined, used for alternative actions",
+        "Tertiary: text-only, used for less important actions",
+        "Ghost: transparent, used in toolbars or dark backgrounds"
+      ],
+      "buttonSizes": {
+        "sm": {"height": 32, "paddingX": 12, "fontSize": 14},
+        "md": {"height": 40, "paddingX": 16, "fontSize": 16},
+        "lg": {"height": 48, "paddingX": 24, "fontSize": 18}
+      }
+    },
+    {
+      "id": "cons-003",
+      "category": "Consistency",
+      "principle": "Consistent Images and Placeholders",
+      "description": "Images should follow consistent aspect ratios, treatments, and placeholder styles. This creates visual rhythm and professional appearance.",
+      "doRules": [
+        "Use consistent aspect ratios for similar images",
+        "Apply consistent image treatments (rounded corners, shadows)",
+        "Use placeholder images/colors when loading",
+        "Maintain consistent thumbnail sizes"
+      ],
+      "dontRules": [
+        "Don't mix square and rectangular thumbnails in same grid",
+        "Don't use different corner treatments for images in same context",
+        "Don't stretch images to fit containers"
+      ],
+      "examples": [
+        "All product images: 1:1 square",
+        "All blog thumbnails: 16:9",
+        "All avatars: circular with same size"
+      ]
+    },
+    {
+      "id": "cons-004",
+      "category": "Consistency",
+      "principle": "Consistent Card Designs",
+      "description": "Cards are containers for related content. They should have consistent structure, spacing, and visual treatment throughout the application.",
+      "doRules": [
+        "Define card variants and use consistently",
+        "Maintain consistent internal spacing",
+        "Use same shadow, border, and radius for same card type",
+        "Keep card content structure consistent"
+      ],
+      "dontRules": [
+        "Don't vary card padding randomly",
+        "Don't mix different shadow styles for cards",
+        "Don't change card structure between similar uses"
+      ],
+      "examples": [
+        "All cards: 24px padding, 12px border-radius, subtle shadow",
+        "Consistent order: image, title, description, CTA",
+        "Same hover effects across all cards"
+      ]
+    },
+    {
+      "id": "cons-005",
+      "category": "Consistency",
+      "principle": "Consistent Icon Style",
+      "description": "Icons should share a consistent visual style throughout the interface. Mixing outlined and filled icons, or different icon weights, creates visual noise.",
+      "doRules": [
+        "Choose one icon style and stick with it (outlined OR filled)",
+        "Use consistent stroke width for outline icons",
+        "Maintain consistent icon sizes",
+        "Use icons from same icon family/set"
+      ],
+      "dontRules": [
+        "Don't mix outlined and filled icons randomly",
+        "Don't use icons from different icon families",
+        "Don't vary icon sizes for same use case",
+        "Don't use different stroke weights"
+      ],
+      "examples": [
+        "All icons: outlined, 1.5px stroke",
+        "Icon sizes: 16px (small), 20px (medium), 24px (large)",
+        "Use filled icons for selected/active states only"
+      ],
+      "iconSizes": {
+        "xs": 16,
+        "sm": 20,
+        "md": 24,
+        "lg": 32,
+        "xl": 48
+      }
+    },
+    {
+      "id": "vc-001",
+      "category": "Visual Cues",
+      "principle": "Use Icons to Speed Comprehension",
+      "description": "Icons help users understand content faster than text alone. They provide visual shortcuts that reduce reading time and cognitive load.",
+      "doRules": [
+        "Use recognizable icons for common actions",
+        "Pair icons with labels for clarity when needed",
+        "Use icons to differentiate categories or types",
+        "Place icons consistently (leading or trailing text)"
+      ],
+      "dontRules": [
+        "Don't use ambiguous or custom icons without labels",
+        "Don't overuse icons where text is clearer",
+        "Don't use icons inconsistently across similar elements"
+      ],
+      "examples": [
+        "Search icon in search bars",
+        "Settings gear icon for preferences",
+        "Category icons to quickly identify content types",
+        "Status icons (check, warning, error)"
+      ]
+    },
+    {
+      "id": "vc-002",
+      "category": "Visual Cues",
+      "principle": "Use Avatars and Photos for Human Context",
+      "description": "Avatars and photos help users identify content creators, participants, and personalize the interface. They add human context to data.",
+      "doRules": [
+        "Show user avatars in comments, messages, and profiles",
+        "Use consistent avatar sizes and shapes",
+        "Provide fallback initials or icons when no photo",
+        "Show author photos on content they created"
+      ],
+      "dontRules": [
+        "Don't mix avatar sizes inconsistently",
+        "Don't use low-quality placeholder avatars",
+        "Don't show avatars where they add no value"
+      ],
+      "examples": [
+        "Comment threads with user avatars",
+        "Team member cards with photos",
+        "Blog post bylines with author photos",
+        "Chat messages with sender avatars"
+      ]
+    },
+    {
+      "id": "vc-003",
+      "category": "Visual Cues",
+      "principle": "Use Images and Illustrations for Context",
+      "description": "Images and illustrations help users understand content before reading. They provide instant context and make interfaces more engaging.",
+      "doRules": [
+        "Use relevant images that support content meaning",
+        "Use illustrations to explain complex concepts",
+        "Use images to show product/service results",
+        "Optimize images for performance"
+      ],
+      "dontRules": [
+        "Don't use generic stock photos that add no meaning",
+        "Don't use images just to fill space",
+        "Don't use low-quality or stretched images"
+      ],
+      "examples": [
+        "Product images on e-commerce cards",
+        "Illustration on empty states explaining next steps",
+        "Hero images that show the product in use"
+      ]
+    },
+    {
+      "id": "vc-004",
+      "category": "Visual Cues",
+      "principle": "Use Color to Indicate Status and Categories",
+      "description": "Color coding helps users quickly understand status, categories, or severity. It works as a visual shortcut for classification.",
+      "doRules": [
+        "Use consistent color coding for statuses (green=success, red=error, yellow=warning)",
+        "Use category colors to differentiate content types",
+        "Ensure color meanings are consistent throughout app",
+        "Always pair color with text/icon for accessibility"
+      ],
+      "dontRules": [
+        "Don't use same color for different meanings",
+        "Don't rely on color alone (accessibility)",
+        "Don't use too many category colors"
+      ],
+      "examples": [
+        "Green badges for 'Active' status",
+        "Red alerts for error messages",
+        "Color-coded tags for categories",
+        "Progress indicators with color states"
+      ],
+      "statusColors": {
+        "success": "#22C55E",
+        "warning": "#F59E0B",
+        "error": "#EF4444",
+        "info": "#3B82F6",
+        "neutral": "#6B7280"
+      }
+    },
+    {
+      "id": "depth-001",
+      "category": "Depth and Texture",
+      "principle": "Use Shadows to Create Depth",
+      "description": "Shadows create visual hierarchy by suggesting elevation. Higher elements cast larger shadows and appear closer to the user.",
+      "doRules": [
+        "Use subtle shadows for slight elevation (cards)",
+        "Use stronger shadows for floating elements (modals, dropdowns)",
+        "Create a shadow scale with consistent values",
+        "Use soft shadows for modern appearance"
+      ],
+      "dontRules": [
+        "Don't use harsh, high-contrast shadows",
+        "Don't over-shadow everything",
+        "Don't use shadows inconsistently on same element types"
+      ],
+      "examples": [
+        "Card shadow: 0 1px 3px rgba(0,0,0,0.1)",
+        "Dropdown shadow: 0 4px 6px rgba(0,0,0,0.1)",
+        "Modal shadow: 0 25px 50px rgba(0,0,0,0.25)"
+      ],
+      "shadowScale": {
+        "sm": "0 1px 2px rgba(0, 0, 0, 0.05)",
+        "md": "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+        "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+        "xl": "0 20px 25px -5px rgba(0, 0, 0, 0.1)",
+        "xxl": "0 25px 50px -12px rgba(0, 0, 0, 0.25)"
+      }
+    },
+    {
+      "id": "depth-002",
+      "category": "Depth and Texture",
+      "principle": "Layer Elements Intentionally",
+      "description": "Layering creates visual hierarchy through stacking. Elements that float above others demand more attention and indicate interaction.",
+      "doRules": [
+        "Use elevation to indicate importance",
+        "Layer transient elements above permanent ones",
+        "Use overlays for modal backgrounds",
+        "Create clear stacking order (z-index scale)"
+      ],
+      "dontRules": [
+        "Don't have competing elements at same elevation",
+        "Don't obscure important content unnecessarily",
+        "Don't use z-index randomly without system"
+      ],
+      "examples": [
+        "Navigation bar above page content",
+        "Modal above overlay above content",
+        "Dropdown above its trigger button"
+      ],
+      "zIndexScale": {
+        "dropdown": 1000,
+        "sticky": 1100,
+        "fixed": 1200,
+        "modalBackdrop": 1300,
+        "modal": 1400,
+        "popover": 1500,
+        "tooltip": 1600
+      }
+    },
+    {
+      "id": "depth-003",
+      "category": "Depth and Texture",
+      "principle": "Use Overlays for Text on Images",
+      "description": "When placing text over images, use overlays to ensure readability. This maintains image impact while making text legible.",
+      "doRules": [
+        "Use dark overlays (gradient or solid) behind light text",
+        "Use gradient overlays that fade from transparent to dark",
+        "Ensure contrast ratio meets accessibility standards",
+        "Consider using scrim only where text appears"
+      ],
+      "dontRules": [
+        "Don't place text directly on busy images without overlay",
+        "Don't use overlays so dark that images are invisible",
+        "Don't use conflicting text and image colors"
+      ],
+      "examples": [
+        "Hero images with gradient overlay from bottom",
+        "Card images with dark scrim behind title",
+        "Banner images with semi-transparent overlay"
+      ],
+      "overlayOpacities": {
+        "light": 0.3,
+        "medium": 0.5,
+        "dark": 0.7
+      }
+    },
+    {
+      "id": "color-001",
+      "category": "Color Rules",
+      "principle": "Establish a Color System",
+      "description": "A color system provides consistent colors for all use cases: brand, UI states, backgrounds, text, and borders.",
+      "doRules": [
+        "Define primary and secondary brand colors",
+        "Create semantic colors for success, warning, error, info",
+        "Define neutral scale for text and backgrounds",
+        "Create color variations (light, default, dark) for flexibility"
+      ],
+      "dontRules": [
+        "Don't pick colors ad-hoc without system",
+        "Don't use too many variations of same color",
+        "Don't ignore accessibility in color choices"
+      ],
+      "examples": [
+        "Primary: Blue #3B82F6",
+        "Secondary: Purple #8B5CF6",
+        "Neutrals: Gray scale from #F9FAFB to #111827"
+      ],
+      "colorCategories": {
+        "primary": "Main brand color for key actions",
+        "secondary": "Supporting brand color",
+        "semantic": "Success, warning, error, info",
+        "neutral": "Grays for text, backgrounds, borders"
+      }
+    },
+    {
+      "id": "color-002",
+      "category": "Color Rules",
+      "principle": "Use Color Consistently for Meaning",
+      "description": "Colors should have consistent meaning throughout the application. If blue means 'link', it should always mean 'link'.",
+      "doRules": [
+        "Document color meanings and usage",
+        "Use same colors for same meanings app-wide",
+        "Reserve certain colors for specific uses (red for errors)",
+        "Train team on color usage guidelines"
+      ],
+      "dontRules": [
+        "Don't use error color (red) for non-error states",
+        "Don't use link color for non-interactive text",
+        "Don't change color meanings between screens"
+      ],
+      "examples": [
+        "Blue: interactive elements, links",
+        "Green: success, positive actions, available",
+        "Red: errors, destructive actions, unavailable",
+        "Yellow/Orange: warnings, caution"
+      ]
+    },
+    {
+      "id": "typo-001",
+      "category": "Typography",
+      "principle": "Establish Type Scale",
+      "description": "A type scale provides consistent font sizes throughout the application. Use mathematical ratios for harmonious sizing.",
+      "doRules": [
+        "Define 6-8 font sizes for all use cases",
+        "Use consistent scale ratio (1.125, 1.2, 1.25)",
+        "Map sizes to semantic names (body, heading, etc.)",
+        "Include line-height for each size"
+      ],
+      "dontRules": [
+        "Don't use arbitrary font sizes",
+        "Don't create too many size variations",
+        "Don't scale text below 12px (accessibility)"
+      ],
+      "examples": [
+        "xs: 12px, sm: 14px, base: 16px, lg: 18px, xl: 20px, 2xl: 24px, 3xl: 30px, 4xl: 36px"
+      ],
+      "typeScale": {
+        "xs": {"size": 12, "lineHeight": 16},
+        "sm": {"size": 14, "lineHeight": 20},
+        "base": {"size": 16, "lineHeight": 24},
+        "lg": {"size": 18, "lineHeight": 28},
+        "xl": {"size": 20, "lineHeight": 28},
+        "2xl": {"size": 24, "lineHeight": 32},
+        "3xl": {"size": 30, "lineHeight": 36},
+        "4xl": {"size": 36, "lineHeight": 40}
+      }
+    },
+    {
+      "id": "typo-002",
+      "category": "Typography",
+      "principle": "Optimize Line Length and Spacing",
+      "description": "Reading comfort depends on line length and spacing. Optimal line length is 50-75 characters. Line height should be 1.4-1.6 for body text.",
+      "doRules": [
+        "Limit line length to 50-75 characters",
+        "Use line-height 1.4-1.6 for body text",
+        "Increase line-height for smaller text",
+        "Add paragraph spacing between text blocks"
+      ],
+      "dontRules": [
+        "Don't stretch text across full viewport width",
+        "Don't use line-height below 1.3 for body text",
+        "Don't pack text blocks together without spacing"
+      ],
+      "examples": [
+        "max-width: 65ch for content columns",
+        "line-height: 1.5 for 16px body text",
+        "paragraph margin-bottom: 1em or 16px"
+      ],
+      "lineHeightRules": {
+        "headings": 1.2,
+        "bodyText": 1.5,
+        "smallText": 1.6,
+        "minimum": 1.3
+      }
+    },
+    {
+      "id": "typo-003",
+      "category": "Typography",
+      "principle": "Limit Font Families and Weights",
+      "description": "Using too many fonts or weights creates visual chaos. Limit to 1-2 font families and 3-4 weights for cohesion.",
+      "doRules": [
+        "Use maximum 2 font families (one for headings, one for body)",
+        "Limit weights to 3-4 variations",
+        "Ensure font pairs have enough contrast",
+        "Use variable fonts for flexibility without multiple files"
+      ],
+      "dontRules": [
+        "Don't use more than 2-3 font families",
+        "Don't use similar-looking fonts together",
+        "Don't use every available weight"
+      ],
+      "examples": [
+        "Single family: Inter with 400, 500, 600, 700 weights",
+        "Two families: Playfair Display (headings) + Source Sans Pro (body)",
+        "System fonts for performance: -apple-system, BlinkMacSystemFont, etc."
+      ],
+      "recommendedWeights": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700
+      }
+    },
+    {
+      "id": "depth-004",
+      "category": "Depth and Texture",
+      "principle": "Use Shadows for Dropdowns and Floating Elements",
+      "description": "Shadows on dropdowns and floating elements add depth, making them appear to float above the page and helping users focus on available options.",
+      "doRules": [
+        "Apply subtle shadows to dropdowns to make them stand out",
+        "Use shadows on floating elements like tooltips and popovers",
+        "Ensure shadows help distinguish interactive elements from static content",
+        "Use consistent shadow styles across similar floating elements"
+      ],
+      "dontRules": [
+        "Don't leave dropdowns without visual separation from background",
+        "Don't use shadows that are too harsh or prominent",
+        "Don't apply inconsistent shadows to similar elements"
+      ],
+      "examples": [
+        "Dropdown menus with soft shadow: box-shadow: 0 4px 6px rgba(0,0,0,0.1)",
+        "Tooltips floating above content with subtle elevation",
+        "Context menus with clear visual separation from page"
+      ]
+    },
+    {
+      "id": "depth-005",
+      "category": "Depth and Texture",
+      "principle": "Use Shadows for Elements Over Dynamic Backgrounds",
+      "description": "Elements overlapping dynamic or complex backgrounds (like maps or images) risk blending in. Shadows help them stand out and remain visible.",
+      "doRules": [
+        "Apply shadows to UI elements placed over maps or image backgrounds",
+        "Use shadows on labels, buttons, and controls over variable backgrounds",
+        "Ensure shadows provide enough contrast regardless of background content",
+        "Consider the full range of background variations when choosing shadow intensity"
+      ],
+      "dontRules": [
+        "Don't place elements over dynamic backgrounds without visual separation",
+        "Don't assume the background will always provide sufficient contrast"
+      ],
+      "examples": [
+        "Map labels with shadows: Active users indicator on map interface",
+        "Zoom controls with shadows over map backgrounds",
+        "Floating action buttons over image galleries"
+      ]
+    },
+    {
+      "id": "depth-006",
+      "category": "Depth and Texture",
+      "principle": "Use Soft Shadows",
+      "description": "Harsh or distinct shadows create an overbearing effect and look unprofessional. Soft shadows blend well with backgrounds and add depth without overwhelming the design.",
+      "doRules": [
+        "Use high blur values for softer shadow edges (48px+ blur)",
+        "Apply positive Y offset to simulate natural light from above",
+        "Use lighter shadow colors rather than dark grays or black",
+        "Keep shadows subtle - they should enhance, not dominate"
+      ],
+      "dontRules": [
+        "Don't use shadows with zero blur (creates harsh edges)",
+        "Don't use very dark shadow colors like #000000 or dark grays",
+        "Don't make shadows too prominent or attention-grabbing"
+      ],
+      "examples": [
+        "Good soft shadow: X:0, Y:12, Blur:48, Color:#E9E9E9",
+        "Bad harsh shadow: X:0, Y:0, Blur:48, Color:#9F9F9F"
+      ],
+      "shadowSettings": {
+        "recommended": {"x": 0, "y": 12, "blur": 48, "color": "#E9E9E9"},
+        "avoid": {"x": 0, "y": 0, "blur": 48, "color": "#9F9F9F"}
+      }
+    },
+    {
+      "id": "depth-007",
+      "category": "Depth and Texture",
+      "principle": "Match Shadow Color to Background",
+      "description": "Shadow color should complement the background color. On colored backgrounds, tint the shadow with that color instead of using pure gray.",
+      "doRules": [
+        "Tint shadows to match the background hue",
+        "On purple backgrounds, use purple-tinted shadows",
+        "On warm backgrounds, use warm-tinted shadows",
+        "Test shadows against the actual background color"
+      ],
+      "dontRules": [
+        "Don't use pure gray shadows on colored backgrounds",
+        "Don't use pure black shadows on any background",
+        "Don't ignore background color when choosing shadow color"
+      ],
+      "examples": [
+        "Purple background: Shadow color #CFC9DD instead of #C7C7C7",
+        "Yellow/cream background: Shadow color #E3D5B2 instead of #D8D8D8",
+        "Blue background: Shadow color with blue tint"
+      ]
+    },
+    {
+      "id": "depth-008",
+      "category": "Depth and Texture",
+      "principle": "Define Your Shadow System",
+      "description": "A shadow system is a rule book for consistent shadow usage across projects. Define at least three shadow styles for different elevation levels.",
+      "doRules": [
+        "Create a shadow scale with at least 3 levels (soft, medium, strong)",
+        "Document shadow values for team consistency",
+        "Match shadow intensity to brand style (minimal vs. bold)",
+        "Apply shadows consistently for same element types"
+      ],
+      "dontRules": [
+        "Don't use arbitrary shadow values without a system",
+        "Don't mix different shadow styles randomly",
+        "Don't ignore shadow consistency across the interface"
+      ],
+      "shadowSystemScale": {
+        "xs": "Subtle lift, buttons and thumbnails",
+        "sm": "Small cards, input focus states",
+        "md": "Modal dialogs, pop-up windows",
+        "lg": "Dropdown menus, important alerts",
+        "xl": "Highly elevated elements",
+        "xxl": "Maximum elevation, critical overlays"
+      },
+      "shadowUseCases": {
+        "soft": "Buttons, small cards, thumbnails - slight lift off page",
+        "medium": "Modals, pop-up windows - more focus needed",
+        "strong": "Dropdown menus, important alerts - must stand out"
+      }
+    },
+    {
+      "id": "depth-009",
+      "category": "Depth and Texture",
+      "principle": "Create Depth Through Outlines and Background Colors",
+      "description": "Use background color variations and thin outlines to create visual hierarchy and distinguish sections, especially in data-heavy interfaces like dashboards.",
+      "doRules": [
+        "Use light gray backgrounds with white cards for layered effect",
+        "Use thin outlines to segment areas and guide the eye",
+        "Create natural divisions through subtle color differences",
+        "Apply these techniques to improve dashboard readability"
+      ],
+      "dontRules": [
+        "Don't use pure white for everything - it can look too plain",
+        "Don't rely solely on shadows when color can achieve the same effect"
+      ],
+      "examples": [
+        "Dashboard: Light gray (#F5F5F5) background with white cards",
+        "Sidebar: Subtle background color difference from main content",
+        "Tables: Alternating row backgrounds for readability"
+      ]
+    },
+    {
+      "id": "border-001",
+      "category": "Borders",
+      "principle": "Don't Overdo It with Borders",
+      "description": "Overuse of borders clutters the interface, makes it look busy, confusing, or outdated. Use spacing and background colors instead of excessive borders.",
+      "doRules": [
+        "Use borders sparingly and intentionally",
+        "Prefer whitespace and color to separate sections",
+        "Remove unnecessary borders when spacing suffices",
+        "Use borders only when they add clear value"
+      ],
+      "dontRules": [
+        "Don't border every element or section",
+        "Don't use multiple borders close together",
+        "Don't rely on borders when spacing can achieve separation"
+      ],
+      "examples": [
+        "Good: Selection list with no borders, separated by whitespace",
+        "Bad: List with borders around each item creating visual overload"
+      ]
+    },
+    {
+      "id": "border-002",
+      "category": "Borders",
+      "principle": "Borders Should Be Thin and Light",
+      "description": "Thick, dark, or prominent borders overpower content and make interfaces feel heavy and outdated. Thin, light borders define sections elegantly.",
+      "doRules": [
+        "Use 1px borders as standard",
+        "Use light gray colors for borders (#E5E5E5 or lighter)",
+        "Keep borders subtle - they should define, not dominate",
+        "Maintain consistency in border thickness throughout"
+      ],
+      "dontRules": [
+        "Don't use borders thicker than 2px for standard UI",
+        "Don't use dark or high-contrast borders",
+        "Don't make borders visually prominent"
+      ],
+      "examples": [
+        "Table borders: 1px solid #E5E5E5",
+        "Card borders: 1px solid #F0F0F0",
+        "Input borders: 1px solid #D0D0D0"
+      ],
+      "borderSpecs": {
+        "standard": "1px",
+        "color": "#E5E5E5 or lighter",
+        "style": "solid"
+      }
+    },
+    {
+      "id": "border-003",
+      "category": "Borders",
+      "principle": "Sometimes It's Okay to Break Border Rules",
+      "description": "Bold borders can work when aiming for specific styles or brand identity, as long as balance is maintained and the design doesn't become overpowering.",
+      "doRules": [
+        "Break rules deliberately for specific brand or style goals",
+        "Keep bold borders smooth and soft to avoid harshness",
+        "Maintain balance even with thick borders",
+        "Ensure bold borders align with overall design aesthetic"
+      ],
+      "dontRules": [
+        "Don't break rules arbitrarily or without purpose",
+        "Don't let bold borders overwhelm the design"
+      ],
+      "examples": [
+        "Flight search box with 10px soft border for distinctive look",
+        "Feature sections with bold outlines for emphasis"
+      ]
+    },
+    {
+      "id": "glass-001",
+      "category": "Visual Effects",
+      "principle": "Glassmorphism (Glass Effect)",
+      "description": "The glass effect creates depth and texture, making UI elements look like frosted glass. It adds realism and sophistication but must be used appropriately.",
+      "doRules": [
+        "Use glassmorphism on dark or colorful backgrounds for visibility",
+        "Ensure sufficient contrast for text readability",
+        "Apply glass effect to floating elements and overlays",
+        "Consider brand fit before using glass effect"
+      ],
+      "dontRules": [
+        "Don't use glass effect on light backgrounds - compromises readability",
+        "Don't sacrifice accessibility for trendy effects",
+        "Don't apply glass effect where it hinders content visibility"
+      ],
+      "examples": [
+        "Video player controls with frosted glass overlay on dark background",
+        "Modal dialogs with blur effect over image backgrounds",
+        "Navigation overlays with translucent glass effect"
+      ],
+      "glassEffectCSS": {
+        "background": "rgba(255, 255, 255, 0.2)",
+        "backdropFilter": "blur(10px)",
+        "border": "1px solid rgba(255, 255, 255, 0.3)"
+      },
+      "suitableFor": ["SaaS applications", "Modern tech products", "Music/media players"],
+      "avoidFor": ["Light backgrounds", "Text-heavy interfaces", "Traditional/formal brands"]
+    },
+    {
+      "id": "color-003",
+      "category": "Color Rules",
+      "principle": "Less is Often More with Color",
+      "description": "Overusing primary colors overwhelms users and defeats their purpose. When everything is highlighted, nothing stands out. Use primary colors sparingly for maximum impact.",
+      "doRules": [
+        "Reserve primary color for key actions and interactive elements",
+        "Use primary color as a visual cue for clickability",
+        "Maintain a balanced color scheme overall",
+        "Apply the 60-30-10 rule for color distribution"
+      ],
+      "dontRules": [
+        "Don't use primary color for every element",
+        "Don't let too many colors compete for attention",
+        "Don't highlight everything - nothing will stand out"
+      ],
+      "examples": [
+        "Good: Primary color only on buttons and links",
+        "Bad: Primary color on background, headers, icons, and buttons"
+      ]
+    },
+    {
+      "id": "color-004",
+      "category": "Color Rules",
+      "principle": "Background Color Best Practices",
+      "description": "Neutral backgrounds (grays, beige, soft whites) provide a clean canvas that lets content pop without competing for attention.",
+      "doRules": [
+        "Use neutral backgrounds for main content areas",
+        "Keep backgrounds non-distracting to focus on content",
+        "Use colored backgrounds only for specific sections (splash screens, headers)",
+        "Offer dark mode as an option for user preference"
+      ],
+      "dontRules": [
+        "Don't use vibrant backgrounds that clash with content",
+        "Don't sacrifice readability for colorful aesthetics",
+        "Don't ignore the impact of background on overall usability"
+      ],
+      "examples": [
+        "White (#FFFFFF) or off-white (#F9FAFB) for content areas",
+        "Light gray (#F3F4F6) for secondary sections",
+        "Dark mode: #1A1A1A or #121212 for backgrounds"
+      ],
+      "recommendedBackgrounds": {
+        "light": ["#FFFFFF", "#F9FAFB", "#F3F4F6"],
+        "dark": ["#1A1A1A", "#121212", "#0F0F0F"]
+      }
+    },
+    {
+      "id": "color-005",
+      "category": "Color Rules",
+      "principle": "Dark Backgrounds Are Great Too",
+      "description": "Dark backgrounds reduce eye strain in low-light conditions, provide appealing contrast, and are increasingly expected by users as a standard option.",
+      "doRules": [
+        "Offer dark mode as an option",
+        "Ensure proper contrast for dark mode (light text on dark)",
+        "Reduce glare and flickering with dark backgrounds",
+        "Test dark mode thoroughly for accessibility"
+      ],
+      "dontRules": [
+        "Don't use pure black (#000000) - use dark grays instead",
+        "Don't ignore dark mode in modern applications",
+        "Don't assume light mode works for all users/contexts"
+      ],
+      "examples": [
+        "Dark background: #1A1A1A with #F2F2F2 heading text",
+        "Secondary dark: #2D2D2D for cards on dark backgrounds"
+      ]
+    },
+    {
+      "id": "color-006",
+      "category": "Color Rules",
+      "principle": "Don't Rely on Color Alone",
+      "description": "Color alone cannot convey meaning for all users. Combine color with icons, text labels, or patterns for accessibility and clarity.",
+      "doRules": [
+        "Pair color with icons for status indicators",
+        "Include text labels alongside color coding",
+        "Use patterns or shapes in addition to color",
+        "Test for color blindness accessibility"
+      ],
+      "dontRules": [
+        "Don't use color as the only indicator of state",
+        "Don't assume all users perceive colors the same way",
+        "Don't ignore users with color vision deficiencies"
+      ],
+      "examples": [
+        "Error: Red background + exclamation icon + error message text",
+        "Success: Green background + checkmark icon + success text",
+        "Warning: Yellow background + warning icon + descriptive text"
+      ]
+    },
+    {
+      "id": "color-007",
+      "category": "Color Rules",
+      "principle": "Stick to Color Conventions for System Statuses",
+      "description": "Red means error, green means success, yellow means warning. These conventions are universal and breaking them creates confusion.",
+      "doRules": [
+        "Use red for errors and destructive actions",
+        "Use green for success and positive confirmations",
+        "Use yellow/orange for warnings and cautions",
+        "Use blue for informational messages"
+      ],
+      "dontRules": [
+        "Don't use yellow for errors or pink for success",
+        "Don't deviate from conventions for brand aesthetics",
+        "Don't make users guess what colors mean"
+      ],
+      "statusColorConventions": {
+        "error": {"color": "Red", "meaning": "Stop, error, danger, destructive"},
+        "success": {"color": "Green", "meaning": "Go, success, positive, available"},
+        "warning": {"color": "Yellow/Orange", "meaning": "Caution, attention needed"},
+        "info": {"color": "Blue", "meaning": "Information, neutral, links"}
+      }
+    },
+    {
+      "id": "typo-004",
+      "category": "Typography",
+      "principle": "Choose the Right Font for Your Industry",
+      "description": "Font choice should match the industry and brand personality. Serif fonts convey formality, script fonts feel warm, and sans-serif fonts feel modern.",
+      "doRules": [
+        "Use serif fonts for law, accounting, education (formal sectors)",
+        "Consider script fonts for beauty and lifestyle (warm, inviting)",
+        "Use sans-serif fonts for tech, SaaS, messaging apps (modern, sleek)",
+        "Match typeface to brand personality and target audience"
+      ],
+      "dontRules": [
+        "Don't use playful fonts for serious/formal businesses",
+        "Don't use overly decorative fonts for functional interfaces",
+        "Don't ignore industry conventions without good reason"
+      ],
+      "fontRecommendationsByIndustry": {
+        "formal": {"type": "Serif", "examples": ["Times New Roman", "Georgia", "Playfair Display"]},
+        "beauty": {"type": "Script/Serif", "examples": ["Cormorant", "Libre Baskerville"]},
+        "tech": {"type": "Sans-serif", "examples": ["Inter", "Roboto", "SF Pro", "Helvetica"]},
+        "general": {"type": "Sans-serif", "examples": ["Inter", "Open Sans", "Lato", "Manrope"]}
+      }
+    },
+    {
+      "id": "typo-005",
+      "category": "Typography",
+      "principle": "Pick Readable and Aesthetically Pleasing Fonts",
+      "description": "A font must be easy to read, visually appealing, and match the intended vibe. Prioritize readability alongside aesthetics.",
+      "doRules": [
+        "Choose fonts with good legibility at all sizes",
+        "Test fonts across different devices and screen sizes",
+        "Verify font licensing for your use case",
+        "Use trusted fonts like Inter, Roboto, Open Sans, Lato"
+      ],
+      "dontRules": [
+        "Don't prioritize aesthetics over readability",
+        "Don't use fonts without proper licensing",
+        "Don't use overly decorative fonts for body text"
+      ],
+      "recommendedFonts": ["Inter", "Gotham", "Lato", "Open Sans", "San Francisco", "Helvetica", "Manrope", "Roboto"],
+      "freeResource": "Google Fonts (fonts.google.com)"
+    },
+    {
+      "id": "typo-006",
+      "category": "Typography",
+      "principle": "Use Maximum 2 Different Fonts",
+      "description": "Using more than two fonts creates visual clutter and inconsistency. Stick to one versatile font, or pair two complementary fonts.",
+      "doRules": [
+        "Use one font with different weights and sizes for clean design",
+        "If using two fonts, pair one for headings and one for body",
+        "Ensure font pairs have enough contrast to differentiate",
+        "Use Google Fonts pairing suggestions for guidance"
+      ],
+      "dontRules": [
+        "Don't use more than 2 font families",
+        "Don't mix multiple similar-looking fonts",
+        "Don't use different fonts without clear purpose"
+      ],
+      "recommendedPairings": [
+        {"heading": "Playfair Display", "body": "Source Sans Pro"},
+        {"heading": "Raleway", "body": "Merriweather"},
+        {"heading": "Montserrat", "body": "Open Sans"}
+      ],
+      "resource": "www.figma.com/google-fonts"
+    },
+    {
+      "id": "typo-007",
+      "category": "Typography",
+      "principle": "Understanding Ideal Line Length",
+      "description": "Line length significantly impacts readability. The optimal range for desktop is 45-75 characters per line, and 30-40 for mobile.",
+      "doRules": [
+        "Aim for 45-75 characters per line on desktop",
+        "Aim for 30-40 characters per line on mobile",
+        "Use max-width on text containers to control line length",
+        "Test line length on different screen sizes"
+      ],
+      "dontRules": [
+        "Don't stretch text across full viewport width",
+        "Don't make lines too short (under 45 characters)",
+        "Don't make lines too long (over 75 characters)"
+      ],
+      "examples": [
+        "Desktop content: max-width: 65ch",
+        "Mobile content: max-width: 40ch"
+      ],
+      "lineLengthGuide": {
+        "desktop": {"optimal": "65ch", "min": "45ch", "max": "75ch"},
+        "mobile": {"optimal": "35ch", "min": "30ch", "max": "40ch"}
+      }
+    },
+    {
+      "id": "typo-008",
+      "category": "Typography",
+      "principle": "Break Up Long Paragraphs",
+      "description": "Long text blocks overwhelm users. Break paragraphs into smaller chunks for easier scanning and better engagement.",
+      "doRules": [
+        "Split long paragraphs into 2-4 sentence chunks",
+        "Create natural stopping points for readers",
+        "Make content scannable with shorter paragraphs",
+        "Use paragraph spacing to separate ideas"
+      ],
+      "dontRules": [
+        "Don't write walls of text",
+        "Don't combine multiple ideas in one paragraph",
+        "Don't ignore the cognitive load of dense text"
+      ],
+      "examples": [
+        "Split one long paragraph into three focused paragraphs",
+        "Each paragraph covers one main point"
+      ]
+    },
+    {
+      "id": "typo-009",
+      "category": "Typography",
+      "principle": "The Magic of Subheadings",
+      "description": "Subheadings give users a roadmap to content. They make text easier to scan, grab attention, and break information into digestible parts.",
+      "doRules": [
+        "Add subheadings to organize long content",
+        "Make subheadings descriptive of the content below",
+        "Use icons or visual markers to enhance subheadings",
+        "Create clear visual hierarchy with subheading styles"
+      ],
+      "dontRules": [
+        "Don't write long content without subheadings",
+        "Don't use vague or generic subheadings",
+        "Don't make subheadings look like body text"
+      ],
+      "examples": [
+        "Feature section: Icon + subheading + description paragraph",
+        "Article: H2 subheadings every 2-3 paragraphs"
+      ]
+    },
+    {
+      "id": "typo-010",
+      "category": "Typography",
+      "principle": "Text Contrast Best Practices",
+      "description": "Avoid pure black on white or pure white on black. Use off-black/dark gray for headings and lighter gray for body text for comfortable reading.",
+      "doRules": [
+        "Use dark gray (#1A1A1A) instead of pure black for headings on light backgrounds",
+        "Use medium gray (#4E4E4E) for body text on light backgrounds",
+        "Use off-white (#F2F2F2) for headings on dark backgrounds",
+        "Use lighter gray (#CACACA) for body text on dark backgrounds"
+      ],
+      "dontRules": [
+        "Don't use pure black (#000000) text on white",
+        "Don't use pure white (#FFFFFF) text on black",
+        "Don't use same color intensity for headings and body"
+      ],
+      "recommendedColors": {
+        "lightMode": {
+          "heading": "#1A1A1A",
+          "body": "#4E4E4E"
+        },
+        "darkMode": {
+          "heading": "#F2F2F2",
+          "body": "#CACACA"
+        }
+      }
+    },
+    {
+      "id": "typo-011",
+      "category": "Typography",
+      "principle": "Font Weight Best Practices",
+      "description": "Use thicker weights for headings (bold, semibold) and thinner weights for paragraphs (regular) to establish clear hierarchy.",
+      "doRules": [
+        "Use bold (700) or semibold (600) for headings",
+        "Use regular (400) for body text",
+        "Create clear distinction between heading and body weights",
+        "Consider medium (500) for subheadings"
+      ],
+      "dontRules": [
+        "Don't use same font weight for headings and paragraphs",
+        "Don't use extra-light weights for body text (hard to read)",
+        "Don't rely on weight alone - combine with size and color"
+      ],
+      "fontWeightGuide": {
+        "headings": ["Bold (700)", "Semibold (600)", "Medium (500)"],
+        "body": ["Regular (400)", "Light (300) - sparingly"],
+        "avoid": ["Extra-light (200)", "Thin (100)"]
+      }
+    },
+    {
+      "id": "typo-012",
+      "category": "Typography",
+      "principle": "Exceptions: Light Weight Headings Can Work",
+      "description": "Some modern designs use lighter font weights for headings successfully by compensating with size and color contrast.",
+      "doRules": [
+        "If using light weight headings, increase font size significantly",
+        "Use darker colors for headings to maintain hierarchy",
+        "Ensure clear size difference between headings and body",
+        "Test thoroughly for readability"
+      ],
+      "dontRules": [
+        "Don't use light weights without compensating factors",
+        "Don't sacrifice hierarchy for trendy aesthetics"
+      ],
+      "examples": [
+        "Pleo, Linear websites: Light weight + large size + dark color"
+      ]
+    },
+    {
+      "id": "typo-013",
+      "category": "Typography",
+      "principle": "Avoid Typography Extremes",
+      "description": "Going to extremes with light colors or thin weights sacrifices readability. Balance aesthetics with accessibility.",
+      "doRules": [
+        "Ensure text colors meet WCAG contrast requirements (4.5:1 minimum)",
+        "Use regular or medium font weights for body text",
+        "Test in various lighting conditions and devices",
+        "Prioritize readability for all users"
+      ],
+      "dontRules": [
+        "Don't use light gray text (#A9A9A9) that fails WCAG",
+        "Don't use extra-light or thin font weights",
+        "Don't sacrifice accessibility for aesthetic trends"
+      ],
+      "contrastExamples": {
+        "fail": {"color": "#A9A9A9", "wcagAA": "Fail", "wcagAAA": "Fail"},
+        "pass": {"color": "#626262", "wcagAA": "Pass", "wcagAAA": "Pass"}
+      }
+    },
+    {
+      "id": "typo-014",
+      "category": "Typography",
+      "principle": "Use Size to Communicate Importance",
+      "description": "Size is the most direct way to establish hierarchy. Bigger elements attract more attention - use this to guide users to what matters.",
+      "doRules": [
+        "Make headings significantly larger than body text",
+        "Use size to indicate importance and guide attention",
+        "Create clear size steps between hierarchy levels",
+        "Make the most important message the largest"
+      ],
+      "dontRules": [
+        "Don't make headings and body text similar sizes",
+        "Don't let secondary content overshadow primary content through size"
+      ],
+      "examples": [
+        "Hero heading: 48px, Body text: 16px",
+        "Clear visual hierarchy through size difference"
+      ]
+    },
+    {
+      "id": "typo-015",
+      "category": "Typography",
+      "principle": "Use Readable Font Sizes",
+      "description": "16px is the gold standard for body text. Never go below 12px for main text as it creates readability and accessibility issues.",
+      "doRules": [
+        "Use 16px as base font size for body text",
+        "Adjust based on platform and specific font characteristics",
+        "Test readability on target devices",
+        "Consider larger sizes for older demographics"
+      ],
+      "dontRules": [
+        "Don't use font sizes below 12px for main text",
+        "Don't assume one size works for all fonts",
+        "Don't ignore device-specific requirements"
+      ],
+      "fontSizeGuide": {
+        "minimum": "12px",
+        "recommended": "16px",
+        "headings": "24px-48px depending on importance"
+      }
+    },
+    {
+      "id": "typo-016",
+      "category": "Typography",
+      "principle": "Bigger Line-Height for Better Readability",
+      "description": "Proper line-height transforms text from cramped to comfortable. Aim for 1.5-1.6 times the font size for body text.",
+      "doRules": [
+        "Use 150-160% line-height for body text",
+        "Increase line-height for smaller text sizes",
+        "Decrease line-height for larger headings",
+        "Test line-height with actual content"
+      ],
+      "dontRules": [
+        "Don't use line-height below 120% for any text",
+        "Don't go above 200% - text will look disconnected",
+        "Don't use same line-height for all text sizes"
+      ],
+      "lineHeightGuide": {
+        "headings": "120-130%",
+        "bodyText": "150-160%",
+        "minimum": "120%",
+        "maximum": "200%"
+      }
+    },
+    {
+      "id": "typo-017",
+      "category": "Typography",
+      "principle": "Smaller Line-Height for Headings, Larger for Paragraphs",
+      "description": "Headings benefit from tighter line-height for impact, while paragraphs need more space for comfortable reading.",
+      "doRules": [
+        "Use 120-130% line-height for headings",
+        "Use 150-160% line-height for paragraphs",
+        "Bigger text = smaller line-height ratio",
+        "Smaller text = larger line-height ratio"
+      ],
+      "dontRules": [
+        "Don't use same line-height for headings and body",
+        "Don't use large line-height for headings (looks disconnected)"
+      ],
+      "examples": [
+        "Heading (36px): line-height 130% (47px)",
+        "Body (16px): line-height 160% (26px)"
+      ]
+    },
+    {
+      "id": "typo-018",
+      "category": "Typography",
+      "principle": "Text Alignment Best Practices",
+      "description": "Left-aligned text is easiest to read for most content. Center alignment works for short, attention-grabbing text only.",
+      "doRules": [
+        "Left-align paragraphs, lists, and long-form content",
+        "Center-align hero headlines and short attention-grabbing text",
+        "Right-align numbers and prices in tables",
+        "Match alignment to natural reading flow"
+      ],
+      "dontRules": [
+        "Don't center-align long paragraphs",
+        "Don't mix alignments inconsistently",
+        "Don't right-align body text in LTR languages"
+      ],
+      "alignmentGuide": {
+        "leftAlign": ["Paragraphs", "Lists", "Form labels", "Navigation"],
+        "centerAlign": ["Hero headlines", "Short taglines", "Modal messages"],
+        "rightAlign": ["Numbers in tables", "Prices", "Timestamps"]
+      }
+    },
+    {
+      "id": "ux-001",
+      "category": "Interaction Cost",
+      "principle": "Minimize Interaction Cost",
+      "description": "Interaction cost is the mental, physical, and time effort required to achieve a goal. Well-designed interfaces minimize this cost.",
+      "doRules": [
+        "Reduce cognitive load with clear, simple interfaces",
+        "Minimize clicks and keystrokes required for tasks",
+        "Optimize loading times and page speed",
+        "Make common actions easily accessible"
+      ],
+      "dontRules": [
+        "Don't require excessive reading or scrolling",
+        "Don't hide important information or actions",
+        "Don't make users remember information between screens",
+        "Don't require unnecessary steps to complete tasks"
+      ],
+      "interactionCostComponents": {
+        "cognitive": "Mental processing power to navigate UI",
+        "physical": "Clicks, keystrokes, scrolling required",
+        "time": "Duration to achieve goals, loading times"
+      }
+    },
+    {
+      "id": "ux-002",
+      "category": "Interaction Cost",
+      "principle": "Keep Related Actions Close (Fitts's Law)",
+      "description": "According to Fitts's Law, targets that are closer and larger are faster to click. Position actions near related elements with sufficient clickable area.",
+      "doRules": [
+        "Position actions close to the elements they affect",
+        "Make clickable areas large enough for easy targeting",
+        "Group related controls together",
+        "Use fixed positions for frequently used controls"
+      ],
+      "dontRules": [
+        "Don't place related actions far from their context",
+        "Don't use tiny click targets",
+        "Don't require users to navigate away for related actions"
+      ],
+      "examples": [
+        "Music player: Playback controls at bottom, always visible",
+        "Form: Submit button close to last input field",
+        "Cards: Action buttons within the card component"
+      ],
+      "fittsLawImplications": {
+        "distance": "Shorter distance to target = faster interaction",
+        "size": "Larger target = easier to click/tap",
+        "minimumTouchTarget": "44x44px for mobile"
+      }
+    },
+    {
+      "id": "ux-003",
+      "category": "Interaction Cost",
+      "principle": "Strategies to Minimize Interaction Cost",
+      "description": "Multiple strategies work together to reduce the effort users must invest in your interface.",
+      "doRules": [
+        "Minimize required reading through clear hierarchy",
+        "Reduce scrolling with good information architecture",
+        "Make useful information easy to find",
+        "Enable click/touch without errors through proper sizing",
+        "Reduce required typing through smart defaults",
+        "Optimize page load times",
+        "Don't require remembering information between screens"
+      ],
+      "dontRules": [
+        "Don't create unnecessary complexity",
+        "Don't hide critical information deep in navigation",
+        "Don't require excessive user input"
+      ],
+      "minimizationStrategies": [
+        "Reduce reading through visual hierarchy",
+        "Reduce scrolling with prioritized content",
+        "Make information findable with search and organization",
+        "Enable accurate clicking with proper target sizing",
+        "Reduce typing with autocomplete and defaults",
+        "Minimize wait times with optimized performance",
+        "Support task completion without requiring memory"
+      ]
+    },
+    {
+      "id": "ux-004",
+      "category": "Cognitive Load",
+      "principle": "Hick's Law - Minimize Choice",
+      "description": "The time it takes to make a decision increases with the number and complexity of choices. Reducing choices speeds up decision-making.",
+      "doRules": [
+        "Limit the number of options presented at once",
+        "Highlight recommended or popular items to aid quick decisions",
+        "Use curated selections based on user context (location, preferences)",
+        "Group related options to reduce perceived complexity",
+        "Use progressive disclosure for complex feature sets"
+      ],
+      "dontRules": [
+        "Don't present overwhelming lists of options",
+        "Don't show all available choices at once",
+        "Don't make users evaluate too many alternatives"
+      ],
+      "examples": [
+        "Food delivery apps showing 'Popular near you' instead of all restaurants",
+        "E-commerce highlighting 'Best sellers' or 'Recommended for you'",
+        "SaaS pricing pages with 3 tier options, one highlighted as 'Most Popular'"
+      ]
+    },
+    {
+      "id": "ux-005",
+      "category": "Cognitive Load",
+      "principle": "Miller's Law - Working Memory Limits",
+      "description": "A person can hold approximately 7 items (plus or minus 2) in their working memory. Organize information into meaningful, manageable chunks.",
+      "doRules": [
+        "Chunk information into groups of 5-9 items maximum",
+        "Use clear headings to organize content sections",
+        "Break complex information into digestible pieces",
+        "Group related items with visual containers",
+        "Use progressive disclosure for large information sets"
+      ],
+      "dontRules": [
+        "Don't present more than 7 items without grouping",
+        "Don't overwhelm users with walls of text",
+        "Don't require users to remember long lists"
+      ],
+      "examples": [
+        "Airbnb breaking property info into sections: Amenities, Location, Reviews",
+        "Phone numbers formatted as (123) 456-7890 instead of 1234567890",
+        "Navigation menus grouped into logical categories"
+      ],
+      "chunking": {
+        "idealGroupSize": "5-7 items",
+        "maxWithoutGrouping": 9,
+        "technique": "Group related items under clear headings"
+      }
+    },
+    {
+      "id": "ux-006",
+      "category": "Cognitive Load",
+      "principle": "Reduce Distractions",
+      "description": "Attention-diverting elements like animated banners, pop-ups, and unnecessary visuals distract users from completing their tasks.",
+      "doRules": [
+        "Present clean, minimalistic interfaces for focused tasks",
+        "Remove extraneous features like pop-ups and ads during task completion",
+        "Maintain user concentration with relevant content only",
+        "Use subtle animations only when they aid comprehension"
+      ],
+      "dontRules": [
+        "Don't use animated banners during important tasks",
+        "Don't show pop-ups while users are completing forms",
+        "Don't include unnecessary decorative elements",
+        "Don't let visuals compete with primary content"
+      ],
+      "examples": [
+        "Medium's clean reading interface without ads or distractions",
+        "Checkout flows that remove navigation and sidebar elements",
+        "Focus mode in writing applications"
+      ]
+    },
+    {
+      "id": "ux-007",
+      "category": "Cognitive Load",
+      "principle": "Promote Recognition Over Recall",
+      "description": "Design interfaces so users can quickly recognize and understand actions, rather than having to recall information from memory.",
+      "doRules": [
+        "Use common symbols, icons, and familiar phrases",
+        "Show recent items and history to aid recognition",
+        "Use logical layouts that follow conventions",
+        "Display options rather than requiring typed input",
+        "Implement 'Continue where you left off' features"
+      ],
+      "dontRules": [
+        "Don't require users to remember information between screens",
+        "Don't use obscure or custom icons without labels",
+        "Don't hide frequently used options"
+      ],
+      "examples": [
+        "Disney+ 'Continue Watching' feature",
+        "Browser auto-complete for URLs and search history",
+        "Recent files in document editors",
+        "Shopping cart persistence across sessions"
+      ]
+    },
+    {
+      "id": "ux-008",
+      "category": "Cognitive Load",
+      "principle": "Streamline Tasks",
+      "description": "Visualize and simplify the steps required to complete a process. Remove or combine steps that don't affect the outcome.",
+      "doRules": [
+        "Auto-fill addresses and credit card details when available",
+        "Pre-populate forms with known user data",
+        "Combine related steps where possible",
+        "Implement one-click ordering for returning users",
+        "Use stored payment methods and shipping addresses"
+      ],
+      "dontRules": [
+        "Don't require unnecessary steps in checkout flows",
+        "Don't ask for information you already have",
+        "Don't make users re-enter data between sessions"
+      ],
+      "examples": [
+        "Address auto-complete with Google Places API",
+        "Amazon's one-click ordering",
+        "Browser auto-fill for payment information",
+        "Pre-selected default shipping options"
+      ]
+    },
+    {
+      "id": "ux-009",
+      "category": "Cognitive Load",
+      "principle": "Reduce Repetition",
+      "description": "If certain tasks are repetitive, automate them or make them easier to perform, decreasing both physical and cognitive interaction costs.",
+      "doRules": [
+        "Allow batch operations for repetitive tasks",
+        "Enable formulas and functions for spreadsheet-like operations",
+        "Implement 'Apply to all' options",
+        "Remember user preferences for repeated actions",
+        "Provide templates for common workflows"
+      ],
+      "dontRules": [
+        "Don't require the same input multiple times",
+        "Don't make users repeat selections across pages",
+        "Don't force manual entry when automation is possible"
+      ],
+      "examples": [
+        "Excel/Sheets applying formulas to multiple cells",
+        "Bulk edit features in content management systems",
+        "Gmail's filters for automatic email sorting"
+      ]
+    },
+    {
+      "id": "form-001",
+      "category": "Form Design",
+      "principle": "Design Fields for the Type of Input",
+      "description": "Design input fields that align with the type of information being requested. Field size and format should match expected data.",
+      "doRules": [
+        "Use separate boxes for verification codes (one per digit)",
+        "Match field length to expected data length (short for CVC, medium for ZIP)",
+        "Use enlarged typography for code entry fields",
+        "Group related fields visually (expiry and CVC together)",
+        "Show input masks to guide formatting"
+      ],
+      "dontRules": [
+        "Don't use one-size-fits-all input fields",
+        "Don't use long fields for short data (CVC, ZIP code)",
+        "Don't leave ambiguity about expected input format"
+      ],
+      "examples": [
+        "Verification code: 4 separate large boxes for each digit",
+        "CVC field: Short field matching 3-4 digit length",
+        "Card number: Field with spaces for groupings (1234 5678 9012 3456)"
+      ],
+      "fieldSizing": {
+        "verificationCode": "Separate boxes per digit, enlarged typography",
+        "cvc": "Short field (3-4 characters)",
+        "zipCode": "Short field (5-6 characters)",
+        "expiry": "Medium field with MM/YY format",
+        "cardNumber": "Full width with grouping"
+      }
+    },
+    {
+      "id": "form-002",
+      "category": "Form Design",
+      "principle": "Eliminate Confirm Password Fields",
+      "description": "Confirm password fields increase interaction cost, are error-prone, and provide a false sense of security. Use show/hide toggles instead.",
+      "doRules": [
+        "Use a single password field with show/hide toggle",
+        "Allow users to verify their password visually",
+        "Provide clear password requirements upfront",
+        "Use inline validation for password strength"
+      ],
+      "dontRules": [
+        "Don't use 'Confirm Password' fields",
+        "Don't require users to type passwords twice",
+        "Don't hide password requirements until submission"
+      ],
+      "examples": [
+        "Single password field with eye icon toggle",
+        "Password visible when toggle is clicked",
+        "Real-time strength indicator below field"
+      ]
+    },
+    {
+      "id": "form-003",
+      "category": "Form Design",
+      "principle": "Use Inline Password Validation",
+      "description": "Provide real-time feedback as users type passwords instead of waiting for form submission to show errors.",
+      "doRules": [
+        "Show password strength indicator while typing",
+        "Use checkmarks, color changes, or bars for feedback",
+        "Display requirements being met/unmet in real-time",
+        "Keep feedback subtle but clear"
+      ],
+      "dontRules": [
+        "Don't wait until form submission to show password errors",
+        "Don't use vague strength indicators without explanation",
+        "Don't block submission without showing what's wrong"
+      ],
+      "examples": [
+        "Four-bar strength indicator (weak/fair/good/strong)",
+        "Checkmarks next to requirements as they're met",
+        "Color change from red to green as password improves"
+      ],
+      "strengthIndicators": {
+        "weak": "Red, 1 bar",
+        "fair": "Orange, 2 bars",
+        "good": "Yellow-green, 3 bars",
+        "strong": "Green, 4 bars"
+      }
+    },
+    {
+      "id": "dialog-001",
+      "category": "Dialogs and Modals",
+      "principle": "Use Correct Colors for Destructive Actions",
+      "description": "Red buttons signify destructive or irreversible actions. Follow color conventions to prevent confusion and accidental actions.",
+      "doRules": [
+        "Use red for 'Delete', 'Remove', or destructive buttons",
+        "Always provide a Cancel option as a safety net",
+        "Make destructive actions require confirmation",
+        "Use clear, descriptive button labels"
+      ],
+      "dontRules": [
+        "Don't use green for destructive actions",
+        "Don't use primary/brand color for delete buttons",
+        "Don't present destructive actions without escape option"
+      ],
+      "examples": [
+        "Delete confirmation: Gray 'Cancel' button, Red 'Delete' button",
+        "Account deletion: Red button with explicit warning text"
+      ],
+      "buttonColors": {
+        "destructive": "Red",
+        "safe": "Gray/Secondary",
+        "confirm": "Primary/Blue"
+      }
+    },
+    {
+      "id": "dialog-002",
+      "category": "Dialogs and Modals",
+      "principle": "Position Action Buttons Correctly",
+      "description": "In confirmation dialogs, 'Cancel' should be on the left (retreat) and 'Confirm/Delete' on the right (progress forward) for LTR interfaces.",
+      "doRules": [
+        "Position 'Cancel' on the left side",
+        "Position 'Delete/Confirm' on the right side",
+        "Follow natural left-to-right reading patterns",
+        "Offer a quick exit before the severe action"
+      ],
+      "dontRules": [
+        "Don't put destructive action on the left",
+        "Don't randomize button positions",
+        "Don't place buttons far apart"
+      ],
+      "examples": [
+        "Dialog: [Cancel] [Delete]",
+        "Wizard: [Back] [Next]",
+        "Form: [Cancel] [Save]"
+      ],
+      "buttonPositioning": {
+        "retreat": "Left (Cancel, Back, Close)",
+        "progress": "Right (Confirm, Delete, Next, Save)"
+      }
+    },
+    {
+      "id": "dialog-003",
+      "category": "Dialogs and Modals",
+      "principle": "Always Provide Escape Routes",
+      "description": "Users should always have the option to go back or cancel. This provides a safety net and reduces anxiety about making mistakes.",
+      "doRules": [
+        "Always include a Cancel button in confirmations",
+        "Provide close (X) button on modals",
+        "Allow clicking outside modal to dismiss",
+        "Support keyboard escape (Esc key)"
+      ],
+      "dontRules": [
+        "Don't force users into irreversible actions",
+        "Don't remove all exit options from dialogs",
+        "Don't trap users in modal states"
+      ],
+      "examples": [
+        "Modal with X button, Cancel button, and backdrop click to close",
+        "Multi-step wizard with Back button on every step"
+      ]
+    },
+    {
+      "id": "content-001",
+      "category": "Content Presentation",
+      "principle": "Avoid Long Blocks of Text",
+      "description": "Dense, long-form text overwhelms users and causes them to bounce. Users scan rather than read word-for-word.",
+      "doRules": [
+        "Break text into smaller, logical sections",
+        "Use clear headings to organize content",
+        "Add icons or visual markers to enhance scanning",
+        "Highlight key terms with bold or color",
+        "Keep paragraphs to 2-4 sentences"
+      ],
+      "dontRules": [
+        "Don't present monolithic paragraphs",
+        "Don't write walls of text without visual breaks",
+        "Don't hide key information in long paragraphs"
+      ],
+      "examples": [
+        "Product features as bulleted list with icons",
+        "Two-column layout for feature comparisons",
+        "Key features highlighted with checkmarks"
+      ]
+    },
+    {
+      "id": "content-002",
+      "category": "Content Presentation",
+      "principle": "Use Two-Column Layouts for Features",
+      "description": "Two-column layouts offer balanced, symmetrical presentation, efficient use of space, and enable quick side-by-side comparison.",
+      "doRules": [
+        "Use two columns for feature lists",
+        "Group related features in each column",
+        "Add icons to each feature for visual scanning",
+        "Maintain consistent structure across columns"
+      ],
+      "dontRules": [
+        "Don't list all features in a single column when space allows",
+        "Don't create unbalanced columns"
+      ],
+      "examples": [
+        "Product page: 4 features in 2x2 grid with icons",
+        "Pricing comparison: Features split across two columns"
+      ],
+      "benefits": [
+        "Balanced, symmetrical visual presentation",
+        "Efficient use of screen real estate",
+        "Enables cognitive chunking",
+        "Reduces scrolling requirements"
+      ]
+    },
+    {
+      "id": "content-003",
+      "category": "Content Presentation",
+      "principle": "Be Creative but Keep it Relevant",
+      "description": "While creativity enhances engagement, only include information that directly benefits the user. Irrelevant details clutter and decrease conversion.",
+      "doRules": [
+        "Add customer testimonials for social proof",
+        "Include comparison charts against competitors",
+        "Ask: Does this answer a question or solve a problem?",
+        "Propose additional content that adds user value"
+      ],
+      "dontRules": [
+        "Don't add content just to fill space",
+        "Don't include irrelevant marketing fluff",
+        "Don't sacrifice clarity for creativity"
+      ],
+      "contentChecklist": [
+        "Does this directly benefit the user?",
+        "Does it answer a likely question?",
+        "Does it solve a problem?",
+        "Does it enhance understanding of the product?"
+      ]
+    },
+    {
+      "id": "content-004",
+      "category": "Content Presentation",
+      "principle": "Expose Content Directly",
+      "description": "Hiding content behind banners creates unnecessary barriers. Expose valuable content directly to provide immediate value.",
+      "doRules": [
+        "Show actual content items instead of promotional banners",
+        "Display curated lists directly on the page",
+        "Provide immediate value without extra taps",
+        "Use 'View all' links for expanded content"
+      ],
+      "dontRules": [
+        "Don't hide content behind 'Discover' banners",
+        "Don't require taps to see main content",
+        "Don't create barriers between users and value"
+      ],
+      "examples": [
+        "Recipe app: Show actual recipes directly, not 'Discover 100+ recipes' banner",
+        "E-commerce: Show product cards, not category banners"
+      ],
+      "benefits": [
+        "Quick value recognition",
+        "Reduced friction",
+        "Better relevancy through curated exposure"
+      ]
+    },
+    {
+      "id": "layout-004",
+      "category": "Layout",
+      "principle": "Don't Fill the Whole Screen",
+      "description": "Resist the temptation to stretch elements across the entire screen width. Input fields and CTAs only need the space they genuinely require.",
+      "doRules": [
+        "Concentrate form fields in clearly defined containers",
+        "Leave ample white space around focused content",
+        "Use max-width constraints on form elements",
+        "Let white space separate sections and draw attention"
+      ],
+      "dontRules": [
+        "Don't stretch input fields to full screen width",
+        "Don't extend CTAs across the entire viewport",
+        "Don't fill every pixel with content"
+      ],
+      "examples": [
+        "Sign-up form: Centered card with max-width ~400px",
+        "Checkout: Form container with surrounding white space"
+      ],
+      "maxWidths": {
+        "signupForm": "400-450px",
+        "contentColumn": "600-700px",
+        "inputField": "320-400px"
+      }
+    },
+    {
+      "id": "layout-005",
+      "category": "Layout",
+      "principle": "Avoid Distractions During Task Completion",
+      "description": "During critical tasks like sign-up or checkout, remove elements that don't contribute to task completion.",
+      "doRules": [
+        "Remove ads and promotional content from forms",
+        "Use supporting images that enhance rather than distract",
+        "Keep focus on the primary task",
+        "Use action-free decorative images if needed"
+      ],
+      "dontRules": [
+        "Don't show ads during checkout flows",
+        "Don't add competing CTAs on sign-up pages",
+        "Don't use images with their own CTAs alongside forms"
+      ],
+      "examples": [
+        "Good: Sign-up form with brand-relevant decorative car image (no CTA)",
+        "Bad: Sign-up form with 'Book a Ferrari!' ad banner competing for attention"
+      ]
+    },
+    {
+      "id": "visual-001",
+      "category": "Visual Techniques",
+      "principle": "Leverage Overlapping Images for Depth",
+      "description": "Overlapping images can add sophistication and visual appeal, breaking up linear monotony and making interfaces feel dynamic.",
+      "doRules": [
+        "Use outlines that match background color to separate overlapping elements",
+        "Create natural white space through strategic overlapping",
+        "Fine-tune overlaps so colors don't clash",
+        "Use overlapping to create visual hierarchy"
+      ],
+      "dontRules": [
+        "Don't let overlapping elements clash visually",
+        "Don't overlap without clear visual separation",
+        "Don't overuse overlapping - keep it strategic"
+      ],
+      "examples": [
+        "Product card: Image overlapping background with white outline creating separation",
+        "Profile cards: Avatar overlapping hero section"
+      ],
+      "technique": "Add border/outline matching the background color to create visual separation between overlapping elements"
+    },
+    {
+      "id": "mobile-001",
+      "category": "Mobile Design",
+      "principle": "Design for the Thumb Zone",
+      "description": "Mobile devices are operated primarily with the thumb. Place key interactive elements within easy thumb reach.",
+      "doRules": [
+        "Place primary CTAs in the bottom portion of the screen",
+        "Position navigation within thumb's natural reach",
+        "Keep frequently used actions in the easy-to-reach zone",
+        "Consider one-handed operation"
+      ],
+      "dontRules": [
+        "Don't place primary CTAs at the top of the screen",
+        "Don't require stretching to reach key actions",
+        "Don't forget about edge-of-screen difficulty"
+      ],
+      "thumbZones": {
+        "easy": "Bottom center and slightly left-of-center",
+        "stretch": "Upper portions and far corners",
+        "hard": "Top corners and far edges"
+      },
+      "examples": [
+        "Sign-up button at bottom of onboarding screen",
+        "Tab navigation at screen bottom",
+        "Primary actions pinned to bottom of viewport"
+      ]
+    },
+    {
+      "id": "states-001",
+      "category": "Empty and Error States",
+      "principle": "Turn Empty States into Opportunities",
+      "description": "Empty states should guide and engage users, not leave them feeling lost. Use them to educate and encourage action.",
+      "doRules": [
+        "Clearly explain the purpose of the empty section",
+        "Provide actionable next steps",
+        "Include helpful tips about what users can do",
+        "Add illustrations to make the state welcoming",
+        "Include a clear CTA button"
+      ],
+      "dontRules": [
+        "Don't just say 'You have no projects'",
+        "Don't leave empty states without guidance",
+        "Don't make users figure out what to do next"
+      ],
+      "examples": [
+        "Empty projects: 'Start managing your projects' + tips + 'Create new project' button",
+        "Empty inbox: 'All caught up!' + illustration"
+      ],
+      "emptyStateComponents": [
+        "Illustrative graphic",
+        "Clear explanatory heading",
+        "Helpful tips or suggestions",
+        "Primary CTA button"
+      ]
+    },
+    {
+      "id": "states-002",
+      "category": "Empty and Error States",
+      "principle": "Turn Mistakes into Positive Experiences",
+      "description": "Error states should clearly communicate what went wrong, offer solutions, and maintain brand consistency. They can become memorable touchpoints.",
+      "doRules": [
+        "Clearly communicate what went wrong",
+        "Offer actionable solutions to fix the problem",
+        "Provide helpful links to get users back on track",
+        "Maintain brand personality and visual style",
+        "Use illustrations or humor to soften the experience"
+      ],
+      "dontRules": [
+        "Don't just say 'Error occurred'",
+        "Don't leave users without next steps",
+        "Don't use technical jargon in error messages",
+        "Don't abandon brand identity in error states"
+      ],
+      "examples": [
+        "Airbnb 404: 'Oops! We can't find that page' + helpful links + illustration",
+        "Disney 404: Brand character + 'You didn't break the internet' + search bar"
+      ],
+      "errorStateComponents": [
+        "Clear error explanation",
+        "Actionable solution",
+        "Helpful navigation links",
+        "Brand-consistent visuals",
+        "Search functionality when appropriate"
+      ]
+    },
+    {
+      "id": "nav-001",
+      "category": "Navigation",
+      "principle": "Design Better Navigation Dropdowns",
+      "description": "Navigation dropdowns can be enhanced with icons, logical groupings, and strategic use of images to improve usability.",
+      "doRules": [
+        "Include icons next to menu items for quick recognition",
+        "Group related items under distinct category headings",
+        "Use images strategically to highlight key items",
+        "Add descriptions below menu items for clarity",
+        "Include 'New' badges for recent additions"
+      ],
+      "dontRules": [
+        "Don't use text-only dropdowns when icons add value",
+        "Don't mix unrelated items without grouping",
+        "Don't add images to every item (overwhelms)"
+      ],
+      "examples": [
+        "Products dropdown: Icons + descriptions grouped by Products/Use Cases",
+        "Resources dropdown: Icons + preview images for latest blog posts"
+      ],
+      "dropdownEnhancements": {
+        "icons": "Visual aids for quick item identification",
+        "groupings": "Related items under category headings",
+        "images": "Strategic use for highlighted content only",
+        "descriptions": "Brief explanations below item titles"
+      }
+    }
+  ],
+  "typographyChecklist": {
+    "thingsToAvoid": [
+      "Using pure black (#000000) or pure white (#FFFFFF) for both headings and paragraphs",
+      "Using the same color for headings and paragraphs",
+      "Using the same weight for headings and paragraphs",
+      "Using bigger line-height for headings than paragraphs",
+      "Using bad contrast solely for aesthetic look",
+      "Using font sizes smaller than 10px",
+      "Using extra thin font weights like Extra Light or Thin",
+      "Using more than two different fonts",
+      "Using fonts that compromise aesthetics or readability"
+    ],
+    "thingsToDo": [
+      "Use darker colors for headings and lighter colors for paragraphs",
+      "Use thicker font weights for headings (bold, semibold, medium)",
+      "Use thinner font weights for paragraphs (regular, light)",
+      "Use smaller line-height for headings and larger for paragraphs",
+      "Ensure good color contrast (minimum WCAG AA: 4.5:1)",
+      "Use readable font sizes (16px standard for body)",
+      "Use sans-serif typefaces for body copy",
+      "Use no more than two different fonts",
+      "Use left-aligned text for body content",
+      "Ensure adequate spacing between paragraphs"
+    ]
+  },
+  "quickReference": {
+    "spacingScale": [4, 8, 12, 16, 24, 32, 48, 64, 96],
+    "borderRadiusScale": [0, 4, 8, 12, 16, 9999],
+    "fontSizeScale": [12, 14, 16, 18, 20, 24, 30, 36, 48, 60],
+    "lineHeights": {
+      "tight": 1.2,
+      "normal": 1.5,
+      "relaxed": 1.6
+    },
+    "breakpoints": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280,
+      "2xl": 1536
+    },
+    "contrastRatios": {
+      "normalText": 4.5,
+      "largeText": 3,
+      "uiComponents": 3
+    },
+    "colorDistribution": {
+      "dominant": 60,
+      "secondary": 30,
+      "accent": 10
+    },
+    "maxLineLength": {
+      "optimal": "65ch",
+      "minimum": "45ch",
+      "maximum": "75ch"
+    }
+  }
+}
