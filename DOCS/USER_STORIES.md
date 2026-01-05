@@ -10,19 +10,20 @@
 1. [User Personas & Role Hierarchy](#1-user-personas--role-hierarchy)
 2. [Epic Overview](#2-epic-overview)
 3. [Authentication Stories](#3-authentication-stories)
-4. [Content & Learning Stories](#4-content--learning-stories)
-5. [Quiz Stories](#5-quiz-stories)
-6. [Mock Exam Stories](#6-mock-exam-stories)
-7. [Progress Tracking Stories](#7-progress-tracking-stories)
-8. [Offline & Download Stories](#8-offline--download-stories)
-9. [Subscription & Payment Stories](#9-subscription--payment-stories)
-10. [Q&A Stories](#10-qa-stories)
-11. [Gamification Stories](#11-gamification-stories)
-12. [Notification Stories](#12-notification-stories)
-13. [Teacher Stories](#13-teacher-stories)
-14. [Admin Stories](#14-admin-stories)
-15. [Super Admin Stories](#15-super-admin-stories)
-16. [Use Case Diagrams](#16-use-case-diagrams)
+4. [Course Catalog & Enrollment Stories](#4-course-catalog--enrollment-stories)
+5. [Content & Learning Stories](#5-content--learning-stories)
+6. [Quiz Stories](#6-quiz-stories)
+7. [Mock Exam Stories](#7-mock-exam-stories)
+8. [Progress Tracking Stories](#8-progress-tracking-stories)
+9. [Offline & Download Stories](#9-offline--download-stories)
+10. [Subscription & Payment Stories](#10-subscription--payment-stories)
+11. [Q&A Stories](#11-qa-stories)
+12. [Gamification Stories](#12-gamification-stories)
+13. [Notification Stories](#13-notification-stories)
+14. [Teacher Stories](#14-teacher-stories)
+15. [Admin Stories](#15-admin-stories)
+16. [Super Admin Stories](#16-super-admin-stories)
+17. [Use Case Diagrams](#17-use-case-diagrams)
 
 ---
 
@@ -112,19 +113,20 @@
 | Epic ID | Epic Name | Priority | Sprint |
 |---------|-----------|----------|--------|
 | E-01 | User Authentication | Must Have | Month 1 |
-| E-02 | Content & Lessons | Must Have | Month 1-2 |
-| E-03 | Quiz System | Must Have | Month 1-2 |
-| E-04 | Mock Exams | Must Have | Month 3 |
-| E-05 | Progress Tracking | Must Have | Month 2 |
-| E-06 | Offline Support | Must Have | Month 5 |
-| E-07 | Subscriptions & Payments | Must Have | Month 4 |
-| E-08 | Q&A System | Must Have | Month 2 |
-| E-09 | Gamification (XP/Levels) | Should Have | Month 5 |
-| E-10 | Notifications | Should Have | Month 5 |
-| E-11 | Teacher Tools | Should Have | Month 6 |
-| E-12 | Exam Readiness Dashboard | Should Have | Month 4 |
-| E-13 | Admin Management | Should Have | Month 6 |
-| E-14 | Super Admin System | Should Have | Month 6 |
+| E-02 | Course Catalog & Enrollment | Must Have | Month 1 |
+| E-03 | Content & Lessons | Must Have | Month 1-2 |
+| E-04 | Quiz System | Must Have | Month 1-2 |
+| E-05 | Mock Exams | Must Have | Month 3 |
+| E-06 | Progress Tracking | Must Have | Month 2 |
+| E-07 | Offline Support | Must Have | Month 5 |
+| E-08 | Subscriptions & Payments | Must Have | Month 4 |
+| E-09 | Q&A System | Must Have | Month 2 |
+| E-10 | Gamification (XP/Levels) | Should Have | Month 5 |
+| E-11 | Notifications | Should Have | Month 5 |
+| E-12 | Teacher Tools | Should Have | Month 6 |
+| E-13 | Exam Readiness Dashboard | Should Have | Month 4 |
+| E-14 | Admin Management | Should Have | Month 6 |
+| E-15 | Super Admin System | Should Have | Month 6 |
 
 ---
 
@@ -229,9 +231,97 @@
 
 ---
 
-## 4. Content & Learning Stories
+## 4. Course Catalog & Enrollment Stories
 
-### US-4.1: Browse Subjects
+### US-4.1: Browse Course Catalog
+**As a** student
+**I want to** browse all published courses
+**So that** I can find courses to study
+
+**Acceptance Criteria:**
+- [ ] Display all APPROVED courses from all teachers
+- [ ] Show course thumbnail, title, teacher name
+- [ ] Show course stats (chapters, lessons, duration)
+- [ ] Filter by subject
+- [ ] Filter by exam type (BEPC/BAC)
+- [ ] Search by course title
+- [ ] Sort by: newest, popular, alphabetical
+
+**Priority:** Must Have | **Story Points:** 3
+
+---
+
+### US-4.2: View Course Details
+**As a** student
+**I want to** view course details before enrolling
+**So that** I can decide if the course is right for me
+
+**Acceptance Criteria:**
+- [ ] Show course title, description, thumbnail
+- [ ] Show teacher name and profile
+- [ ] Show chapter list with lesson counts
+- [ ] Show total duration
+- [ ] Show enrollment count
+- [ ] Show "Enroll" button (or "Go to Course" if already enrolled)
+- [ ] Preview first lesson (if allowed)
+
+**Priority:** Must Have | **Story Points:** 2
+
+---
+
+### US-4.3: Enroll in Course
+**As a** student
+**I want to** enroll in a course
+**So that** I can access its content
+
+**Acceptance Criteria:**
+- [ ] Click "Enroll" button on course page
+- [ ] Confirmation message shown
+- [ ] Course added to "My Courses"
+- [ ] Redirect to course content
+- [ ] Premium courses require active subscription
+- [ ] Cannot enroll in same course twice
+
+**Priority:** Must Have | **Story Points:** 2
+
+---
+
+### US-4.4: View My Enrolled Courses
+**As a** student
+**I want to** see all courses I'm enrolled in
+**So that** I can continue learning
+
+**Acceptance Criteria:**
+- [ ] "My Courses" section in app
+- [ ] Show enrolled courses with progress %
+- [ ] Show last accessed date
+- [ ] Sort by: last accessed, progress, enrollment date
+- [ ] Filter: in progress, completed
+- [ ] "Continue" button on each course
+
+**Priority:** Must Have | **Story Points:** 2
+
+---
+
+### US-4.5: Unenroll from Course
+**As a** student
+**I want to** unenroll from a course
+**So that** I can clean up my course list
+
+**Acceptance Criteria:**
+- [ ] Unenroll option in course settings
+- [ ] Confirmation dialog "Your progress will be saved"
+- [ ] Course removed from "My Courses"
+- [ ] Progress preserved (can re-enroll later)
+- [ ] Cannot unenroll from completed courses
+
+**Priority:** Should Have | **Story Points:** 1
+
+---
+
+## 5. Content & Learning Stories
+
+### US-5.1: Browse Subjects
 **As a** student
 **I want to** see all available subjects
 **So that** I can choose what to study
@@ -1776,32 +1866,40 @@
 
 | Priority | Label | Description | Count |
 |----------|-------|-------------|-------|
-| **Must Have** | 🔴 | Essential for MVP launch | 45 |
+| **Must Have** | 🔴 | Essential for MVP launch | 50 |
 | **Should Have** | 🟡 | Important but not critical | 44 |
 | **Could Have** | 🟢 | Nice to have, future sprints | 0 |
 | **Won't Have** | ⚪ | Explicitly excluded | 0 |
 
-**Total User Stories: 89**
+**Total User Stories: 94**
 
 ### Stories by Role
 
 | Role | Stories | Count |
 |------|---------|-------|
-| Student | US-3.* to US-12.* | 62 |
-| Teacher | US-13.* | 7 |
-| Admin | US-14.* | 7 |
-| Super Admin | US-15.* | 9 |
+| Student | US-3.* to US-13.* | 67 |
+| Teacher | US-14.* | 7 |
+| Admin | US-15.* | 7 |
+| Super Admin | US-16.* | 9 |
+
+### Content Model
+
+```
+SUBJECT → COURSE → CHAPTER → LESSON (video-based)
+              ↑
+         ENROLLMENT (student enrolls in course)
+```
 
 ### Sprint Allocation
 
 | Sprint | Stories | Focus Area |
 |--------|---------|------------|
-| Month 1 | US-3.*, US-4.1-4.7 | Auth + Core Learning |
-| Month 2 | US-5.*, US-7.1-7.3, US-10.* | Quizzes + Progress + Q&A |
-| Month 3 | US-6.* | Mock Exams |
-| Month 4 | US-9.*, US-7.4-7.5 | Payments + Exam Readiness |
-| Month 5 | US-8.*, US-11.*, US-12.* | Offline + Gamification + Notifications |
-| Month 6 | US-13.*, US-14.*, US-15.* | Teacher + Admin + Super Admin Tools |
+| Month 1 | US-3.*, US-4.* | Auth + Course Catalog + Enrollment |
+| Month 2 | US-5.*, US-6.*, US-8.*, US-11.* | Learning + Quizzes + Progress + Q&A |
+| Month 3 | US-7.* | Mock Exams |
+| Month 4 | US-10.*, US-8.4-8.5 | Payments + Exam Readiness |
+| Month 5 | US-9.*, US-12.*, US-13.* | Offline + Gamification + Notifications |
+| Month 6 | US-14.*, US-15.*, US-16.* | Teacher + Admin + Super Admin Tools |
 
 ---
 

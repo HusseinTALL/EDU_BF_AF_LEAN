@@ -493,48 +493,81 @@ backend/
 
 ## 5. Database Design
 
-### 5.1 Entity Relationship Diagram
+### 5.1 Content Model
+
+```
+SUBJECT (e.g., Mathematics)
+    │
+    └── COURSE (e.g., "Algebra for BEPC")
+            │   - Created by Teacher
+            │   - Approved by Admin
+            │   - Students ENROLL to access
+            │
+            └── CHAPTER (e.g., "Linear Equations")
+                    │
+                    └── LESSON (Video-based)
+                            - Video content
+                            - Text summary
+                            - Quiz (optional)
+```
+
+### 5.2 Entity Relationship Diagram
 
 ```
 ┌──────────────┐       ┌──────────────┐       ┌──────────────┐
-│    users     │       │   subjects   │       │   chapters   │
+│    users     │       │   subjects   │       │   courses    │
 ├──────────────┤       ├──────────────┤       ├──────────────┤
 │ id (PK)      │       │ id (PK)      │       │ id (PK)      │
 │ email        │       │ name         │       │ subject_id(FK)│
-│ phone        │       │ description  │       │ name         │
-│ password_hash│       │ icon_url     │       │ order_index  │
+│ phone        │       │ description  │       │ teacher_id(FK)│
+│ password_hash│       │ icon_url     │       │ title        │
 │ first_name   │       │ exam_type    │       │ description  │
-│ last_name    │       │ order_index  │       │ created_at   │
-│ role         │       │ created_at   │       └──────┬───────┘
-│ xp_points    │       └──────┬───────┘              │
-│ level        │              │                      │
-│ streak_days  │              │                      ▼
-│ created_at   │              │              ┌──────────────┐
-│ updated_at   │              │              │   lessons    │
-└──────┬───────┘              │              ├──────────────┤
-       │                      │              │ id (PK)      │
-       │                      │              │ chapter_id(FK)│
-       │                      │              │ title        │
-       │                      │              │ video_url    │
-       │                      │              │ duration     │
-       │                      │              │ content_text │
-       │                      │              │ order_index  │
-       │                      │              │ created_at   │
-       │                      │              └──────┬───────┘
-       │                      │                     │
-       ▼                      ▼                     ▼
+│ last_name    │       │ order_index  │       │ thumbnail_url│
+│ role         │       │ created_at   │       │ status       │
+│ xp_points    │       └──────┬───────┘       │ approved_by  │
+│ level        │              │               │ approved_at  │
+│ streak_days  │              │               │ created_at   │
+│ is_active    │              │               └──────┬───────┘
+│ created_at   │              │                      │
+│ updated_at   │              │                      │
+└──────┬───────┘              │               ┌──────┴───────┐
+       │                      │               │   chapters   │
+       │                      │               ├──────────────┤
+       │                      │               │ id (PK)      │
+       │                      │               │ course_id(FK)│
+       │                      │               │ name         │
+       │                      │               │ order_index  │
+       │                      │               │ created_at   │
+       │                      │               └──────┬───────┘
+       │                      │                      │
+       ▼                      │                      ▼
+┌──────────────┐              │              ┌──────────────┐
+│ enrollments  │              │              │   lessons    │
+├──────────────┤              │              ├──────────────┤
+│ id (PK)      │              │              │ id (PK)      │
+│ user_id (FK) │              │              │ chapter_id(FK)│
+│ course_id(FK)│              │              │ title        │
+│ enrolled_at  │              │              │ video_url    │
+│ completed_at │              │              │ duration     │
+│ progress_pct │              │              │ content_text │
+│ created_at   │              │              │ order_index  │
+└──────────────┘              │              │ created_at   │
+                              │              └──────┬───────┘
+       ┌──────────────────────┘                     │
+       │                                            │
+       ▼                                            ▼
 ┌──────────────┐       ┌──────────────┐     ┌──────────────┐
 │subscriptions │       │   quizzes    │     │  questions   │
 ├──────────────┤       ├──────────────┤     ├──────────────┤
 │ id (PK)      │       │ id (PK)      │     │ id (PK)      │
 │ user_id (FK) │       │ lesson_id(FK)│     │ quiz_id (FK) │
-│ plan_type    │       │ title        │     │ text         │
-│ status       │       │ is_mock_exam │     │ explanation  │
-│ amount       │       │ time_limit   │     │ order_index  │
-│ start_date   │       │ pass_score   │     │ created_at   │
-│ end_date     │       │ created_at   │     └──────┬───────┘
-│ payment_ref  │       └──────────────┘            │
-│ created_at   │                                   ▼
+│ plan_type    │       │ course_id(FK)│     │ text         │
+│ status       │       │ title        │     │ explanation  │
+│ amount       │       │ is_mock_exam │     │ order_index  │
+│ start_date   │       │ time_limit   │     │ created_at   │
+│ end_date     │       │ pass_score   │     └──────┬───────┘
+│ payment_ref  │       │ created_at   │            │
+│ created_at   │       └──────────────┘            ▼
 └──────────────┘                           ┌──────────────┐
                                            │   answers    │
        ┌───────────────────────────────────├──────────────┤
@@ -561,7 +594,7 @@ backend/
                        └──────────────┘
 ```
 
-### 5.2 Table Definitions
+### 5.3 Table Definitions
 
 #### users
 ```sql
@@ -604,11 +637,57 @@ CREATE TABLE subjects (
 );
 ```
 
+#### courses
+```sql
+CREATE TABLE courses (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    subject_id UUID NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+    teacher_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title VARCHAR(300) NOT NULL,
+    title_fr VARCHAR(300) NOT NULL,
+    description TEXT,
+    thumbnail_url VARCHAR(500),
+    exam_type VARCHAR(20) CHECK (exam_type IN ('BEPC', 'BAC', 'BOTH')),
+    status VARCHAR(20) DEFAULT 'draft' CHECK (status IN ('draft', 'pending', 'approved', 'rejected', 'archived')),
+    approved_by UUID REFERENCES users(id),
+    approved_at TIMESTAMP,
+    rejection_reason TEXT,
+    is_featured BOOLEAN DEFAULT false,
+    order_index INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE INDEX idx_courses_subject ON courses(subject_id);
+CREATE INDEX idx_courses_teacher ON courses(teacher_id);
+CREATE INDEX idx_courses_status ON courses(status);
+CREATE INDEX idx_courses_approved ON courses(status) WHERE status = 'approved';
+```
+
+#### enrollments
+```sql
+CREATE TABLE enrollments (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    course_id UUID NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+    enrolled_at TIMESTAMP DEFAULT NOW(),
+    completed_at TIMESTAMP,
+    progress_percentage INTEGER DEFAULT 0 CHECK (progress_percentage BETWEEN 0 AND 100),
+    last_accessed_at TIMESTAMP,
+    created_at TIMESTAMP DEFAULT NOW(),
+    UNIQUE(user_id, course_id)
+);
+
+CREATE INDEX idx_enrollments_user ON enrollments(user_id);
+CREATE INDEX idx_enrollments_course ON enrollments(course_id);
+CREATE INDEX idx_enrollments_user_active ON enrollments(user_id) WHERE completed_at IS NULL;
+```
+
 #### chapters
 ```sql
 CREATE TABLE chapters (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    subject_id UUID NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+    course_id UUID NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
     name VARCHAR(200) NOT NULL,
     name_fr VARCHAR(200) NOT NULL,
     description TEXT,
@@ -617,7 +696,7 @@ CREATE TABLE chapters (
     created_at TIMESTAMP DEFAULT NOW()
 );
 
-CREATE INDEX idx_chapters_subject ON chapters(subject_id);
+CREATE INDEX idx_chapters_course ON chapters(course_id);
 ```
 
 #### lessons
@@ -744,17 +823,21 @@ CREATE INDEX idx_attempts_user ON quiz_attempts(user_id);
 CREATE INDEX idx_attempts_quiz ON quiz_attempts(quiz_id);
 ```
 
-### 5.3 Caching Strategy (Redis)
+### 5.4 Caching Strategy (Redis)
 
 | Key Pattern | TTL | Purpose |
 |-------------|-----|---------|
 | `session:{userId}` | 24h | JWT session data |
 | `user:{userId}` | 1h | User profile cache |
 | `subjects:all` | 24h | Subject list |
-| `chapters:{subjectId}` | 24h | Chapters per subject |
+| `courses:approved` | 1h | All published courses |
+| `courses:subject:{subjectId}` | 1h | Courses per subject |
+| `course:{courseId}` | 24h | Course details |
+| `enrollments:{userId}` | 5m | User's enrolled courses |
+| `chapters:{courseId}` | 24h | Chapters per course |
 | `lessons:{chapterId}` | 24h | Lessons per chapter |
 | `quiz:{quizId}` | 24h | Quiz with questions |
-| `progress:{userId}` | 5m | User progress summary |
+| `progress:{userId}:{courseId}` | 5m | User progress per course |
 | `leaderboard:weekly` | 1h | Top 10 weekly XP |
 
 ---
@@ -785,32 +868,88 @@ POST   /api/v1/auth/forgot-password
        Response: { message }
 ```
 
-### 6.2 Content Endpoints
+### 6.2 Course Endpoints
+
+```
+GET    /api/v1/courses
+       Query: ?subjectId=&examType=&search=&page=&limit=
+       Response: { data: Course[], total: number, page: number }
+       Note: Returns only APPROVED courses for students
+
+GET    /api/v1/courses/:id
+       Response: Course (with chapters summary)
+
+GET    /api/v1/courses/:id/chapters
+       Response: { data: Chapter[], total: number }
+
+POST   /api/v1/courses (Teacher only)
+       Body: { subjectId, title, titleFr, description, examType }
+       Response: Course (status: draft)
+
+PUT    /api/v1/courses/:id (Owner Teacher only)
+       Body: { title, titleFr, description, ... }
+       Response: Course
+
+POST   /api/v1/courses/:id/submit (Teacher only)
+       Response: Course (status: pending)
+
+POST   /api/v1/courses/:id/approve (Admin only)
+       Response: Course (status: approved)
+
+POST   /api/v1/courses/:id/reject (Admin only)
+       Body: { reason: string }
+       Response: Course (status: rejected)
+```
+
+### 6.3 Enrollment Endpoints
+
+```
+GET    /api/v1/enrollments
+       Response: { data: Enrollment[], total: number }
+       Note: Returns current user's enrolled courses
+
+GET    /api/v1/enrollments/:courseId
+       Response: Enrollment (with progress details)
+
+POST   /api/v1/enrollments
+       Body: { courseId: string }
+       Response: Enrollment
+       Note: Requires active subscription for premium courses
+
+DELETE /api/v1/enrollments/:courseId
+       Response: { success: true }
+       Note: Unenroll from course (progress preserved)
+
+GET    /api/v1/enrollments/:courseId/progress
+       Response: { percentage, chaptersCompleted, lessonsCompleted, lastAccessedAt }
+```
+
+### 6.4 Content Endpoints
 
 ```
 GET    /api/v1/subjects
        Response: { data: Subject[], total: number }
 
 GET    /api/v1/subjects/:id
-       Response: Subject
-
-GET    /api/v1/subjects/:id/chapters
-       Response: { data: Chapter[], total: number }
+       Response: Subject (with course count)
 
 GET    /api/v1/chapters/:id
        Response: Chapter
 
 GET    /api/v1/chapters/:id/lessons
        Response: { data: Lesson[], total: number }
+       Note: Requires enrollment in parent course
 
 GET    /api/v1/lessons/:id
        Response: Lesson (with video URL)
+       Note: Requires enrollment in parent course
 
 GET    /api/v1/lessons/:id/download
        Response: { videoUrl, expiresAt } (signed URL for offline)
+       Note: Requires enrollment in parent course
 ```
 
-### 6.3 Quiz Endpoints
+### 6.5 Quiz Endpoints
 
 ```
 GET    /api/v1/quizzes
@@ -835,7 +974,7 @@ GET    /api/v1/exams/:id/results
        Response: { attempts: QuizAttempt[] }
 ```
 
-### 6.4 Progress Endpoints
+### 6.6 Progress Endpoints
 
 ```
 GET    /api/v1/progress
@@ -852,7 +991,7 @@ GET    /api/v1/progress/weak-areas
        Response: { areas: WeakArea[] }
 ```
 
-### 6.5 Subscription Endpoints
+### 6.7 Subscription Endpoints
 
 ```
 GET    /api/v1/subscriptions/plans
@@ -873,7 +1012,7 @@ GET    /api/v1/subscriptions/:id/status
        Response: { status, expiresAt }
 ```
 
-### 6.6 Q&A Endpoints
+### 6.8 Q&A Endpoints
 
 ```
 GET    /api/v1/lessons/:id/questions
@@ -888,7 +1027,7 @@ POST   /api/v1/questions/:id/answer (teacher only)
        Response: QA
 ```
 
-### 6.7 Error Response Format
+### 6.9 Error Response Format
 
 ```json
 {

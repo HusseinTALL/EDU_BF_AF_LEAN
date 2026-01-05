@@ -87,17 +87,46 @@ SUPER ADMIN ─► Full system control, manage admins, payments, backups
 
 ---
 
-## 3. Prioritized Features
+## 3. Content Model
+
+### Course Structure
+```
+SUBJECT (e.g., Mathematics, Physics)
+    │
+    └── COURSE (e.g., "Algebra for BEPC", "Mechanics 101")
+            │   - Created by Teacher
+            │   - Approved by Admin before publishing
+            │   - Students must ENROLL to access
+            │
+            └── CHAPTER (e.g., "Linear Equations")
+                    │
+                    └── LESSON (Video-based)
+                            - Video content (primary)
+                            - Text summary
+                            - Quiz (optional)
+```
+
+### Enrollment Flow
+1. Student browses **all published courses** (from approved teachers)
+2. Student **enrolls** in a course (free or paid via subscription)
+3. After enrollment, student can access all chapters and lessons
+4. Progress is tracked per enrolled course
+
+---
+
+## 4. Prioritized Features
 
 ### MUST HAVE (Month 1-3)
 
 | Feature | Acceptance Criteria |
 |---------|-------------------|
+| **Course Catalog** | Browse all published courses by subject. Filter by exam type (BEPC/BAC). Search by title. |
+| **Course Enrollment** | Enroll in course with one click. View enrolled courses in "My Courses". |
 | **Lesson Viewing** | Video playback with resume position. Shows progress %. Works offline after download. |
 | **Quiz Taking** | Multiple choice with instant feedback. Shows correct answer + explanation. Score saved. |
 | **Mock Exams** | Timed exam simulation (BEPC/BAC format). Auto-submit on timeout. Shows detailed results. |
 | **Offline Download** | Download lessons by chapter. Cache for 7 days. Resume sync when online. |
-| **Progress Tracking** | Simple % complete per subject/chapter. Visual progress bars. |
+| **Progress Tracking** | Simple % complete per course/chapter. Visual progress bars. |
 | **Subscription** | Orange Money + Moov Money. Monthly plan only (5,000 FCFA). |
 | **Simple Q&A** | One question per lesson (NOT forums). Teacher can answer. |
 
@@ -133,7 +162,7 @@ SUPER ADMIN ─► Full system control, manage admins, payments, backups
 
 ---
 
-## 4. Technical Constraints
+## 5. Technical Constraints
 
 ### Device Requirements
 | Platform | Minimum |
@@ -160,7 +189,7 @@ SUPER ADMIN ─► Full system control, manage admins, payments, backups
 
 ---
 
-## 5. Success Metrics
+## 6. Success Metrics
 
 ### Primary (Track Weekly)
 | Metric | Target |
@@ -184,13 +213,15 @@ SUPER ADMIN ─► Full system control, manage admins, payments, backups
 
 ---
 
-## 6. 6-Month Roadmap
+## 7. 6-Month Roadmap
 
 ### Month 1-2: Core Learning Loop
+- [ ] Course catalog (browse all published courses)
+- [ ] Course enrollment system
 - [ ] Lesson viewer with video resume
 - [ ] Quiz system with instant feedback
-- [ ] Progress tracking (% complete)
-- [ ] Subject/chapter navigation
+- [ ] Progress tracking (% complete per course)
+- [ ] Course/chapter/lesson navigation
 - [ ] User authentication (email/phone)
 
 ### Month 3: Exam Preparation
@@ -220,7 +251,7 @@ SUPER ADMIN ─► Full system control, manage admins, payments, backups
 
 ---
 
-## 7. Developer Requirements
+## 8. Developer Requirements
 
 ### Edge Cases to Handle
 
@@ -251,10 +282,15 @@ SUPER ADMIN ─► Full system control, manage admins, payments, backups
 
 ### Core Files (Focus Here)
 ```
+frontend/src/views/course/CourseCatalogView.vue
+frontend/src/views/course/CourseDetailView.vue
+frontend/src/views/course/MyCoursesView.vue
 frontend/src/views/content/LessonView.vue
 frontend/src/views/quiz/QuizView.vue
 frontend/src/views/exam/MockExamView.vue
 frontend/src/views/exam/ExamDashboardView.vue
+frontend/src/stores/course.ts
+frontend/src/stores/enrollment.ts
 frontend/src/stores/content.ts
 frontend/src/stores/quiz.ts
 frontend/src/stores/progress.ts

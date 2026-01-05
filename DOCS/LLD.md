@@ -91,13 +91,48 @@ export interface Subject {
   iconUrl: string;
   examType: 'BEPC' | 'BAC' | 'BOTH';
   orderIndex: number;
+  courseCount: number;
+}
+
+export type CourseStatus = 'draft' | 'pending' | 'approved' | 'rejected' | 'archived';
+
+export interface Course {
+  id: string;
+  subjectId: string;
+  teacherId: string;
+  teacherName: string;
+  title: string;
+  titleFr: string;
+  description: string;
+  thumbnailUrl: string;
+  examType: 'BEPC' | 'BAC' | 'BOTH';
+  status: CourseStatus;
+  approvedBy: string | null;
+  approvedAt: string | null;
+  rejectionReason: string | null;
+  isFeatured: boolean;
   chapterCount: number;
   lessonCount: number;
+  totalDuration: number; // total video duration in seconds
+  enrollmentCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Enrollment {
+  id: string;
+  userId: string;
+  courseId: string;
+  course: Course;
+  enrolledAt: string;
+  completedAt: string | null;
+  progressPercentage: number;
+  lastAccessedAt: string | null;
 }
 
 export interface Chapter {
   id: string;
-  subjectId: string;
+  courseId: string;
   name: string;
   nameFr: string;
   description: string;
