@@ -7,7 +7,7 @@
 ---
 
 ## Table of Contents
-1. [User Personas](#1-user-personas)
+1. [User Personas & Role Hierarchy](#1-user-personas--role-hierarchy)
 2. [Epic Overview](#2-epic-overview)
 3. [Authentication Stories](#3-authentication-stories)
 4. [Content & Learning Stories](#4-content--learning-stories)
@@ -19,12 +19,50 @@
 10. [Q&A Stories](#10-qa-stories)
 11. [Gamification Stories](#11-gamification-stories)
 12. [Notification Stories](#12-notification-stories)
-13. [Admin Teacher Stories](#13-admin-teacher-stories)
-14. [Use Case Diagrams](#14-use-case-diagrams)
+13. [Teacher Stories](#13-teacher-stories)
+14. [Admin Stories](#14-admin-stories)
+15. [Super Admin Stories](#15-super-admin-stories)
+16. [Use Case Diagrams](#16-use-case-diagrams)
 
 ---
 
-## 1. User Personas
+## 1. User Personas & Role Hierarchy
+
+### 1.0 Role Hierarchy
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                        ROLE HIERARCHY                                │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│   ┌─────────────┐                                                   │
+│   │SUPER ADMIN  │ ◄── Full system control, manage all              │
+│   └──────┬──────┘                                                   │
+│          │                                                          │
+│          ▼                                                          │
+│   ┌─────────────┐                                                   │
+│   │   ADMIN     │ ◄── Manage teachers, analytics, content approval │
+│   └──────┬──────┘                                                   │
+│          │                                                          │
+│          ▼                                                          │
+│   ┌─────────────┐                                                   │
+│   │  TEACHER    │ ◄── Create content, answer Q&A, view progress    │
+│   └──────┬──────┘                                                   │
+│          │                                                          │
+│          ▼                                                          │
+│   ┌─────────────┐                                                   │
+│   │  STUDENT    │ ◄── Learn, take quizzes, subscribe               │
+│   └─────────────┘                                                   │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+| Role | Permissions |
+|------|-------------|
+| **Student** | View content, take quizzes/exams, track progress, subscribe, ask questions |
+| **Teacher** | All Student permissions + Create/edit content, answer Q&A, view class progress |
+| **Admin** | All Teacher permissions + Manage teachers, approve content, view analytics, manage subscriptions |
+| **Super Admin** | All Admin permissions + Manage admins, system config, payment config, full data access |
 
 ### 1.1 Primary: Ibrahim (Student)
 | Attribute | Details |
@@ -37,7 +75,7 @@
 | **Pain Points** | No access to quality tutoring, expensive textbooks, unreliable internet |
 | **Tech Savvy** | Moderate - uses WhatsApp, YouTube |
 
-### 1.2 Secondary: Madame Ouédraogo (Admin Teacher)
+### 1.2 Teacher: Madame Ouédraogo
 | Attribute | Details |
 |-----------|---------|
 | **Age** | 35 years old |
@@ -46,6 +84,26 @@
 | **Network** | WiFi at school, 3G at home |
 | **Goal** | Create quality content, help students succeed |
 | **Pain Points** | Limited tools for content creation, can't track student progress easily |
+
+### 1.3 Admin: Monsieur Kaboré
+| Attribute | Details |
+|-----------|---------|
+| **Age** | 42 years old |
+| **Role** | School administrator, platform moderator |
+| **Device** | Laptop |
+| **Network** | WiFi |
+| **Goal** | Ensure content quality, manage teachers, track platform success |
+| **Pain Points** | Need visibility into teacher activity, content approval bottlenecks |
+
+### 1.4 Super Admin: System Administrator
+| Attribute | Details |
+|-----------|---------|
+| **Age** | 30 years old |
+| **Role** | Platform owner / Technical lead |
+| **Device** | Laptop |
+| **Network** | WiFi |
+| **Goal** | Maintain platform, manage all users, configure payments, ensure uptime |
+| **Pain Points** | Need full control over all aspects of the system |
 
 ---
 
@@ -63,8 +121,10 @@
 | E-08 | Q&A System | Must Have | Month 2 |
 | E-09 | Gamification (XP/Levels) | Should Have | Month 5 |
 | E-10 | Notifications | Should Have | Month 5 |
-| E-11 | Admin Teacher Tools | Should Have | Month 6 |
+| E-11 | Teacher Tools | Should Have | Month 6 |
 | E-12 | Exam Readiness Dashboard | Should Have | Month 4 |
+| E-13 | Admin Management | Should Have | Month 6 |
+| E-14 | Super Admin System | Should Have | Month 6 |
 
 ---
 
@@ -1087,26 +1147,27 @@
 
 ---
 
-## 13. Admin Teacher Stories
+## 13. Teacher Stories
 
-### US-13.1: Access Admin Dashboard
-**As an** admin teacher
-**I want to** access the admin dashboard
-**So that** I can manage content
+### US-13.1: Access Teacher Dashboard
+**As a** teacher
+**I want to** access the teacher dashboard
+**So that** I can manage my content and see student progress
 
 **Acceptance Criteria:**
-- [ ] Dashboard accessible only to teacher/admin roles
-- [ ] Overview of content statistics
+- [ ] Dashboard accessible only to teacher/admin/super_admin roles
+- [ ] Overview of my content statistics
 - [ ] Quick links to create content
 - [ ] Recent activity feed
-- [ ] Student progress summary
+- [ ] Student progress summary for my content
+- [ ] Pending Q&A questions count
 
 **Priority:** Should Have | **Story Points:** 2
 
 ---
 
 ### US-13.2: Create New Lesson
-**As an** admin teacher
+**As a** teacher
 **I want to** create a new lesson
 **So that** students have content to learn
 
@@ -1123,7 +1184,7 @@
 ---
 
 ### US-13.3: Edit Existing Lesson
-**As an** admin teacher
+**As a** teacher
 **I want to** edit an existing lesson
 **So that** I can fix errors or update content
 
@@ -1139,7 +1200,7 @@
 ---
 
 ### US-13.4: Create Quiz
-**As an** admin teacher
+**As a** teacher
 **I want to** create a quiz for a lesson
 **So that** students can test their knowledge
 
@@ -1157,7 +1218,7 @@
 ---
 
 ### US-13.5: Create Mock Exam
-**As an** admin teacher
+**As a** teacher
 **I want to** create a mock exam
 **So that** students can practice for real exams
 
@@ -1174,7 +1235,7 @@
 ---
 
 ### US-13.6: Answer Student Questions
-**As an** admin teacher
+**As a** teacher
 **I want to** answer student questions
 **So that** I can help them understand
 
@@ -1191,7 +1252,7 @@
 ---
 
 ### US-13.7: View Student Progress
-**As an** admin teacher
+**As a** teacher
 **I want to** see overall student progress
 **So that** I can identify struggling areas
 
@@ -1206,9 +1267,291 @@
 
 ---
 
-## 14. Use Case Diagrams
+## 14. Admin Stories
 
-### 14.1 Student Use Cases
+### US-14.1: Access Admin Dashboard
+**As an** admin
+**I want to** access the admin dashboard
+**So that** I can manage teachers, content, and view platform analytics
+
+**Acceptance Criteria:**
+- [ ] Dashboard accessible only to admin/super_admin roles
+- [ ] Overview of platform statistics (users, content, revenue)
+- [ ] Teacher management section
+- [ ] Content approval queue
+- [ ] Subscription analytics
+- [ ] Quick access to all admin functions
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-14.2: Manage Teachers
+**As an** admin
+**I want to** manage teacher accounts
+**So that** I can control who creates content
+
+**Acceptance Criteria:**
+- [ ] View list of all teachers
+- [ ] Invite new teacher (send email/SMS invitation)
+- [ ] Activate/deactivate teacher accounts
+- [ ] View teacher's created content
+- [ ] View teacher's activity log
+- [ ] Cannot manage other admins (only Super Admin can)
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-14.3: Approve/Reject Content
+**As an** admin
+**I want to** approve or reject teacher-submitted content
+**So that** only quality content is published
+
+**Acceptance Criteria:**
+- [ ] View pending content queue
+- [ ] Preview lesson/quiz before approval
+- [ ] Approve with one click
+- [ ] Reject with required reason
+- [ ] Notify teacher of decision
+- [ ] Track approval history
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-14.4: View Platform Analytics
+**As an** admin
+**I want to** view platform analytics
+**So that** I can track platform performance
+
+**Acceptance Criteria:**
+- [ ] Daily/weekly/monthly active users
+- [ ] Lesson completion rates by subject
+- [ ] Quiz pass rates by subject
+- [ ] Popular content ranking
+- [ ] Student retention metrics
+- [ ] Export reports to CSV
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-14.5: Manage Subscriptions
+**As an** admin
+**I want to** view and manage student subscriptions
+**So that** I can handle subscription issues
+
+**Acceptance Criteria:**
+- [ ] View all subscriptions (active, expired, cancelled)
+- [ ] Search by student name/email/phone
+- [ ] View payment history for subscription
+- [ ] Manually extend subscription (with reason)
+- [ ] Cannot process refunds (Super Admin only)
+- [ ] Export subscription data
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-14.6: Handle Support Requests
+**As an** admin
+**I want to** view and respond to support requests
+**So that** I can help users with issues
+
+**Acceptance Criteria:**
+- [ ] View support ticket queue
+- [ ] Assign tickets to self
+- [ ] Respond to tickets
+- [ ] Mark tickets as resolved
+- [ ] Escalate to Super Admin
+- [ ] View ticket history
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-14.7: Manage Subjects and Chapters
+**As an** admin
+**I want to** create and organize subjects and chapters
+**So that** content is properly structured
+
+**Acceptance Criteria:**
+- [ ] Create new subjects
+- [ ] Edit subject details (name, icon, exam type)
+- [ ] Create chapters within subjects
+- [ ] Reorder chapters
+- [ ] Archive (soft delete) subjects/chapters
+- [ ] Cannot delete subjects with content (must reassign first)
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+## 15. Super Admin Stories
+
+### US-15.1: Access Super Admin Dashboard
+**As a** super admin
+**I want to** access the super admin dashboard
+**So that** I have full control over the platform
+
+**Acceptance Criteria:**
+- [ ] Dashboard accessible only to super_admin role
+- [ ] All admin dashboard features
+- [ ] System health monitoring
+- [ ] Admin management section
+- [ ] Payment configuration access
+- [ ] System settings access
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-15.2: Manage Admins
+**As a** super admin
+**I want to** manage admin accounts
+**So that** I can control platform administration
+
+**Acceptance Criteria:**
+- [ ] View list of all admins
+- [ ] Create new admin accounts
+- [ ] Promote teacher to admin
+- [ ] Demote admin to teacher
+- [ ] Deactivate admin accounts
+- [ ] View admin activity logs
+- [ ] Reset admin passwords
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-15.3: Configure Payment Providers
+**As a** super admin
+**I want to** configure payment provider settings
+**So that** payments work correctly
+
+**Acceptance Criteria:**
+- [ ] Configure Orange Money API credentials
+- [ ] Configure Moov Money API credentials
+- [ ] Enable/disable payment methods
+- [ ] Set subscription prices
+- [ ] Configure webhook URLs
+- [ ] Test payment integration (sandbox mode)
+- [ ] View payment provider logs
+
+**Priority:** Should Have | **Story Points:** 5
+
+---
+
+### US-15.4: Process Refunds
+**As a** super admin
+**I want to** process refunds for subscriptions
+**So that** users can be reimbursed when needed
+
+**Acceptance Criteria:**
+- [ ] View refund requests
+- [ ] Review subscription and payment details
+- [ ] Approve/reject refund with reason
+- [ ] Initiate refund through payment provider
+- [ ] Track refund status
+- [ ] Notify user of refund decision
+- [ ] Audit log for all refunds
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-15.5: Manage System Settings
+**As a** super admin
+**I want to** configure system-wide settings
+**So that** the platform operates correctly
+
+**Acceptance Criteria:**
+- [ ] Set maintenance mode (disable access for students)
+- [ ] Configure notification settings
+- [ ] Set exam dates (for countdown features)
+- [ ] Configure XP/level thresholds
+- [ ] Set download expiry duration
+- [ ] Configure rate limits
+- [ ] Manage feature flags
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-15.6: View System Logs
+**As a** super admin
+**I want to** view system logs and audit trails
+**So that** I can troubleshoot issues and monitor security
+
+**Acceptance Criteria:**
+- [ ] View application error logs
+- [ ] View authentication logs (login attempts)
+- [ ] View payment transaction logs
+- [ ] View admin action audit trail
+- [ ] Filter logs by date, type, user
+- [ ] Export logs
+- [ ] Set up log alerts
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-15.7: Manage All Users
+**As a** super admin
+**I want to** manage all user accounts
+**So that** I can handle any user issue
+
+**Acceptance Criteria:**
+- [ ] Search all users (students, teachers, admins)
+- [ ] View any user's profile and activity
+- [ ] Impersonate user (for debugging)
+- [ ] Reset any user's password
+- [ ] Delete user account (with data retention policy)
+- [ ] Export user data (GDPR compliance)
+- [ ] Bulk user operations
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-15.8: Backup and Restore
+**As a** super admin
+**I want to** manage system backups
+**So that** data is protected
+
+**Acceptance Criteria:**
+- [ ] View backup schedule and history
+- [ ] Trigger manual backup
+- [ ] Download backup files
+- [ ] Restore from backup (with confirmation)
+- [ ] Configure backup retention
+- [ ] View backup storage usage
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+### US-15.9: Manage API Access
+**As a** super admin
+**I want to** manage API keys and integrations
+**So that** external systems can integrate securely
+
+**Acceptance Criteria:**
+- [ ] Generate API keys
+- [ ] Set API key permissions
+- [ ] Revoke API keys
+- [ ] View API usage statistics
+- [ ] Set rate limits per key
+- [ ] Configure allowed IP addresses
+
+**Priority:** Should Have | **Story Points:** 3
+
+---
+
+## 16. Use Case Diagrams
+
+### 16.1 Student Use Cases
 
 ```
                                     ┌─────────────────────────────────────────┐
@@ -1275,7 +1618,7 @@
                                     └─────────────────────────────────────────┘
 ```
 
-### 14.2 Admin Teacher Use Cases
+### 16.2 Teacher Use Cases
 
 ```
                                     ┌─────────────────────────────────────────┐
@@ -1283,10 +1626,10 @@
                                     │                                         │
     ┌──────────┐                    │  ┌─────────────────────────────────┐   │
     │          │                    │  │      Content Management         │   │
-    │  Admin   │───────────────────►│  │  ○ Create Lesson                │   │
-    │  Teacher │                    │  │  ○ Edit Lesson                  │   │
-    │ (Mme.    │                    │  │  ○ Upload Video                 │   │
-    │ Ouédraogo│                    │  │  ○ Delete Lesson                │   │
+    │ Teacher  │───────────────────►│  │  ○ Create Lesson                │   │
+    │ (Mme.    │                    │  │  ○ Edit Lesson                  │   │
+    │ Ouédraogo│                    │  │  ○ Upload Video                 │   │
+    │          │                    │  │  ○ Submit for Approval          │   │
     │          │                    │  └─────────────────────────────────┘   │
     │          │                    │                                         │
     │          │                    │  ┌─────────────────────────────────┐   │
@@ -1307,7 +1650,87 @@
                                     └─────────────────────────────────────────┘
 ```
 
-### 14.3 Payment Flow Use Case
+### 16.3 Admin Use Cases
+
+```
+                                    ┌─────────────────────────────────────────┐
+                                    │              EduBF System               │
+                                    │                                         │
+    ┌──────────┐                    │  ┌─────────────────────────────────┐   │
+    │          │                    │  │      Teacher Management         │   │
+    │  Admin   │───────────────────►│  │  ○ Invite Teacher               │   │
+    │  (M.     │                    │  │  ○ Activate/Deactivate          │   │
+    │  Kaboré) │                    │  │  ○ View Teacher Activity        │   │
+    │          │                    │  └─────────────────────────────────┘   │
+    │          │                    │                                         │
+    │          │                    │  ┌─────────────────────────────────┐   │
+    │          │───────────────────►│  │      Content Approval           │   │
+    │          │                    │  │  ○ Review Pending Content       │   │
+    │          │                    │  │  ○ Approve Content              │   │
+    │          │                    │  │  ○ Reject Content               │   │
+    │          │                    │  │  ○ Manage Subjects/Chapters     │   │
+    │          │                    │  └─────────────────────────────────┘   │
+    │          │                    │                                         │
+    │          │                    │  ┌─────────────────────────────────┐   │
+    │          │───────────────────►│  │      Platform Analytics         │   │
+    │          │                    │  │  ○ View User Statistics         │   │
+    │          │                    │  │  ○ View Content Performance     │   │
+    │          │                    │  │  ○ View Subscription Reports    │   │
+    │          │                    │  │  ○ Export Reports               │   │
+    │          │                    │  └─────────────────────────────────┘   │
+    │          │                    │                                         │
+    │          │                    │  ┌─────────────────────────────────┐   │
+    │          │───────────────────►│  │      Support & Subscriptions    │   │
+    │          │                    │  │  ○ Handle Support Tickets       │   │
+    │          │                    │  │  ○ View/Extend Subscriptions    │   │
+    │          │                    │  │  ○ Escalate to Super Admin      │   │
+    │          │                    │  └─────────────────────────────────┘   │
+    └──────────┘                    │                                         │
+                                    └─────────────────────────────────────────┘
+```
+
+### 16.4 Super Admin Use Cases
+
+```
+                                    ┌─────────────────────────────────────────┐
+                                    │              EduBF System               │
+                                    │                                         │
+    ┌──────────┐                    │  ┌─────────────────────────────────┐   │
+    │          │                    │  │      Admin Management           │   │
+    │  Super   │───────────────────►│  │  ○ Create Admin Account         │   │
+    │  Admin   │                    │  │  ○ Promote/Demote Users         │   │
+    │          │                    │  │  ○ Deactivate Admin             │   │
+    │          │                    │  │  ○ View Admin Activity Logs     │   │
+    │          │                    │  └─────────────────────────────────┘   │
+    │          │                    │                                         │
+    │          │                    │  ┌─────────────────────────────────┐   │
+    │          │───────────────────►│  │      System Configuration       │   │
+    │          │                    │  │  ○ Configure Payment Providers  │   │
+    │          │                    │  │  ○ Set Subscription Prices      │   │
+    │          │                    │  │  ○ Manage Feature Flags         │   │
+    │          │                    │  │  ○ Set Maintenance Mode         │   │
+    │          │                    │  └─────────────────────────────────┘   │
+    │          │                    │                                         │
+    │          │                    │  ┌─────────────────────────────────┐   │
+    │          │───────────────────►│  │      Financial Management       │   │
+    │          │                    │  │  ○ Process Refunds              │   │
+    │          │                    │  │  ○ View Payment Logs            │   │
+    │          │                    │  │  ○ Configure Webhooks           │   │
+    │          │                    │  └─────────────────────────────────┘   │
+    │          │                    │                                         │
+    │          │                    │  ┌─────────────────────────────────┐   │
+    │          │───────────────────►│  │      System Operations          │   │
+    │          │                    │  │  ○ View System Logs             │   │
+    │          │                    │  │  ○ Manage Backups               │   │
+    │          │                    │  │  ○ Manage API Keys              │   │
+    │          │                    │  │  ○ User Impersonation           │   │
+    │          │                    │  │  ○ Bulk User Operations         │   │
+    │          │                    │  └─────────────────────────────────┘   │
+    └──────────┘                    │                                         │
+                                    └─────────────────────────────────────────┘
+```
+
+### 16.5 Payment Flow Use Case
 
 ```
 ┌──────────┐         ┌──────────┐         ┌──────────┐         ┌──────────┐
@@ -1354,9 +1777,20 @@
 | Priority | Label | Description | Count |
 |----------|-------|-------------|-------|
 | **Must Have** | 🔴 | Essential for MVP launch | 45 |
-| **Should Have** | 🟡 | Important but not critical | 28 |
+| **Should Have** | 🟡 | Important but not critical | 44 |
 | **Could Have** | 🟢 | Nice to have, future sprints | 0 |
 | **Won't Have** | ⚪ | Explicitly excluded | 0 |
+
+**Total User Stories: 89**
+
+### Stories by Role
+
+| Role | Stories | Count |
+|------|---------|-------|
+| Student | US-3.* to US-12.* | 62 |
+| Teacher | US-13.* | 7 |
+| Admin | US-14.* | 7 |
+| Super Admin | US-15.* | 9 |
 
 ### Sprint Allocation
 
@@ -1367,7 +1801,7 @@
 | Month 3 | US-6.* | Mock Exams |
 | Month 4 | US-9.*, US-7.4-7.5 | Payments + Exam Readiness |
 | Month 5 | US-8.*, US-11.*, US-12.* | Offline + Gamification + Notifications |
-| Month 6 | US-13.* | Admin Tools |
+| Month 6 | US-13.*, US-14.*, US-15.* | Teacher + Admin + Super Admin Tools |
 
 ---
 
