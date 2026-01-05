@@ -26,19 +26,59 @@ A mobile-first e-learning PWA focused on exam preparation with offline support, 
 
 ---
 
-## 2. Users
+## 2. Users & Role Hierarchy
 
-### Primary: Student (Ibrahim)
-- Age: 15 years old
-- Location: Ouagadougou, Burkina Faso
-- Goal: Pass BEPC exam
-- Device: Mid-range Android, 3G connection
-- Pain: No access to quality tutoring, expensive textbooks
+### Role Hierarchy
 
-### Secondary: Admin Teacher
-- Role: Internal content creator (NOT marketplace seller)
-- Goal: Upload and organize lessons/quizzes
-- Access: Admin dashboard only
+```
+SUPER ADMIN ─► Full system control, manage admins, payments, backups
+     │
+     ▼
+   ADMIN ─────► Manage teachers, approve content, analytics, subscriptions
+     │
+     ▼
+  TEACHER ────► Create content, answer Q&A, view student progress
+     │
+     ▼
+  STUDENT ────► Learn, take quizzes/exams, subscribe, ask questions
+```
+
+### 2.1 Student (Primary User)
+| Attribute | Details |
+|-----------|---------|
+| Persona | Ibrahim, 15 years old |
+| Location | Ouagadougou, Burkina Faso |
+| Goal | Pass BEPC exam |
+| Device | Mid-range Android, 3G connection |
+| Pain Points | No quality tutoring, expensive textbooks |
+| Permissions | View content, take quizzes, track progress, subscribe |
+
+### 2.2 Teacher
+| Attribute | Details |
+|-----------|---------|
+| Persona | Mme. Ouédraogo, 35 years old |
+| Role | Internal content creator |
+| Goal | Create quality lessons, help students succeed |
+| Device | Laptop + Android phone |
+| Permissions | All Student + Create/edit content, answer Q&A, view class progress |
+
+### 2.3 Admin
+| Attribute | Details |
+|-----------|---------|
+| Persona | M. Kaboré, 42 years old |
+| Role | Platform moderator, school administrator |
+| Goal | Ensure content quality, manage teachers |
+| Device | Laptop |
+| Permissions | All Teacher + Manage teachers, approve content, view analytics, manage subscriptions |
+
+### 2.4 Super Admin
+| Attribute | Details |
+|-----------|---------|
+| Persona | System Administrator |
+| Role | Platform owner / Technical lead |
+| Goal | Full platform control, system maintenance |
+| Device | Laptop |
+| Permissions | All Admin + Manage admins, payment config, system settings, backups, API keys |
 
 ### NOT targeting (Year 2+)
 - Parents

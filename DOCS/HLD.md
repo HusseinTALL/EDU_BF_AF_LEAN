@@ -572,18 +572,21 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
-    role VARCHAR(20) DEFAULT 'student' CHECK (role IN ('student', 'teacher', 'admin')),
+    role VARCHAR(20) DEFAULT 'student' CHECK (role IN ('student', 'teacher', 'admin', 'super_admin')),
     xp_points INTEGER DEFAULT 0,
     level INTEGER DEFAULT 1 CHECK (level BETWEEN 1 AND 5),
     streak_days INTEGER DEFAULT 0,
     last_activity_date DATE,
     fcm_token VARCHAR(255),
+    is_active BOOLEAN DEFAULT true,
+    created_by UUID REFERENCES users(id),
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW()
 );
 
 CREATE INDEX idx_users_email ON users(email);
 CREATE INDEX idx_users_phone ON users(phone);
+CREATE INDEX idx_users_role ON users(role);
 ```
 
 #### subjects
@@ -1163,20 +1166,45 @@ interface OrangeMoneyWebhook {
 }
 ```
 
-### 9.3 Authorization Matrix
+### 9.3 Role Hierarchy
 
-| Resource | Student | Teacher | Admin |
-|----------|---------|---------|-------|
-| View lessons | ✓ (if subscribed) | ✓ | ✓ |
-| Take quizzes | ✓ | ✓ | ✓ |
-| View own progress | ✓ | ✓ | ✓ |
-| Ask questions | ✓ | ✓ | ✓ |
-| Answer questions | ✗ | ✓ | ✓ |
-| Create content | ✗ | ✓ | ✓ |
-| View all users | ✗ | ✗ | ✓ |
-| Manage subscriptions | ✗ | ✗ | ✓ |
+```
+SUPER_ADMIN ─► Full system control
+     │
+     ▼
+   ADMIN ─────► Platform management
+     │
+     ▼
+  TEACHER ────► Content creation
+     │
+     ▼
+  STUDENT ────► Learning access
+```
 
-### 9.4 Security Measures
+### 9.4 Authorization Matrix
+
+| Resource | Student | Teacher | Admin | Super Admin |
+|----------|---------|---------|-------|-------------|
+| View lessons | ✓ (if subscribed) | ✓ | ✓ | ✓ |
+| Take quizzes | ✓ | ✓ | ✓ | ✓ |
+| View own progress | ✓ | ✓ | ✓ | ✓ |
+| Ask questions | ✓ | ✓ | ✓ | ✓ |
+| Answer questions | ✗ | ✓ | ✓ | ✓ |
+| Create/edit content | ✗ | ✓ | ✓ | ✓ |
+| Approve content | ✗ | ✗ | ✓ | ✓ |
+| Manage teachers | ✗ | ✗ | ✓ | ✓ |
+| View all students | ✗ | ✗ | ✓ | ✓ |
+| View analytics | ✗ | ✗ | ✓ | ✓ |
+| Extend subscriptions | ✗ | ✗ | ✓ | ✓ |
+| Manage admins | ✗ | ✗ | ✗ | ✓ |
+| Process refunds | ✗ | ✗ | ✗ | ✓ |
+| Configure payments | ✗ | ✗ | ✗ | ✓ |
+| System settings | ✗ | ✗ | ✗ | ✓ |
+| Manage backups | ✗ | ✗ | ✗ | ✓ |
+| API key management | ✗ | ✗ | ✗ | ✓ |
+| User impersonation | ✗ | ✗ | ✗ | ✓ |
+
+### 9.5 Security Measures
 
 | Threat | Mitigation |
 |--------|------------|
@@ -1188,7 +1216,7 @@ interface OrangeMoneyWebhook {
 | **Man-in-Middle** | HTTPS only, HSTS header |
 | **Token Theft** | Short-lived access tokens, token rotation |
 
-### 9.5 Data Protection
+### 9.6 Data Protection
 
 - **Passwords:** bcrypt with cost factor 12
 - **PII fields:** AES-256 encryption at rest

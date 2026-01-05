@@ -27,17 +27,34 @@
 
 #### User Types (`src/types/user.types.ts`)
 ```typescript
+export type UserRole = 'student' | 'teacher' | 'admin' | 'super_admin';
+
 export interface User {
   id: string;
   email: string | null;
   phone: string | null;
   firstName: string;
   lastName: string;
-  role: 'student' | 'teacher' | 'admin';
+  role: UserRole;
   xpPoints: number;
   level: number;
   streakDays: number;
+  isActive: boolean;
+  createdBy: string | null;
   createdAt: string;
+  updatedAt: string;
+}
+
+// Role hierarchy for permission checks
+export const ROLE_HIERARCHY: Record<UserRole, number> = {
+  student: 1,
+  teacher: 2,
+  admin: 3,
+  super_admin: 4
+};
+
+export function hasPermission(userRole: UserRole, requiredRole: UserRole): boolean {
+  return ROLE_HIERARCHY[userRole] >= ROLE_HIERARCHY[requiredRole];
 }
 
 export interface AuthTokens {
@@ -239,12 +256,22 @@ export const useAuthStore = defineStore('auth', () => {
 
   // Getters
   const isAuthenticated = computed(() => !!tokens.value?.accessToken);
-  const isAdmin = computed(() => user.value?.role === 'admin');
-  const isTeacher = computed(() => ['teacher', 'admin'].includes(user.value?.role || ''));
+  const isSuperAdmin = computed(() => user.value?.role === 'super_admin');
+  const isAdmin = computed(() => ['admin', 'super_admin'].includes(user.value?.role || ''));
+  const isTeacher = computed(() => ['teacher', 'admin', 'super_admin'].includes(user.value?.role || ''));
+  const isStudent = computed(() => user.value?.role === 'student');
   const isPremium = computed(() => {
+    // Teachers, Admins, and Super Admins have premium access
+    if (isTeacher.value) return true;
     // Check subscription status from subscription store
     return true; // Placeholder
   });
+
+  // Permission check helper
+  const canAccess = (requiredRole: UserRole) => {
+    if (!user.value) return false;
+    return hasPermission(user.value.role, requiredRole);
+  };
 
   // Actions
   async function login(credentials: LoginRequest): Promise<boolean> {
@@ -315,8 +342,8 @@ export const useAuthStore = defineStore('auth', () => {
 
   return {
     user, tokens, isLoading, error,
-    isAuthenticated, isAdmin, isTeacher, isPremium,
-    login, register, logout, refreshToken, initialize
+    isAuthenticated, isSuperAdmin, isAdmin, isTeacher, isStudent, isPremium,
+    canAccess, login, register, logout, refreshToken, initialize
   };
 });
 ```
@@ -1144,7 +1171,20 @@ import { QuizAttempt } from '../../quiz/entities/quiz-attempt.entity';
 export enum UserRole {
   STUDENT = 'student',
   TEACHER = 'teacher',
-  ADMIN = 'admin'
+  ADMIN = 'admin',
+  SUPER_ADMIN = 'super_admin'
+}
+
+// Role hierarchy for permission checks
+export const ROLE_HIERARCHY: Record<UserRole, number> = {
+  [UserRole.STUDENT]: 1,
+  [UserRole.TEACHER]: 2,
+  [UserRole.ADMIN]: 3,
+  [UserRole.SUPER_ADMIN]: 4
+};
+
+export function hasRole(userRole: UserRole, requiredRole: UserRole): boolean {
+  return ROLE_HIERARCHY[userRole] >= ROLE_HIERARCHY[requiredRole];
 }
 
 @Entity('users')
@@ -1184,6 +1224,16 @@ export class User {
 
   @Column({ nullable: true })
   fcmToken: string;
+
+  @Column({ default: true })
+  isActive: boolean;
+
+  @Column({ nullable: true })
+  createdById: string;
+
+  @ManyToOne(() => User, { nullable: true })
+  @JoinColumn({ name: 'createdById' })
+  createdBy: User;
 
   @CreateDateColumn()
   createdAt: Date;
